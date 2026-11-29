@@ -9842,6 +9842,34 @@
     "countries": []
   },
   {
+    "rank": 224,
+    "name": "AnimeDrive",
+    "url": "https://animedrive.in/",
+    "slug": "animedrive2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 225,
+    "name": "animetsu.site",
+    "url": "https://animetsu.site/",
+    "slug": "animetsusite",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -57322,6 +57350,45 @@
     "countries": []
   },
   {
+    "rank": 1866,
+    "name": "Dưa Leo Truyện",
+    "url": "https://dualeotruyentj.com",
+    "slug": "daleotruyn2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
+    "rank": 1867,
+    "name": "HentaiVNReal",
+    "url": "https://hentaivnreal.com",
+    "slug": "hentaivnreal",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
+    "rank": 1868,
+    "name": "Toonsutra",
+    "url": "https://www.toonsutra.com",
+    "slug": "toonsutra",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -63451,6 +63518,19 @@
     "name": "⁠yabridge",
     "url": "https://github.com/robbert-vdh/yabridge",
     "slug": "yabridge",
+    "section": "Misc Tools",
+    "category": "tools",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Tools, Music, Audio, Free",
+    "countries": []
+  },
+  {
+    "rank": 408,
+    "name": "⁠rox",
+    "url": "https://rox.music/",
+    "slug": "rox",
     "section": "Misc Tools",
     "category": "tools",
     "pricing": "free*",
@@ -70472,6 +70552,34 @@
     "countries": []
   },
   {
+    "rank": 540,
+    "name": "1tamilblasters",
+    "url": "https://www.1tamilblasters.shop/",
+    "slug": "1tamilblasters2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 541,
+    "name": "⁠Parade TV",
+    "url": "https://taylor.fyi/parade/",
+    "slug": "paradetv",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -77471,6 +77579,19 @@
     "name": "⁠Metrolist",
     "url": "https://metrolist.cc/",
     "slug": "metrolist2",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 542,
+    "name": "⁠The Listening Room",
+    "url": "https://thelisteningroom.net/",
+    "slug": "thelisteningroom",
     "section": "Music",
     "category": "music",
     "pricing": "free*",
