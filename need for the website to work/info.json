@@ -6238,19 +6238,6 @@
     "countries": []
   },
   {
-    "rank": 477,
-    "name": "Outline by Alphabet",
-    "url": "https://www.getoutline.org/",
-    "slug": "outlinebyalphabet",
-    "section": "Adblocking / Privacy",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": []
-  },
-  {
     "rank": 478,
     "name": "PeerVPN",
     "url": "https://peervpn.net/",
@@ -8021,19 +8008,6 @@
     "countries": []
   },
   {
-    "rank": 86,
-    "name": "LuffyTV",
-    "url": "https://luffytv.live/",
-    "slug": "luffytv",
-    "section": "Anime Streaming",
-    "category": "anime",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
-    "countries": []
-  },
-  {
     "rank": 87,
     "name": "Lunar",
     "url": "https://lunarx.to/",
@@ -8194,19 +8168,6 @@
     "countries": [
       "FR"
     ]
-  },
-  {
-    "rank": 99,
-    "name": "Senshi",
-    "url": "https://senshi.to/",
-    "slug": "senshi",
-    "section": "Anime Streaming",
-    "category": "anime",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
-    "countries": []
   },
   {
     "rank": 100,
@@ -14557,19 +14518,6 @@
     "countries": []
   },
   {
-    "rank": 355,
-    "name": "PopcornTime",
-    "url": "https://popwatch.to/",
-    "slug": "popcorntime2",
-    "section": "Apps",
-    "category": "apps",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Apps, Streaming, Android, TV, Free",
-    "countries": []
-  },
-  {
     "rank": 356,
     "name": "popular-movies",
     "url": "https://github.com/sjlu/popular-movies",
@@ -15467,20 +15415,6 @@
     "emoji": "",
     "tags": "Apps, Streaming, Android, TV, Free",
     "countries": []
-  },
-  {
-    "url": "https://gelbooru.com/",
-    "name": "Gelbooru",
-    "section": "Art/Imageboards",
-    "nsfw": true,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 1,
-    "emoji": "",
-    "pricing": ""
   },
   {
     "url": "https://safebooru.org/",
@@ -19988,19 +19922,6 @@
     "countries": []
   },
   {
-    "rank": 18,
-    "name": "HDonghua",
-    "url": "https://h-donghua.com/",
-    "slug": "hdonghua",
-    "section": "Donghua Streaming",
-    "category": "anime",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Donghua, Anime, Streaming, Sub, Free, HD",
-    "countries": []
-  },
-  {
     "rank": 19,
     "name": "AnimeKill",
     "url": "https://animekill.com/",
@@ -22690,19 +22611,6 @@
     "name": "Linktury",
     "url": "https://www.ddlspot.com/",
     "slug": "linktury",
-    "section": "Download",
-    "category": "download",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
-    "countries": []
-  },
-  {
-    "rank": 204,
-    "name": "Live Tracer",
-    "url": "https://trace.corrupt-net.org/live.php",
-    "slug": "livetracer",
     "section": "Download",
     "category": "download",
     "pricing": "free*",
@@ -32098,19 +32006,6 @@
     "countries": []
   },
   {
-    "rank": 93,
-    "name": "StreamSports99",
-    "url": "https://streamsports99.ru/live-tv",
-    "slug": "streamsports99",
-    "section": "Live TV & Sports",
-    "category": "live-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Live TV, Sports, Streaming, Free",
-    "countries": []
-  },
-  {
     "rank": 94,
     "name": "Strumyk",
     "url": "https://strumyk.pk/",
@@ -32715,19 +32610,6 @@
     "countries": []
   },
   {
-    "rank": 140,
-    "name": "TimStreams",
-    "url": "https://timst.top//",
-    "slug": "timstreams2",
-    "section": "Live TV & Sports",
-    "category": "live-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Live TV, Sports, Streaming, Free",
-    "countries": []
-  },
-  {
     "rank": 141,
     "name": "⁠Sport Video Archive",
     "url": "https://sport-video-archive.pages.dev/",
@@ -32784,19 +32666,6 @@
     "name": "⁠FCTV33",
     "url": "https://www.fctv33go.hair/",
     "slug": "fctv332",
-    "section": "Live TV & Sports",
-    "category": "live-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Live TV, Sports, Streaming, Free",
-    "countries": []
-  },
-  {
-    "rank": 146,
-    "name": "TimStreams",
-    "url": "https://tim-streams.com/",
-    "slug": "timstreams2",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -33734,20 +33603,6 @@
     "pricing": ""
   },
   {
-    "url": "https://yomimanga.com/",
-    "name": "YomiManga",
-    "section": "Manga Reading",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 37,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
     "url": "https://mangadex.org/",
     "name": "MangaDex",
     "section": "Manga Reading",
@@ -34220,20 +34075,6 @@
     "avoid": false,
     "avoid_reason": "",
     "rank": 71,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
-    "url": "https://todaymanga.com/",
-    "name": "Todaymanga",
-    "section": "Manga Reading",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 72,
     "emoji": "",
     "pricing": ""
   },
@@ -35796,19 +35637,6 @@
     "nsfw": true,
     "emoji": "",
     "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
-    "rank": 195,
-    "name": "Catharsis World",
-    "url": "https://catharsisworld.dig-it.info",
-    "slug": "catharsisworld",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
     "countries": []
   },
   {
@@ -37892,19 +37720,6 @@
     "countries": []
   },
   {
-    "rank": 356,
-    "name": "Fleur Blanche",
-    "url": "https://fbsquadx.com",
-    "slug": "fleurblanche",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 357,
     "name": "FlexGet",
     "url": "https://flexget.com/",
@@ -38880,19 +38695,6 @@
     "countries": []
   },
   {
-    "rank": 434,
-    "name": "HentaiVN.plus",
-    "url": "https://hentaivn.show",
-    "slug": "hentaivnplus",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 435,
     "name": "HentaiXComic",
     "url": "https://hentaixcomic.com",
@@ -39582,19 +39384,6 @@
     "countries": []
   },
   {
-    "rank": 488,
-    "name": "Jinmangas",
-    "url": "https://jinmangas.com",
-    "slug": "jinmangas",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 489,
     "name": "JJCOS",
     "url": "https://jjcos.com",
@@ -40197,19 +39986,6 @@
     "name": "Kurage Bunch",
     "url": "https://kuragebunch.com",
     "slug": "kuragebunch",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 537,
-    "name": "Kuro Manga",
-    "url": "https://kuromanga.id",
-    "slug": "kuromanga",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -42091,19 +41867,6 @@
     "countries": []
   },
   {
-    "rank": 683,
-    "name": "Manga Online",
-    "url": "https://mangaonline.green",
-    "slug": "mangaonline",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 684,
     "name": "MangaPanda.onl",
     "url": "https://mangapanda.onl",
@@ -42325,19 +42088,6 @@
     "countries": []
   },
   {
-    "rank": 701,
-    "name": "MangaYY",
-    "url": "https://mangayy.org",
-    "slug": "mangayy",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 702,
     "name": "ManGeek",
     "url": "https://mangeek.app",
@@ -42511,19 +42261,6 @@
     "name": "Manhwa18.Net",
     "url": "https://manhwa18.net",
     "slug": "manhwa18net",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
-    "rank": 716,
-    "name": "Manhwa68",
-    "url": "https://manhwa68.com",
-    "slug": "manhwa68",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -43469,19 +43206,6 @@
     "countries": []
   },
   {
-    "rank": 790,
-    "name": "NetTruyenS (unoriginal)",
-    "url": "https://nettruyen13s.com",
-    "slug": "nettruyensunoriginal",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 791,
     "name": "ManhuaThai",
     "url": "https://www.manhuathai.com",
@@ -43768,36 +43492,10 @@
     "countries": []
   },
   {
-    "rank": 813,
-    "name": "Nirvana Manga",
-    "url": "https://nirvanamanga.com",
-    "slug": "nirvanamanga",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 814,
     "name": "Nivera Fansub",
     "url": "https://niverafansub.one",
     "slug": "niverafansub",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 815,
-    "name": "Noblesse Translations",
-    "url": "https://nobledicion.yoveo.xyz",
-    "slug": "noblessetranslations",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -44756,19 +44454,6 @@
     "countries": []
   },
   {
-    "rank": 889,
-    "name": "Pramramadhan",
-    "url": "https://01.pramramadhan.my.id",
-    "slug": "pramramadhan",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 890,
     "name": "Project Gutenberg",
     "url": "https://www.gutenberg.org",
@@ -45549,19 +45234,6 @@
     "countries": []
   },
   {
-    "rank": 950,
-    "name": "Roseveil",
-    "url": "https://roseveil.org",
-    "slug": "roseveil",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 951,
     "name": "Roxinha",
     "url": "https://roxinha.online",
@@ -46216,19 +45888,6 @@
     "name": "Solar and Sundry",
     "url": "https://sas-api.fly.dev",
     "slug": "solarandsundry",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1005,
-    "name": "Soul Scans",
-    "url": "https://v1.soulscans.org",
-    "slug": "soulscans",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -47070,19 +46729,6 @@
     "countries": []
   },
   {
-    "rank": 1071,
-    "name": "Tranh18",
-    "url": "https://tranh18.cc",
-    "slug": "tranh18",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 1072,
     "name": "TritiniaScans",
     "url": "https://tritinia.org",
@@ -47122,19 +46768,6 @@
     "countries": []
   },
   {
-    "rank": 1075,
-    "name": "TruyenHentaivn",
-    "url": "https://truyenhentaivn.store",
-    "slug": "truyenhentaivn",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 1076,
     "name": "TruyenHentaiz",
     "url": "https://truyenhentaiz.net",
@@ -47145,19 +46778,6 @@
     "nsfw": true,
     "emoji": "",
     "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
-    "rank": 1077,
-    "name": "TruyenTini",
-    "url": "https://truyentini.net",
-    "slug": "truyentini",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
     "countries": []
   },
   {
@@ -47698,19 +47318,6 @@
     "name": "Webtoons.com",
     "url": "https://www.webtoons.com",
     "slug": "webtoonscom",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1121,
-    "name": "WebtoonScan",
-    "url": "https://webtoonscan.com",
-    "slug": "webtoonscan",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -48400,19 +48007,6 @@
     "name": "مانجا العاشق",
     "url": "https://3asq.online",
     "slug": "4",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1176,
-    "name": "مانجا اون لاين",
-    "url": "https://onma.top",
-    "slug": "5",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -49436,19 +49030,6 @@
     "countries": []
   },
   {
-    "rank": 1255,
-    "name": "Aunt Manhwa",
-    "url": "https://auntmanhwa.com",
-    "slug": "auntmanhwa",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 1256,
     "name": "BenDezOmniHero",
     "url": "https://bendezomnihero.blogspot.com",
@@ -50216,19 +49797,6 @@
     "countries": []
   },
   {
-    "rank": 1315,
-    "name": "KomikNesia",
-    "url": "https://v2.komiknesiaku.com",
-    "slug": "komiknesia2",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 1316,
     "name": "Komix",
     "url": "https://komix.to",
@@ -50697,19 +50265,6 @@
     "countries": []
   },
   {
-    "rank": 1353,
-    "name": "Minda Fansub",
-    "url": "https://mindafansub.dev",
-    "slug": "mindafansub",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": true,
-    "emoji": "",
-    "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
     "rank": 1354,
     "name": "MiuRaw",
     "url": "https://miuraw.com",
@@ -50831,19 +50386,6 @@
     "name": "Nora Scans",
     "url": "https://norascans.com",
     "slug": "norascans",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1364,
-    "name": "Nuvia Toon",
-    "url": "https://nuviatoon.net",
-    "slug": "nuviatoon2",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -51117,19 +50659,6 @@
     "name": "Shinobi Scans",
     "url": "https://shinobiscans.com",
     "slug": "shinobiscans",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1386,
-    "name": "Siren Scans",
-    "url": "https://sirenscans.org",
-    "slug": "sirenscans2",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -51611,19 +51140,6 @@
     "name": "AsgardScans",
     "url": "https://asgardscans.com",
     "slug": "asgardscans",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 1424,
-    "name": "Fenyk",
-    "url": "https://fenyk.org/",
-    "slug": "fenyk",
     "section": "Manga Reading",
     "category": "manga",
     "pricing": "free*",
@@ -52191,19 +51707,6 @@
     "nsfw": true,
     "emoji": "",
     "tags": "Manga, Reading, Free, NSFW",
-    "countries": []
-  },
-  {
-    "rank": 1470,
-    "name": "TuLinhTruyen",
-    "url": "https://api.tulinh.workers.dev",
-    "slug": "tulinhtruyen",
-    "section": "Manga Reading",
-    "category": "manga",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Manga, Reading, Free",
     "countries": []
   },
   {
@@ -57991,20 +57494,6 @@
     "pricing": ""
   },
   {
-    "url": "https://manhuarmmtl.com/",
-    "name": "Manhuarm MTL",
-    "section": "Manhwa Reading",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 44,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
     "rank": 45,
     "name": "Funbe",
     "url": "https://t.me/s/funbe_next",
@@ -59280,19 +58769,6 @@
     "name": "Bookmarks Review",
     "url": "https://bookmarks.reviews/",
     "slug": "bookmarksreview",
-    "section": "Misc Tools",
-    "category": "tools",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Tools, Reading, Free",
-    "countries": []
-  },
-  {
-    "rank": 81,
-    "name": "BookStash",
-    "url": "https://bookstash.io/",
-    "slug": "bookstash",
     "section": "Misc Tools",
     "category": "tools",
     "pricing": "free*",
@@ -64253,21 +63729,6 @@
     ]
   },
   {
-    "rank": 53,
-    "name": "Hidrama",
-    "url": "https://hidrama.to/",
-    "slug": "hidrama",
-    "section": "Movies & TV Streaming",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": [
-      "KR"
-    ]
-  },
-  {
     "rank": 54,
     "name": "Kinox/Kinoz",
     "url": "https://kinoz.to",
@@ -64850,21 +64311,6 @@
     "tags": "Movies, TV, Streaming, Free, HD",
     "countries": [
       "IN"
-    ]
-  },
-  {
-    "rank": 95,
-    "name": "wareztuga",
-    "url": "https://wareztuga.io/",
-    "slug": "wareztuga",
-    "section": "Movies & TV Streaming",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": [
-      "PT"
     ]
   },
   {
@@ -65712,19 +65158,6 @@
     "name": "Cine",
     "url": "https://cine.su/",
     "slug": "cine",
-    "section": "Movies & TV Streaming",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": []
-  },
-  {
-    "rank": 164,
-    "name": "Cineapse",
-    "url": "https://www.cineapse.net/",
-    "slug": "cineapse",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
     "pricing": "free*",
@@ -68401,19 +67834,6 @@
     ]
   },
   {
-    "rank": 377,
-    "name": "koddo",
-    "url": "https://koddo.ch/",
-    "slug": "koddo",
-    "section": "Movies & TV Streaming",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": []
-  },
-  {
     "rank": 378,
     "name": "Lightflix",
     "url": "https://lightflix.app/",
@@ -68876,19 +68296,6 @@
     "countries": [
       "IT"
     ]
-  },
-  {
-    "rank": 418,
-    "name": "Streamo",
-    "url": "https://streamo.st/",
-    "slug": "streamo2",
-    "section": "Movies & TV Streaming",
-    "category": "movies-tv",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Movies, TV, Streaming, Free, HD",
-    "countries": []
   },
   {
     "rank": 419,
@@ -70758,20 +70165,6 @@
     "avoid": false,
     "avoid_reason": "",
     "rank": 13,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
-    "url": "https://musicdex.org/",
-    "name": "Musicdex",
-    "section": "Music",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 14,
     "emoji": "",
     "pricing": ""
   },
@@ -81479,19 +80872,6 @@
     "countries": []
   },
   {
-    "rank": 232,
-    "name": "iDoc",
-    "url": "https://idoc.tips/",
-    "slug": "idoc",
-    "section": "Novel Reading",
-    "category": "novel",
-    "pricing": "free*",
-    "nsfw": false,
-    "emoji": "",
-    "tags": "Novel, Light Novel, Reading, Free",
-    "countries": []
-  },
-  {
     "rank": 233,
     "name": "IDoc",
     "url": "https://idoc.pub/",
@@ -88674,20 +88054,6 @@
     "avoid": false,
     "avoid_reason": "",
     "rank": 16,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
-    "url": "https://synthv.info/",
-    "name": "SynthV Resources & Guides",
-    "section": "Wiki/Guides",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 17,
     "emoji": "",
     "pricing": ""
   },
