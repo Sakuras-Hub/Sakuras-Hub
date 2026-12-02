@@ -9831,6 +9831,32 @@
     "countries": []
   },
   {
+    "rank": 226,
+    "name": "Aniverse",
+    "url": "https://www.aniversehd.sbs/",
+    "slug": "aniverse2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 227,
+    "name": "Just4Anime",
+    "url": "https://just4anime.live/",
+    "slug": "just4anime2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -16300,6 +16326,19 @@
     "countries": []
   },
   {
+    "rank": 38,
+    "name": "WatchKDrama",
+    "url": "https://watchkdrama.co/",
+    "slug": "watchkdrama",
+    "section": "Asian Drama",
+    "category": "drama",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Drama, Asian Drama, Streaming, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "Addy",
     "url": "https://addy.io",
@@ -19572,6 +19611,19 @@
     "countries": []
   },
   {
+    "rank": 179,
+    "name": "DaoSearch",
+    "url": "https://daosearch.io/",
+    "slug": "daosearch",
+    "section": "Database/Tracker",
+    "category": "database",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Database, Tracker, Anime, Manga, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "Alacritty",
     "url": "https://alacritty.org/",
@@ -19965,6 +20017,19 @@
     "name": "Lucifer Donghua",
     "url": "https://luciferdonghua.in/",
     "slug": "luciferdonghua",
+    "section": "Donghua Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Donghua, Anime, Streaming, Sub, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 22,
+    "name": "DonghuaNation",
+    "url": "https://donghuanation.com/",
+    "slug": "donghuanation",
     "section": "Donghua Streaming",
     "category": "anime",
     "pricing": "free*",
@@ -27304,6 +27369,19 @@
     "countries": []
   },
   {
+    "rank": 570,
+    "name": "⁠DownloadHub",
+    "url": "https://d3.downloadhub.tw/",
+    "slug": "downloadhub",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "2of3 by Ente",
     "url": "https://2of3.ente.com",
@@ -33123,6 +33201,45 @@
     "name": "Rerace",
     "url": "https://www.rerace.lol/",
     "slug": "rerace2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 181,
+    "name": "BINTV",
+    "url": "https://www.bintv.app",
+    "slug": "bintv2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 182,
+    "name": "Reedstreams",
+    "url": "https://reedstreams.pk/",
+    "slug": "reedstreams",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 183,
+    "name": "⁠ScoreZone TV",
+    "url": "https://scorezone.cv/",
+    "slug": "scorezonetv2",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -56957,6 +57074,45 @@
     "countries": []
   },
   {
+    "rank": 1871,
+    "name": "MangaDot",
+    "url": "https://mangadot.to",
+    "slug": "mangadot",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1872,
+    "name": "Tidal Scans",
+    "url": "https://tidalscans.com",
+    "slug": "tidalscans",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1873,
+    "name": "巴卡漫画",
+    "url": "https://miwumh.com",
+    "slug": "site-3e3bdae49c",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -70095,6 +70251,51 @@
     "countries": []
   },
   {
+    "rank": 545,
+    "name": "Cineblog01",
+    "url": "https://cine-blog01.one/",
+    "slug": "cineblog012",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 546,
+    "name": "DramaCafe",
+    "url": "https://ddramacafe-tv.sbs/",
+    "slug": "dramacafe2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 547,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.racing/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -77106,6 +77307,32 @@
     "name": "⁠Zenith",
     "url": "https://github.com/tonieninja/zenith-player",
     "slug": "zenith",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 544,
+    "name": "GTA Music",
+    "url": "https://gtamusic.fun/",
+    "slug": "gtamusic",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 545,
+    "name": "Singable",
+    "url": "https://github.com/haroldalan/singable",
+    "slug": "singable",
     "section": "Music",
     "category": "music",
     "pricing": "free*",
@@ -84663,6 +84890,19 @@
     "name": "WeLib",
     "url": "https://welib.gl/",
     "slug": "welib2",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 518,
+    "name": "Random Translator",
+    "url": "https://randomtranslator.com/",
+    "slug": "randomtranslator",
     "section": "Novel Reading",
     "category": "novel",
     "pricing": "free*",
