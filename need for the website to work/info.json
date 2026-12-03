@@ -63354,20 +63354,6 @@
     "countries": []
   },
   {
-    "url": "https://www.1shows.org/",
-    "name": "1Shows",
-    "section": "Movies & TV Streaming",
-    "nsfw": false,
-    "tags": [
-      "Online"
-    ],
-    "avoid": false,
-    "avoid_reason": "",
-    "rank": 1,
-    "emoji": "",
-    "pricing": ""
-  },
-  {
     "url": "https://www.1tube.org/",
     "name": "1Tube",
     "section": "Movies & TV Streaming",
