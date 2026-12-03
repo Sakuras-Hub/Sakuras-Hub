@@ -1,4 +1,4 @@
-import worker, { movedHost, looksParked, pickExtras, buildDiscordPayload, ipRateLimited, resetReportLimits, cleanSuggestedUrl } from '../monitor-worker/worker.js';
+import worker, { settings, movedHost, looksParked, pickExtras, buildDiscordPayload, ipRateLimited, resetReportLimits, cleanSuggestedUrl } from '../monitor-worker/worker.js';
 let pass=0, fail=0;
 const ok=(c,m)=>{ if(c){pass++;console.log('  ✓',m)}else{fail++;console.log('  ✗ FAIL:',m)} };
 const T0=Date.UTC(2026,10,13,3,0,0); let clock=T0;
@@ -12,7 +12,7 @@ function setup(sites, opts={}){
   const posts=[]; const calls={info:0,discord:0,probe:0,total:0};
   const infoState={fail:false,list:sites};
   globalThis.fetch=async(url,opt)=>{ calls.total++; url=String(url);
-    if(url.includes('raw.githubusercontent.com')){calls.info++; if(infoState.fail) return new Response('x',{status:500}); return new Response(JSON.stringify(infoState.list),{status:200});}
+    if(url.includes('raw.githubusercontent.com')||url.endsWith('info.json')){calls.info++; calls.lastInfoUrl=url; if(infoState.fail) return new Response('x',{status:500}); return new Response(JSON.stringify(infoState.list),{status:200});}
     if(url.includes('discord.com')){calls.discord++; posts.push(JSON.parse(opt.body)); return new Response(null,{status:204});}
     calls.probe++; const h=new URL(url).hostname; const b=beh[h];
     if(typeof b==='function') return b();
@@ -194,6 +194,18 @@ console.log('15. suggest a site (POST /suggest)');
   resetReportLimits(); const day=new Date(clock).toISOString().slice(0,10); S.kv.set('sug:'+day,'50'); r=await post({url:'https://brandnew.org/'},'6.6.6.6'); ok(r.status===429,'daily cap of 50 -> 429');
   ok(cleanSuggestedUrl('Cool-Site.com/Path#frag')==='https://cool-site.com/Path' && cleanSuggestedUrl('foo.test')===null && cleanSuggestedUrl('other.org')!==null,'URL cleaning: lowercases host, drops #fragment, refuses reserved names');
   r=await post({url:'other.org'},'3.3.3.3'); j=await r.json(); ok(j.exists,'listed with www. in the list, suggested without it -> already listed');
+}
+
+console.log('16. settings you can change without code');
+{ ok(settings({}).infoUrl.includes('raw.githubusercontent.com') && settings({}).confirmCount===3 && settings({}).removeAfterDays===21 && settings({}).digestHour===12 && settings({}).reportCap===100 && settings({}).suggestCap===50,'defaults are unchanged');
+  const s=settings({INFO_URL:'http://evil.test/x',CONFIRM_COUNT:'banana',REMOVE_AFTER_DAYS:'9999',DIGEST_UTC_HOUR:'30',REPORT_DAILY_CAP:'0'});
+  ok(s.infoUrl.startsWith('https://raw.')&&s.confirmCount===3&&s.removeAfterDays===21&&s.digestHour===12&&s.reportCap===100,'silly values (non-https, text, out of range) fall back to defaults');
+  const S=setup([mk(1),mk(2)],{env:{INFO_URL:'https://example.org/my-list/info.json'}}); await S.tick(); ok(S.calls.lastInfoUrl==='https://example.org/my-list/info.json','INFO_URL points the monitor at a different list');
+  const C=setup([mk(1),mk(2)],{env:{CONFIRM_COUNT:'2'}}); await C.tick();await C.tick(); C.beh[H(1)]='down'; await C.tick(); ok(C.posts.length===0,'CONFIRM_COUNT=2: one failure is not enough'); await C.tick(); ok(C.posts.length===1,'...two failures confirm it');
+  const R=setup([mk(1),mk(2)],{env:{REMOVE_AFTER_DAYS:'2'}}); await R.tick();await R.tick(); R.beh[H(1)]='dead'; let gone=null; for(let d=0;d<6&&gone===null;d++){ for(let i=0;i<4;i++) await R.tick(); if(R.state().removed.length) gone=d; clock+=DAY; }
+  ok(gone!==null&&gone<=3,'REMOVE_AFTER_DAYS=2: removed after ~'+gone+' days (default is 21)');
+  ok(R.posts.some(p=>p.embeds.some(e=>/Dead for 2\+/.test(e.title))),'Discord title follows the setting');
+  const D=setup([mk(1)],{env:{DIGEST_UTC_HOUR:'5'}}); await D.tick(); D.posts.length=0; await worker.scheduled({scheduledTime:Date.UTC(2026,10,20,5,0)},D.env); ok(D.posts.some(p=>p.embeds.some(e=>/Daily status/.test(e.title))),'DIGEST_UTC_HOUR=5 moves the daily status to 05:00 UTC');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

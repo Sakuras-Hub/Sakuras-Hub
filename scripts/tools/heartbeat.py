@@ -26,7 +26,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import discord_notify  # noqa: E402  (same folder)
 
-MONITOR_API_URL = os.environ.get("MONITOR_API_URL", "https://sakura-monitor.fadded-market.workers.dev/status")
+import siteconf  # noqa: E402
+MONITOR_API_URL = os.environ.get("MONITOR_API_URL") or siteconf.worker_status_url()
 HEALTH_URL = os.environ.get("HEALTH_URL") or MONITOR_API_URL.rsplit("/", 1)[0] + "/health"
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
 REPO = os.environ.get("GITHUB_REPOSITORY", "")

@@ -26,7 +26,7 @@ import sys
 import urllib.error
 import urllib.request
 
-INFO_JSON = os.environ.get("INFO_JSON", "need for the website to work/info.json")
+INFO_JSON = os.environ.get("INFO_JSON", "data/info.json")
 API_URL = os.environ.get("SAFE_BROWSING_URL", "https://safebrowsing.googleapis.com/v4/threatMatches:find")
 BATCH = 500                      # the API allows up to 500 URLs per request
 PREFIX = "Google Safe Browsing:"

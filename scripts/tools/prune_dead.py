@@ -24,8 +24,10 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-MONITOR_API_URL = os.environ.get("MONITOR_API_URL", "https://sakura-monitor.fadded-market.workers.dev/status")
-INFO_JSON = os.environ.get("INFO_JSON", "need for the website to work/info.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import siteconf  # noqa: E402
+MONITOR_API_URL = os.environ.get("MONITOR_API_URL") or siteconf.worker_status_url()
+INFO_JSON = os.environ.get("INFO_JSON", "data/info.json")
 BLOCKLIST = os.environ.get("BLOCKLIST", "scripts/dead_sites.txt")
 CHECK_TIMEOUT = 15
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "

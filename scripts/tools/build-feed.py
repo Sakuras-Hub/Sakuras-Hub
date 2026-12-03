@@ -1,8 +1,8 @@
 """Keep an Atom feed (feed.xml) of newly added sites.
 
 The daily update runs this with the list from before and after the update:
-    python scripts/tools/build-feed.py --before old.json --after "need for the website to work/info.json"
-New sites (not adult, not flagged as risky) are added to scripts/recent-additions.json with
+    python scripts/tools/build-feed.py --before old.json --after "data/info.json"
+New sites (not adult, not flagged as risky) are added to data/recent-additions.json with
 today's date, and feed.xml is rewritten from the newest 100. Run with no arguments to just
 rebuild feed.xml from the saved list.
 
@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-STORE = "scripts/recent-additions.json"
+STORE = "data/recent-additions.json"
 FEED = "feed.xml"
 KEEP = 100
 
@@ -38,8 +38,8 @@ def load_list(path):
 
 def main():
     a = sys.argv[1:]
-    with open("index.html", encoding="utf-8") as f:
-        base = re.search(r'<link rel="canonical" href="([^"]+)"', f.read()).group(1).rstrip("/") + "/"
+    with open("data/site.json", encoding="utf-8") as f:
+        base = json.load(f)["site"]["address"].rstrip("/") + "/"
 
     items = []
     if os.path.exists(STORE):

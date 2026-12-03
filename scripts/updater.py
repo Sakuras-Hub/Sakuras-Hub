@@ -16,8 +16,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 TBCPL_MAIN_URL = "https://raw.githubusercontent.com/N3rdmade/TBCPL/main/public/links.json"
-SAKURAS_INFO_URL = "https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/need%20for%20the%20website%20to%20work/info.json"
-MERGE_PATH = "need for the website to work/info.json"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tools"))
+import siteconf  # noqa: E402  (settings live in data/site.json)
+SAKURAS_INFO_URL = siteconf.info_json_url()
+MERGE_PATH = "data/info.json"
 TBCPL_RAW_BASE = "https://raw.githubusercontent.com/N3rdmade/TBCPL/main/public"
 EVERYTHINGMOE_BASE = "https://everythingmoe.com/section"
 
@@ -1055,7 +1058,7 @@ def generate_status_page():
   <td class="blocked">{blocked_s}</td>
 </tr>"""
 
-    json_path = "status/status.json"
+    json_path = "data/status.json"
     status_data = {
         "updated": now,
         "total": total,

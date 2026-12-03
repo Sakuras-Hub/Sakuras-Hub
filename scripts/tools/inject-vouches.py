@@ -46,7 +46,7 @@ old_vouch_fetch = """    fetch(VOUCHES_RAW + '?_=' + Date.now())
         jsCode = jsCode.replace(/function\s+load\s*\(/, 'function vouchesLoad(');
         jsCode = jsCode.replace(/\bload\s*\(/g, 'vouchesLoad(');
 
-        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/script-hub-data/vouches.json')");
+        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/vouches.json')");
 
         jsCode = jsCode.replace(/document\.getElementById\('(vouch-list|search|total-count|img-count|lightbox|lb-img|lb-vid)'\)/g, "document.querySelector('#vouches-root
 
@@ -162,7 +162,7 @@ new_vouch_fetch = """    // Try myvouch.es API first; fallback to VOUCHES_RAW
         jsCode = jsCode.replace(/function\s+load\s*\(/, 'function vouchesLoad(');
         jsCode = jsCode.replace(/\bload\s*\(/g, 'vouchesLoad(');
 
-        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/script-hub-data/vouches.json')");
+        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/vouches.json')");
 
         jsCode = jsCode.replace(/document\.getElementById\('(vouch-list|search|total-count|img-count|lightbox|lb-img|lb-vid)'\)/g, "document.querySelector('#vouches-root
 

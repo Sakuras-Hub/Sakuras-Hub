@@ -11,7 +11,10 @@ function renderVouchesMode() {
 
     var myVouchUsed = false;
 
-    fetch(VOUCHES_API_BASE + '?_=' + Date.now(), { headers: { 'Accept': 'application/json' } })
+    var vouchesApiBase = (typeof VOUCHES_API_BASE !== 'undefined' && VOUCHES_API_BASE)
+      ? VOUCHES_API_BASE
+      : 'https://myvouch.es/api/vouches/sakura';
+    fetch(vouchesApiBase + '?_=' + Date.now(), { headers: { 'Accept': 'application/json' } })
       .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(jd) {
         if (mode !== 'vouches') return;
@@ -22,7 +25,10 @@ function renderVouchesMode() {
       })
       .catch(function() {});
 
-    fetch(VOUCHES_RAW + '?_=' + Date.now())
+    var vouchesRaw = (typeof VOUCHES_RAW !== 'undefined' && VOUCHES_RAW)
+      ? VOUCHES_RAW
+      : 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/vouches.json';
+    fetch(vouchesRaw + '?_=' + Date.now())
       .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function(text) {
         if (mode !== 'vouches') return;
@@ -48,7 +54,7 @@ function renderVouchesMode() {
         jsCode = jsCode.replace(/function\s+load\s*\(/, 'function vouchesLoad(');
         jsCode = jsCode.replace(/\bload\s*\(/g, 'vouchesLoad(');
 
-        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/script-hub-data/vouches.json')");
+        jsCode = jsCode.replace(/fetch\s*\(\s*['"]vouches\.json['"]\s*\)/, "fetch('https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/vouches.json')");
 
         jsCode = jsCode.replace(/document\.getElementById\('(vouch-list|search|total-count|img-count|lightbox|lb-img|lb-vid)'\)/g, "document.querySelector('#vouches-root #$1')");
 
@@ -228,7 +234,7 @@ function loadVouchesTabContent() {
 
   root.innerHTML = '<div class="panel-empty"><h3>Loading Vouches...</h3><p style="opacity:0.5">Fetching customer feedback</p></div>';
 
-  var url = (typeof VOUCHES_RAW !== 'undefined') ? VOUCHES_RAW : 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/script-hub-data/vouches.json';
+  var url = (typeof VOUCHES_RAW !== 'undefined') ? VOUCHES_RAW : 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/vouches.json';
 
   fetch(url + '?_=' + Date.now())
     .then(function(r) {

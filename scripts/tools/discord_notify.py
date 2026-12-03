@@ -33,7 +33,9 @@ import urllib.request
 MAX_MESSAGES = 6          # per run (Discord allows far more, but a feed should stay readable)
 EMBEDS_PER_MESSAGE = 3
 CHUNK_CHARS = 1800        # per embed description (Discord limit is 4096)
-SITE_BASE = (os.environ.get("SITE_BASE_URL") or "https://sakuras-hub.github.io/Sakuras-Hub").rstrip("/")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import siteconf  # noqa: E402
+SITE_BASE = (os.environ.get("SITE_BASE_URL") or siteconf.site_base()).rstrip("/")
 
 COLORS = {
     "added": 0x3ECF8E,      # green

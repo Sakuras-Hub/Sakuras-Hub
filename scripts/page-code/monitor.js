@@ -25,9 +25,11 @@
 var monitorActive = false;
 var MONITOR_API_URLS = (typeof MONITOR_API_URLS !== 'undefined' && MONITOR_API_URLS)
   ? MONITOR_API_URLS
-  : ((typeof MONITOR_API_URL !== 'undefined' && MONITOR_API_URL)
-      ? [MONITOR_API_URL]
-      : ['https://sakura-monitor.fadded-market.workers.dev/status']);
+  : ((typeof window !== 'undefined' && window.SAKURA_CONFIG && window.SAKURA_CONFIG.statusUrl)
+      ? [window.SAKURA_CONFIG.statusUrl]
+      : ((typeof MONITOR_API_URL !== 'undefined' && MONITOR_API_URL)
+          ? [MONITOR_API_URL]
+          : ['https://sakura-monitor.fadded-market.workers.dev/status']));
 var MONITOR_API_URL = MONITOR_API_URLS[0];
 var MONITOR_POLL_MS = 5 * 60 * 1000;
 var monitorPollTimer = null;
@@ -364,7 +366,7 @@ function renderMonitorSection(preserveState) {
 
     if (!source) {
       panel.insertAdjacentHTML('beforeend',
-        '<div class="monitor-view"><div class="monitor-wrap"><p style="padding:24px;color:var(--muted);font-size:.8rem;text-align:center">No monitor data. Deploy the Worker and set MONITOR_API_URL (see SETUP.md).</p></div></div>');
+        '<div class="monitor-view"><div class="monitor-wrap"><p style="padding:24px;color:var(--muted);font-size:.8rem;text-align:center">No monitor data. Deploy the Worker and set links.worker in data/site.json (see SETUP.md).</p></div></div>');
       return;
     }
 

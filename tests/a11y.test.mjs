@@ -9,10 +9,11 @@ const require = createRequire(import.meta.url);
 const { JSDOM, VirtualConsole } = require('jsdom');
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const root = fileURLToPath(new URL('..', import.meta.url));
-const info = JSON.parse(fs.readFileSync(root + 'need for the website to work/info.json', 'utf8'));
+const info = JSON.parse(fs.readFileSync(root + 'data/info.json', 'utf8'));
 const small = info.filter((_, i) => i % 40 === 0).slice(0, 120);      // enough cards to test the markup, small enough for jsdom
 const fuseSrc = fs.readFileSync(root + 'assets/vendor/fuse.min.js', 'utf8');
 
+const productsJson = fs.readFileSync(root + 'data/products.json', 'utf8');
 const pages = ['index.html', 'about.html', 'faq.html', 'donate.html', 'disclaimer.html', 'products.html', '404.html', 'offline.html', 'sections/index.html', 'sections/anime.html', 'directory.html'];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
@@ -27,7 +28,7 @@ async function scan(page, afterLoad) {
       w.HTMLCanvasElement.prototype.getContext = function () { return new Proxy({ createImageData: (a, b) => ({ data: new Uint8ClampedArray(Math.max(1, a * b * 4)) }) }, { get: (t, k) => (k in t ? t[k] : () => {}) }); };
       w.requestAnimationFrame = () => 0; w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = function () {};
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, addListener() {} }));
-      w.fetch = (u) => String(u).includes('info.json') ? Promise.resolve({ ok: true, json: () => Promise.resolve(small) }) : Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
+      w.fetch = (u) => String(u).includes('info.json') ? Promise.resolve({ ok: true, json: () => Promise.resolve(small) }) : /products\.json/.test(String(u)) ? Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(productsJson)) }) : Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
     }
   });
   await wait(page === 'directory.html' ? 1200 : 400);
@@ -52,6 +53,7 @@ const BAD = new Set(['serious', 'critical', 'moderate']);
   dom.window.close();
 }
 const runs = pages.map((p) => [p, null]);
+runs.push(['products.html', async (w) => { w.document.querySelectorAll('details.app-more').forEach((x) => { x.open = true; }); }, 'products.html (feature lists open)']);
 runs.push(['directory.html', async (w) => { w.document.querySelector('#grid .preset-act[data-act="report"]').click(); }, 'directory.html (report dialog open)']);
 runs.push(['directory.html', async (w) => { w.document.getElementById('sgBtn').click(); }, 'directory.html (suggest dialog open)']);
 runs.push(['directory.html', async (w) => { w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); }, 'directory.html (Ctrl+K palette open)']);

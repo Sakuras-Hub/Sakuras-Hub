@@ -13,7 +13,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "scripts", "tools")
-INFO_REL = "need for the website to work/info.json"
+INFO_REL = "data/info.json"
 
 
 def site(i, **kw):
@@ -63,7 +63,7 @@ class Server:
 class Tmp(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
-        os.makedirs(os.path.join(self.d, "need for the website to work"))
+        os.makedirs(os.path.join(self.d, "data"))
         os.makedirs(os.path.join(self.d, "scripts"))
 
     def tearDown(self):
@@ -224,6 +224,84 @@ class ScreenTests(Tmp):
             s.close()
 
 
+class ProductsCheckTests(Tmp):
+    def check(self, data, *args, raw=None):
+        path = self.write("data/products.json", raw if raw is not None else data)
+        return run("check_products.py", list(args), env={"PRODUCTS_JSON": path})
+
+    def good(self, **over):
+        app = {"name": "App", "href": "https://example.com/app.exe", "desc": "ok"}
+        app.update(over)
+        return {"apps": {"windows": [app]}, "upcoming": []}
+
+    def test_the_real_file_is_clean(self):
+        r = run("check_products.py", env={"PRODUCTS_JSON": os.path.join(ROOT, "data/products.json")})
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("0 error(s), 0 warning(s)", r.stdout)
+
+    def test_invalid_json_gets_a_helpful_message(self):
+        r = self.check(None, raw='{"apps": {"windows": [ {"name": "A"}, ]}}')
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("not valid JSON", r.stdout)
+        self.assertIn("line", r.stdout)
+        self.assertIn("extra comma", r.stdout)
+
+    def test_each_mistake_is_named(self):
+        cases = [
+            ({"apps": {"windows": [{"desc": "no name"}]}}, "needs a 'name'"),
+            ({"apps": {"windos": [{"name": "A"}]}}, "'windos' is not a platform"),
+            (self.good(href="javascript:alert(1)"), "not a web address"),
+            (self.good(status="live"), "'status' must be"),
+            (self.good(tags="Tor"), "'tags' must be a list"),
+            (self.good(direct="yes"), "'direct' must be true or false"),
+            (self.good(features=[{"h": "H", "items": []}]), "'items' must be a list with at least one"),
+            (self.good(features=["junk"]), "must be { \"h\""),
+            (self.good(name=5), "'name' must be text"),
+            ({"upcoming": []}, "needs an 'apps' section"),
+            ({"apps": {}, "upcoming": [{"desc": "x"}]}, "needs a 'name'"),
+            ([], "top level must be an object"),
+        ]
+        for data, expect in cases:
+            r = self.check(data)
+            self.assertEqual(r.returncode, 1, (expect, r.stdout))
+            self.assertIn(expect, r.stdout)
+
+    def test_warnings_do_not_fail(self):
+        d = self.good(href="http://example.com/a.exe", desc="x" * 800)
+        d["apps"]["windows"].append({"name": "app", "href": ""})
+        r = self.check(d)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("uses http://", r.stdout)
+        self.assertIn("cuts it at 700", r.stdout)
+        self.assertIn("listed twice", r.stdout)
+        self.assertIn("Coming soon", r.stdout)
+
+    def test_check_links(self):
+        def h(path, method, body):
+            if path == "/redirect":
+                return 302, b"", {"Location": "/ok"}
+            code = {"/ok": 200, "/gone": 404, "/guarded": 403, "/boom": 503}.get(path, 200)
+            return code, b"x", {}
+        s = Server(h)
+        try:
+            data = {"apps": {"windows": [
+                {"name": "Fine", "href": s.base + "/ok", "more": s.base + "/redirect"},
+                {"name": "Guarded", "href": s.base + "/guarded"},
+                {"name": "Gone", "href": s.base + "/gone"},
+                {"name": "Boom", "href": s.base + "/boom", "more": "https://nonexistent-host.invalid/x"}]}}
+            # http://127.0.0.1 gives a warning but is still checkable
+            r = self.check(data, "--check-links")
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("'Gone' › href", r.stdout)
+            self.assertIn("HTTP 404", r.stdout)
+            self.assertIn("'Boom' › href", r.stdout)
+            self.assertIn("'Boom' › more", r.stdout)
+            self.assertNotIn("'Fine' › ", r.stdout.replace("WARNING", ""))
+            self.assertNotIn("'Guarded' › href", r.stdout.replace("WARNING", ""))
+        finally:
+            s.close()
+
+
 class LighthouseTests(Tmp):
     def fixture(self, name, perf, a11y, bp=0.95, seo=1.0):
         return self.write(name, {"finalUrl": "https://site.test/" + name, "categories": {
@@ -277,7 +355,7 @@ class AddSiteTests(Tmp):
 
 class FeedTests(Tmp):
     def test_feed_adds_only_clean_new_sites_and_is_idempotent(self):
-        shutil.copy(os.path.join(ROOT, "index.html"), self.d)
+        shutil.copy(os.path.join(ROOT, "data", "site.json"), os.path.join(self.d, "data"))
         old = [site(1)]
         new = old + [site(2), site(3, nsfw=True), site(4, avoid=True, avoid_reason="x"), site(5, name="A & B <c>")]
         b, a = self.write("b.json", old), self.write("a.json", new)
@@ -298,8 +376,9 @@ class FeedTests(Tmp):
 
 class SectionTests(Tmp):
     def test_pages_skip_adult_and_flagged_and_are_stable(self):
-        for f in ("index.html", "directory.html", "sitemap.xml"):
-            shutil.copy(os.path.join(ROOT, f), self.d)
+        for f in ("site.json", "categories.json"):
+            shutil.copy(os.path.join(ROOT, "data", f), os.path.join(self.d, "data"))
+        shutil.copy(os.path.join(ROOT, "sitemap.xml"), self.d)
         data = [site(1), site(2, nsfw=True, name="AdultSite"), site(3, avoid=True, avoid_reason="x", name="RiskySite"),
                 site(4, section="Hentai", nsfw=True, name="OnlyAdult")]
         self.write(INFO_REL, data)

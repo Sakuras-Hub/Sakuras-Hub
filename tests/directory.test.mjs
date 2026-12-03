@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const { JSDOM, VirtualConsole } = require('jsdom');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const html0 = fs.readFileSync(root + 'directory.html', 'utf8');
-const info = fs.readFileSync(root + 'need for the website to work/info.json', 'utf8');
+const info = fs.readFileSync(root + 'data/info.json', 'utf8');
 const fuseSrc = fs.readFileSync(root + 'assets/vendor/fuse.min.js', 'utf8');
 const html = html0.replace('<script src="assets/vendor/fuse.min.js"></script>', '<script>' + fuseSrc.replace(/<\/script/g, '<\\/script') + '</script>');
 
@@ -31,11 +31,12 @@ function load(url, fetchImpl) {
   return { dom, errors };
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function ready(w, tries = 400) { for (let i = 0; i < tries; i++) { if (w.document.querySelectorAll('#grid a.preset-card').length > 100) return; await wait(50); } }
 let failed = 0; const ok = (c, m) => { console.log(c ? '  ✓' : '  ✗ FAIL:', m); if (!c) failed++; };
 
 // Deep-link mode: run in a child process to keep memory low
 if (process.argv[2] === 'deep') {
-  const { dom, errors } = load(process.argv[3]); await wait(1500);
+  const { dom, errors } = load(process.argv[3]); await ready(dom.window, 60); await wait(300);
   const d = dom.window.document;
   console.log(JSON.stringify({ trigger: d.getElementById('catTrigger').textContent, search: d.getElementById('searchInput').value, cards: d.querySelectorAll('#grid a.preset-card').length, errors }));
   process.exit(0);
@@ -48,7 +49,7 @@ if (process.argv[2] === 'suggest') {
     if (String(u).endsWith('/suggest')) { sent.push(JSON.parse(opt.body)); return Promise.resolve({ status, json: () => Promise.resolve({ ok: status === 200, exists }) }); }
     return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
   });
-  await wait(1500);
+  await ready(dom.window); await wait(200);
   const w = dom.window, d = w.document;
   d.getElementById('sgBtn').click();
   const badFirst = process.argv[5] === 'bad';
@@ -67,7 +68,7 @@ if (process.argv[2] === 'report') {
     if (String(u).endsWith('/report')) { sent.push(JSON.parse(opt.body)); return Promise.resolve({ status, json: () => Promise.resolve({ ok: status === 200 }) }); }
     return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
   });
-  await wait(1500);
+  await ready(dom.window); await wait(200);
   const w = dom.window, d = w.document;
   d.querySelector('#grid .preset-act[data-act="report"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
   d.getElementById('rpReason').value = 'scam'; d.getElementById('rpNote').value = 'looks fake';
@@ -77,7 +78,8 @@ if (process.argv[2] === 'report') {
   process.exit(0);
 }
 
-const { dom, errors } = load('https://example.test/directory'); await wait(1500);
+if (process.argv[2] === 'main') {
+const { dom, errors } = load('https://example.test/directory'); await ready(dom.window); await wait(200);
 const w = dom.window, d = w.document;
 const cards = () => d.querySelectorAll('#grid a.preset-card').length;
 const total = cards();
@@ -117,6 +119,13 @@ ok(!!rp.querySelector('#rpReason') && !!rp.querySelector('.rp-hp'), 'dialog has 
 ok(!!d.getElementById('sgBtn'), 'Suggest a site button is on the page');
 const errs = errors.slice(); ok(errs.length === 0, 'no script errors on the page' + (errs.length ? ': ' + errs[0] : ''));
 dom.window.close();
+
+
+console.log(failed ? `${failed} FAILED` : 'main page ok'); process.exit(failed ? 1 : 0);
+}
+
+// orchestrator: every heavy page runs in its own process, so memory never piles up
+{ const m = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'main'], { encoding: 'utf8', maxBuffer: 1 << 24 }); process.stdout.write(m.stdout); if (m.status !== 0) { failed++; console.log('  ✗ FAIL: main page checks (exit ' + m.status + ')' + (m.stderr ? ' ' + m.stderr.slice(-300) : '')); } }
 
 // report goes to the worker; on failure it falls back to the Discord ticket (child processes keep memory low)
 function reportRun(status) {

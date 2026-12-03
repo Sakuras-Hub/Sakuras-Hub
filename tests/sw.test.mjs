@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 let src = fs.readFileSync(root + 'sw.js', 'utf8').replace('NAV_TIMEOUT_MS = 4000', 'NAV_TIMEOUT_MS = 80');
+const V = /VERSION = '(v\d+)'/.exec(src)[1];
 let failed = 0; const ok = (c, m) => { console.log(c ? '  ✓' : '  ✗ FAIL:', m); if (!c) failed++; };
 
 function env() {
@@ -55,7 +56,7 @@ const text = async (ev) => (await ev.responded).text();
 
 console.log('install / activate');
 { const e = env(); await e.fire('install');
-  ok(e.ctx.skipped, 'skipWaiting called'); ok(e.store.get('sakura-static-v1').size >= 3, 'offline page, font and icons precached');
+  ok(e.ctx.skipped, 'skipWaiting called'); ok(e.store.get('sakura-static-' + V).size >= 3, 'offline page, font and icons precached');
   const e2 = env(); e2.net.mode = 'down'; await e2.fire('install'); ok(e2.ctx.skipped, 'install still succeeds if precaching fails');
   const e3 = env(); e3.store.set('sakura-pages-v0', new Map()); e3.store.set('sakura-static-v0', new Map()); e3.store.set('other-site-cache', new Map());
   await e3.fire('activate'); ok(!e3.store.has('sakura-pages-v0') && !e3.store.has('sakura-static-v0'), 'old versions cleaned up'); ok(e3.store.has('other-site-cache') && e3.ctx.claimed, 'unrelated caches untouched, clients claimed'); }
@@ -63,13 +64,13 @@ console.log('install / activate');
 console.log('pages: network first');
 { const e = env(); await e.fire('install');
   let ev = await e.fire('fetch', nav('/directory')); ok((await text(ev)).startsWith('NET:'), 'online: fresh page from the network');
-  await new Promise((r) => setTimeout(r, 20)); ok(e.store.get('sakura-pages-v1').size === 1, 'and saved for later');
+  await new Promise((r) => setTimeout(r, 20)); ok(e.store.get('sakura-pages-' + V).size === 1, 'and saved for later');
   e.net.mode = 'down'; ev = await e.fire('fetch', nav('/directory')); ok((await text(ev)).startsWith('NET:'), 'offline: saved copy of a page you visited');
   ev = await e.fire('fetch', nav('/never-visited')); ok((await text(ev)).includes('offline') || (await text(ev)) !== '', 'offline, never visited: offline page');
   e.net.mode = 'hang'; const t0 = Date.now(); ev = await e.fire('fetch', nav('/directory')); const body = await text(ev);
   ok(body.startsWith('NET:') && Date.now() - t0 < 1000, 'slow network: falls back to the saved copy after the timeout'); }
 { const e = env(); await e.fire('install'); e.net.redirected = true; await e.fire('fetch', nav('/old-url')); await new Promise((r) => setTimeout(r, 20));
-  ok(!e.store.has('sakura-pages-v1') || e.store.get('sakura-pages-v1').size === 0, 'redirect responses are never saved'); }
+  ok(!e.store.has('sakura-pages-' + V) || e.store.get('sakura-pages-' + V).size === 0, 'redirect responses are never saved'); }
 { const e = env(); await e.fire('install'); e.net.mode = 'down'; const ev = await e.fire('fetch', nav('/x')); const t = await (await ev.responded).text();
   ok(/offline/i.test(t), 'offline page content is served when nothing is saved'); }
 

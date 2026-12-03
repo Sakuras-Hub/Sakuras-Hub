@@ -2,7 +2,7 @@ import json
 import os
 
 INDEX_PATH = "directory.html"
-STATUS_JSON_PATH = "status/status.json"
+STATUS_JSON_PATH = "data/status.json"
 
 if not os.path.exists(STATUS_JSON_PATH):
     print("No status data found, skipping injection")

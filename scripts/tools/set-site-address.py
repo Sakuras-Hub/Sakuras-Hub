@@ -1,31 +1,28 @@
-"""Change the site address used in canonical links, share previews, sitemap and robots.txt.
+"""Change the site address (canonical links, share previews, sitemap, robots.txt, feed).
 
-Run from the repo root, as many times as you like:
     python scripts/tools/set-site-address.py https://your-site.vercel.app
+
+This edits "site" > "address" in data/site.json (touching nothing else in the file) and rebuilds the pages.
+You can also just edit the "address" line in data/site.json on GitHub; the pages rebuild by themselves.
 """
-import glob
+import json
+import os
 import re
+import subprocess
 import sys
 
-if len(sys.argv) != 2 or not sys.argv[1].startswith("http"):
+if len(sys.argv) != 2 or not sys.argv[1].startswith("https://"):
     sys.exit("Usage: python scripts/tools/set-site-address.py https://your-site.vercel.app")
-
+root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(root)
 new = sys.argv[1].rstrip("/") + "/"
-
-# The current address is the canonical link on the home page.
-with open("index.html", encoding="utf-8") as f:
-    match = re.search(r'<link rel="canonical" href="([^"]+)"', f.read())
-if not match:
-    sys.exit("Could not find the canonical link in index.html")
-old = match.group(1)
-
-files = glob.glob("*.html") + glob.glob("errors/*.html") + glob.glob("sections/*.html") + ["sitemap.xml", "robots.txt", "feed.xml"]
-changed = 0
-for path in files:
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    if old in text:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text.replace(old, new))
-        changed += 1
-print(f"Changed {old} to {new} in {changed} files")
+with open("data/site.json", encoding="utf-8") as f:
+    text = f.read()
+# the first "address" key in the file is site > address (donation addresses come much later)
+updated, n = re.subn(r'("address":\s*")[^"]*(")', lambda m: m.group(1) + new + m.group(2), text, count=1)
+if n != 1 or json.loads(updated)["site"]["address"] != new:
+    sys.exit("Could not find site > address in data/site.json. Edit that line by hand.")
+with open("data/site.json", "w", encoding="utf-8", newline="\n") as f:
+    f.write(updated)
+for script in ("build_site.py", "build-sections.py", "build-feed.py"):
+    subprocess.run([sys.executable, os.path.join("scripts", "tools", script)], check=True)

@@ -7,6 +7,7 @@ Run everything from the repo root:
     node tests/sw.test.mjs
     npm install --no-save jsdom@24 axe-core@4.10
     node tests/directory.test.mjs
+    node tests/products.test.mjs
     node tests/a11y.test.mjs
     python -m unittest discover tests -v
 

@@ -15,7 +15,7 @@ import json
 import os
 import sys
 
-INFO_JSON = os.environ.get("INFO_JSON", "need for the website to work/info.json")
+INFO_JSON = os.environ.get("INFO_JSON", "data/info.json")
 
 
 def norm(url):

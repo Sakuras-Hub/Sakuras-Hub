@@ -26,35 +26,43 @@ import shutil
 import sys
 from urllib.parse import urlparse
 
-INFO = "need for the website to work/info.json"
+INFO = "data/info.json"
 OUT_DIR = "sections"
 
-# ---------------------------------------------------------------- site address
-with open("index.html", encoding="utf-8") as f:
-    m = re.search(r'<link rel="canonical" href="([^"]+)"', f.read())
-if not m:
-    sys.exit("Could not find the canonical link in index.html")
-BASE = m.group(1).rstrip("/") + "/"   # e.g. https://example.com/ (always ends with /)
-
-# ---------------------------------------------------------------- grouping rules (read from directory.html)
-with open("directory.html", encoding="utf-8") as f:
-    DIR = f.read()
+# ---------------------------------------------------------------- site address (from data/site.json)
+with open("data/site.json", encoding="utf-8") as f:
+    _site = json.load(f)
+    BASE = _site["site"]["address"].rstrip("/") + "/"   # e.g. https://example.com/ (always ends with /)
+    SITE_NAME = _site["site"]["name"]
+    NAV_ITEMS = _site["nav"]
 
 
-def js_pairs(name):
-    block = re.search(r"var %s\s*=\s*\{(.*?)\n\};" % name, DIR, re.S)
-    if not block:
-        sys.exit(f"Could not read {name} from directory.html")
-    return dict(re.findall(r"'([^']+)'\s*:\s*'([^']*)'", block.group(1)))
+def universal_nav():
+    """The same bar install-nav.py puts on the root pages (from data/site.json)."""
+    links = "".join(
+        f'<a href="../{esc(item["href"])}"'
+        + (' aria-current="page"' if item["href"] == "directory.html" else "")
+        + f'>{esc(item["label"])}</a>'
+        for item in NAV_ITEMS
+    )
+    return (
+        '<header class="site-nav" id="siteNav">\n'
+        '  <div class="site-nav-inner">\n'
+        '    <a class="brand site-nav-brand" href="../index.html"><img src="../assets/icon-96.png" width="28" height="28" alt="" decoding="async">'
+        f'<span class="brand-text">{esc(SITE_NAME)}</span></a>\n'
+        f'    <nav class="site-nav-links" aria-label="Main">{links}</nav>\n'
+        '    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme">'
+        '<span id="themeIcon" aria-hidden="true">🌙</span></button>\n'
+        '  </div>\n'
+        '</header>'
+    )
 
-
-SECTION_MAP = js_pairs("SECTION_MAP")
-SECTION_NORMALIZE = js_pairs("SECTION_NORMALIZE")
-cat_block = re.search(r"var CAT_META\s*=\s*\{(.*?)\n\};", DIR, re.S)
-CAT_META = {
-    k: (label, emoji)
-    for k, label, emoji in re.findall(r"'([^']+)':\s*\{\s*label:\s*'([^']*)',\s*emoji:\s*'([^']*)'\s*\}", cat_block.group(1))
-}
+# ---------------------------------------------------------------- grouping rules (from data/site.json)
+with open("data/categories.json", encoding="utf-8") as f:
+    _cat = json.load(f)
+SECTION_MAP = _cat["map"]
+SECTION_NORMALIZE = _cat["normalize"]
+CAT_META = {k: (v["label"], v.get("emoji", "")) for k, v in _cat["meta"].items()}
 
 
 def label_for(section):
@@ -111,8 +119,8 @@ def safe_url(url):
 # ---------------------------------------------------------------- templates
 CSS = """
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2')}
-:root{color-scheme:dark light;--bg:#06060d;--surface:#171326;--text:#e8eaf6;--muted:#9e94c0;--accent:#ff9ec4;--border:rgba(158,148,192,.22)}
-@media (prefers-color-scheme:light){:root{--bg:#f7f5fb;--surface:#ffffff;--text:#1d1830;--muted:#6a5f8c;--accent:#c01f75;--border:rgba(80,60,140,.18)}}
+:root{color-scheme:dark;--bg:#06060d;--surface:#171326;--text:#e8eaf6;--muted:#9e94c0;--accent:#ff9ec4;--border:rgba(158,148,192,.22)}
+html[data-theme="light"]{color-scheme:light;--bg:#f7f5fb;--surface:#ffffff;--text:#1d1830;--muted:#6a5f8c;--accent:#c01f75;--border:rgba(80,60,140,.18)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 a{color:var(--accent)}
@@ -161,12 +169,14 @@ def head(title, desc, canonical, jsonld):
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+<script src="../assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="../assets/site-nav.css" data-site-nav>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="../">Sakura’s Hub</a>
-  <nav aria-label="Main"><a href="../directory">Directory</a><a href="../products">Products</a><a href="../about">About</a><a href="../donate">Support</a></nav>
-</header>
+<!-- site-nav:start -->
+{universal_nav()}
+<!-- site-nav:end -->
+<script src="../assets/site-nav.js" data-site-nav defer></script>
 """
 
 

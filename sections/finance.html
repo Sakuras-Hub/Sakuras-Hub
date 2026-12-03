@@ -23,8 +23,8 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2')}
-:root{color-scheme:dark light;--bg:#06060d;--surface:#171326;--text:#e8eaf6;--muted:#9e94c0;--accent:#ff9ec4;--border:rgba(158,148,192,.22)}
-@media (prefers-color-scheme:light){:root{--bg:#f7f5fb;--surface:#ffffff;--text:#1d1830;--muted:#6a5f8c;--accent:#c01f75;--border:rgba(80,60,140,.18)}}
+:root{color-scheme:dark;--bg:#06060d;--surface:#171326;--text:#e8eaf6;--muted:#9e94c0;--accent:#ff9ec4;--border:rgba(158,148,192,.22)}
+html[data-theme="light"]{color-scheme:light;--bg:#f7f5fb;--surface:#ffffff;--text:#1d1830;--muted:#6a5f8c;--accent:#c01f75;--border:rgba(80,60,140,.18)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 a{color:var(--accent)}
@@ -46,12 +46,19 @@ ul.cats li a span{color:var(--muted);font-weight:400}
 footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.85rem}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Finance sites", "description": "11 finance sites, picked by hand and checked for uptime. Open the live directory to search, save favorites and see which sites are up.", "url": "https://sakuras-hub.github.io/Sakuras-Hub/sections/finance", "isPartOf": {"@type": "WebSite", "name": "Sakura’s Hub", "url": "https://sakuras-hub.github.io/Sakuras-Hub/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sakura’s Hub", "item": "https://sakuras-hub.github.io/Sakuras-Hub/"}, {"@type": "ListItem", "position": 2, "name": "Sections", "item": "https://sakuras-hub.github.io/Sakuras-Hub/sections/"}, {"@type": "ListItem", "position": 3, "name": "Finance", "item": "https://sakuras-hub.github.io/Sakuras-Hub/sections/finance"}]}]}</script>
+<script src="../assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="../assets/site-nav.css" data-site-nav>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="../">Sakura’s Hub</a>
-  <nav aria-label="Main"><a href="../directory">Directory</a><a href="../products">Products</a><a href="../about">About</a><a href="../donate">Support</a></nav>
+<!-- site-nav:start -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="../index.html"><img src="../assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="../index.html">Home</a><a href="../directory.html" aria-current="page">Directory</a><a href="../products.html">Products</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
 </header>
+<!-- site-nav:end -->
 <main>
 <h1>🔗 Finance sites</h1>
 <p class="sub">11 sites, hand-picked and checked for uptime. The live directory adds search, favorites and up/down status.</p>
@@ -73,5 +80,6 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
 <footer>
   <p>Outbound links open other websites that Sakura’s Hub does not run. Read the <a href="../disclaimer">disclaimer</a> and use an ad blocker. Adult and flagged sites are not listed on this page.</p>
 </footer>
+<script src="../assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>
