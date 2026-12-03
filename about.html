@@ -33,7 +33,7 @@
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -706,161 +706,92 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- @gen:nav  generated from the JSON files (see EDITING.md); do not edit here -->
+      <header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html" aria-current="page">About</a><a href="faq.html">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+      <!-- @/gen:nav -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
 
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <main class="page">
-      <header class="site-nav">
-        <a class="brand" href="index.html">Sakura’s Hub</a>
-        <nav aria-label="Main"><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html" aria-current="page">About</a><a href="donate.html">Support</a></nav>
-      </header>
+      <!-- @gen:content  generated from the JSON files (see EDITING.md); do not edit here -->
       <h1 class="name">About Me</h1>
-      <p class="bio">
-            About me and my work.
-          </p>
-      <p class="intro">
-        Hi, I’m Sakura, a solo developer making Roblox scripts, Windows
-        applications and websites.
-      </p>
-
-      <!-- Edit the text in each card below with your real details -->
+      <p class="bio">About me and my work.</p>
+      <p class="intro">Hi, I’m Sakura, a solo developer making Roblox scripts, Windows applications and websites.</p>
       <section class="cards" aria-label="About">
+        <article class="card wide">
+          <h2>At a glance</h2>
+          <div class="facts"><div class="fact"><b>Solo</b><span>developer</span></div><div class="fact"><b>3</b><span>things I build</span></div><div class="fact"><b>Open</b><span>for custom work</span></div><div class="fact"><b>0</b><span>ads</span></div></div>
+        </article>
         <article class="card">
           <h2>Hello</h2>
-          <p>
-            This hub is where my work lives.
-          </p>
-          <p>
-            Some projects are open source and others are for sale.
-          </p>
+          <p>This hub is where my work lives.</p>
+          <p>Some projects are open source and others are for sale.</p>
         </article>
-
         <div class="cards two" style="margin-top:0">
           <article class="card">
             <h2>What I do</h2>
-            <p>
-              I build the scripts, tools and apps on the Products page and
-              maintain the Directory of streaming, reading, gaming and privacy
-              sites.
-            </p>
+            <p>I build the scripts, tools and apps on the Products page and maintain the Directory of streaming, reading, gaming and privacy sites.</p>
           </article>
           <article class="card">
             <h2>No ads, no keys</h2>
-            <p>
-              Nothing in the hub shows an ad or asks you for a key.
-            </p>
+            <p>Nothing in the hub shows an ad or asks you for a key.</p>
           </article>
         </div>
-
         <article class="card wide">
           <h2>Things I work with</h2>
-          <ul>
-            <li>Lua</li>
-            <li>Roblox scripting</li>
-            <li>Windows apps</li>
-            <li>HTML &amp; CSS</li>
-            <li>JavaScript</li>
-            <li>React</li>
-            <li>Git</li>
-            <li>Docker</li>
-            <li>PostgreSQL</li>
-          </ul>
+          <ul><li>Lua</li><li>Roblox scripting</li><li>Windows apps</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Git</li><li>Docker</li><li>PostgreSQL</li></ul>
         </article>
-
         <article class="card wide" id="custom-work">
           <h2>Custom work</h2>
-          <p>
-            I take custom work: Roblox scripts, Windows applications, websites,
-            and changes to ones you already have.
-          </p>
-          <p>
-            To get a quote, join my Discord server and open a ticket. Tell me what you want built, what it should do and when you need it.
-          </p>
+          <p>I take custom work: Roblox scripts, Windows applications, websites, and changes to ones you already have.</p>
+          <p>To get a quote, join my Discord server and open a ticket. Tell me what you want built, what it should do and when you need it.</p>
         </article>
-
-        <article class="card wide">
-          <h2>At a glance</h2>
-          <div class="facts">
-            <div class="fact"><b>Solo</b><span>developer</span></div>
-            <div class="fact"><b>3</b><span>things I build</span></div>
-            <div class="fact"><b>Open</b><span>for custom work</span></div>
-            <div class="fact"><b>0</b><span>ads</span></div>
-          </div>
-        </article>
-
         <article class="card wide">
           <h2>Get in touch</h2>
-          <p>
-            Message me on Discord or Telegram (links on the hub page)
-            with questions, bug reports, broken links or sites to add. Common questions are
-            answered in the <a class="inl" href="faq.html">FAQ</a>. My code is on
-            <a class="inl" href="https://github.com/Sakuras-Hub" target="_blank" rel="noopener noreferrer">GitHub</a>.
-          </p>
+          <p>Message me on Discord or Telegram (links on the hub page) with questions, bug reports, broken links or sites to add. Common questions are answered in the <a class="inl" href="faq.html">FAQ</a>. My code is on <a class="inl" href="https://github.com/Sakuras-Hub" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
         </article>
       </section>
-
       <nav class="links back" aria-label="More">
         <a class="link" href="https://discord.gg/8xVxy8Hc6v" target="_blank" rel="noopener noreferrer">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8.5 10h7"/></svg></span
-          ><span class="txt"
-            ><span class="t">Request custom work</span
-            ><span class="sub">Join the Discord and open a ticket</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"></path><path d="M8.5 10h7"></path></svg></span><span class="txt"><span class="t">Request custom work</span><span class="sub">Join the Discord and open a ticket</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
         <a class="link" href="products.html">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span
-          ><span class="txt"
-            ><span class="t">Products</span
-            ><span class="sub">What I’ve made and still update</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"></path></svg></span><span class="txt"><span class="t">Products</span><span class="sub">What I’ve made and still update</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
         <a class="link" href="donate.html">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span
-          ><span class="txt"
-            ><span class="t">Support Me</span
-            ><span class="sub">Donations keep it running</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"></path></svg></span><span class="txt"><span class="t">Support Me</span><span class="sub">Donations keep it running</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
         <a class="link" href="index.html">
-          <span class="ic" aria-hidden="true">←</span
-          ><span class="txt"><span class="t">Back to the hub</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">←</span><span class="txt"><span class="t">Back to the hub</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
       </nav>
-
       <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="disclaimer.html">Disclaimer</a></footer>
+      <!-- @/gen:content -->
     </main>
 
     <canvas
@@ -1307,5 +1238,6 @@
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>

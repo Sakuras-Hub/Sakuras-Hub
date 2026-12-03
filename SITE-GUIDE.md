@@ -1,19 +1,19 @@
 # Sakura's Hub: what every file is
 
 Upload everything in this folder to the root of the repo (same level as `.github`).
-Do NOT rename the `need for the website to work` folder: the Cloudflare worker and
-the updater read `info.json` from that exact path on GitHub.
+All site data lives in the `data/` folder: the Cloudflare worker, the updater and
+the pages read their JSON from that one place on GitHub.
 
 ## Website (root)
 | File | What it is |
 |---|---|
-| `index.html` | The hub: four buttons and the Discord / Telegram links |
+| `index.html` | The hub. Its text, buttons and social links come from `data/home.json` |
 | `directory.html` | The directory: sites, Guides and Monitor tabs, "Last updated" date |
 | `products.html` | Products page |
-| `about.html` | About Me, including the Custom work section |
-| `donate.html` | Support page with wallet addresses and QR codes |
+| `about.html` | About Me. Text comes from `data/about.json` |
+| `donate.html` | Support page. Wallet addresses come from `data/donate.json` |
 | `disclaimer.html` | Disclaimer and privacy page (linked in every footer). Update the date on it when you change it |
-| `faq.html` | Common questions (broken links, favorites, privacy, custom work). Edit the answers in the file |
+| `faq.html` | Common questions (broken links, favorites, privacy, custom work). Questions and answers come from `data/faq.json` |
 | `manifest.webmanifest` | Lets visitors install the site as an app. Icons are in `assets/` |
 | `404.html` | "Page not found" page (GitHub Pages and Vercel both use it automatically) |
 | `assets/` | Site icons and the Inter font |
@@ -26,23 +26,27 @@ the updater read `info.json` from that exact path on GitHub.
 ## Data
 | Path | What it is |
 |---|---|
-| `need for the website to work/info.json` | The master list of sites (about 6,500). The daily job adds to it, the weekly job removes dead ones, and the Cloudflare worker reads it. This folder name must stay as it is |
-| `status/status.json` | Saved snapshot of site up/down checks. Shown on the Monitor tab when the worker can't be reached |
-| `script-hub-data/` | Data for the Script Hub on the Products page: `main_script.json` (the script), `supported_games.json`, `supported_executors.json`, `changelog.json`, plus `vouches.json` and `notes.md` (old, unused). **The Products page reads these files live from GitHub, so edits show up without redeploying.** It tries `script-hub-data/` first, then the old `need for the website to work/` folder, then a copy pasted into `products.html` if GitHub can't be reached. Point any bot or script that edits these files at `script-hub-data/` |
+| `data/info.json` | The master list of sites (about 6,500). The daily job adds to it, the weekly job removes dead ones, and the Cloudflare worker reads it |
+| `data/status.json` | Saved snapshot of site up/down checks. Shown on the Monitor tab when the worker can't be reached |
+| `data/site.json`, `data/categories.json`, `data/home.json`, `data/about.json`, `data/faq.json`, `data/disclaimer.json`, `data/donate.json`, `data/site-icons.json` | The files the rebuild job reads to write the pages |
+| `data/products.json` | The apps and downloads on the Products page. It is also served with the site so repeat visits are instant |
+| `data/main_script.json`, `data/supported_games.json`, `data/supported_executors.json`, `data/changelog.json` | Live Script Hub data. The Products page reads these from GitHub, so edits show up without redeploying; a copy pasted into `products.html` is the last resort |
+| `data/vouches.json`, `data/notes.md` | Data for the optional vouches panel, and an unused reference note |
+| `data/recent-additions.json` | Saved list behind the Atom feed; written by the daily job (may be absent until the first update) |
 
 ## Automation (GitHub Actions, `.github/workflows/`)
 | File | What it does |
 |---|---|
-| `update-links.yml` | Every day at 06:00 UTC runs `scripts/updater.py --merge` to add new sites to `info.json` |
-| `prune-dead.yml` | Every Monday at 04:00 UTC asks the monitor worker which sites are dead, removes them from `info.json` and adds them to `scripts/dead_sites.txt` |
+| `update-links.yml` | Every day at 06:00 UTC runs `scripts/updater.py --merge` to add new sites to `data/info.json` |
+| `prune-dead.yml` | Every Monday at 04:00 UTC asks the monitor worker which sites are dead, removes them from `data/info.json` and adds them to `scripts/dead_sites.txt` |
 
 ## Scripts (`scripts/`)
 | Path | What it does |
 |---|---|
-| `updater.py` | Used by the daily job. Pulls new sites from outside lists and merges them into `info.json` |
+| `updater.py` | Used by the daily job. Pulls new sites from outside lists and merges them into `data/info.json` |
 | `dead_sites.txt` | Blocklist of dead sites so they don't come back. Must stay next to `updater.py` |
-| `tools/` | Manual helpers, not used by the automation: `set-site-address.py` (changes the site address everywhere), `inject-monitor.py` and `inject-vouches.py` (paste code into `directory.html`; run from the repo root) and `fetch_vouches.py` |
-| `page-code/` | Code the inject tools paste into the page: `monitor.js` (monitor panel), `vouches.js`, `dpad.js` (gamepad navigation) |
+| `tools/` | Manual helpers, not used by the automation: `set-site-address.py` (changes the site address everywhere), `fetch_vouches.py`, plus legacy `inject-monitor.py` and `inject-vouches.py` for old pages only (current pages are generated) |
+| `page-code/` | Source snippets for the legacy inject tools: `monitor.js`, `vouches.js`, and `dpad.js` (gamepad navigation) |
 
 ## Cloudflare worker (`monitor-worker/`)
 | File | What it does |
@@ -60,8 +64,8 @@ Deploy or update it with `npx wrangler deploy` from inside `monitor-worker/`. Th
 4. Run `python scripts/tools/set-site-address.py https://your-address` once you know the final address (the `.vercel.app` one or your own domain), then commit. This updates the canonical links, share previews, `sitemap.xml` and `robots.txt`.
 
 How the repo is set up for it:
-- `vercel.json` turns on clean addresses, so `yoursite.com/directory`, `/products`, `/about` and `/donate` open the right page (the `.html` versions redirect to them). It also adds security headers, caches `assets/` for a week, and skips a redeploy when a push only touches data or scripts (the daily `info.json` update does not rebuild the site).
-- `.vercelignore` keeps `scripts/`, `monitor-worker/`, the data folders and `.github/` out of the deployed site. They stay in GitHub.
+- `vercel.json` turns on clean addresses, so `yoursite.com/directory`, `/products`, `/about` and `/donate` open the right page (the `.html` versions redirect to them). It also adds security headers, caches `assets/` for a week, and skips a redeploy when a push only touches data or scripts (the daily `data/info.json` update does not rebuild the site).
+- `.vercelignore` keeps `scripts/`, `monitor-worker/`, `.github/` and the private data files out of the deployed site. `data/products.json` is kept because the Products page reads it directly. They all stay in GitHub.
 - `404.html` is used automatically for any missing page. Vercel does not let a static site customize other error codes, so the pages in `errors/` only matter on a host you control.
 - The Cloudflare worker allows any website to read its `/status`, so the Monitor tab works on Vercel without changes.
 
@@ -110,9 +114,9 @@ Press Ctrl+C in the window.
 
 ## Things to edit by hand
 - **Directory "Last updated"**: in `directory.html` search `Last updated`; change the text AND `datetime="YYYY-MM-DD"`. Also update `lastmod` in `sitemap.xml`.
-- **Wallet addresses**: `donate.html`. The QR codes and Copy buttons read the address text, so edit only the text.
-- **Monitor address**: `MONITOR_API_URL` in `directory.html` and `scripts/page-code/monitor.js` use `https://sakura-monitor.fadded-market.workers.dev/status`. Change both if you ever move the worker.
-- **Site address**: pages and `sitemap.xml` use `https://sakuras-hub.github.io/Sakuras-Hub/` until you run `set-site-address.py`.
+- **Wallet addresses**: `data/donate.json`. The QR codes and Copy buttons use exactly that address. Any change is announced on Discord.
+- **Monitor address**: set `links.worker` in `data/site.json` and rebuild (or run `set-site-address.py`). The generated Directory page reads `window.SAKURA_CONFIG.statusUrl`; `scripts/page-code/monitor.js` is only a legacy fallback.
+- **Site address**: in `data/site.json` (or run `set-site-address.py https://…`). It is written into every page, the sitemap, robots.txt and the feed.
 
 ## Preview images
 
@@ -120,7 +124,7 @@ Press Ctrl+C in the window.
 
 ## Cleaning the Directory list
 
-The daily updater only adds new sites. Categories were cleaned by hand in `need for the website to work/info.json`. Streaming categories hold streaming sites only. Tools, guides and downloads sit in their own categories. Sites you never want back go in `scripts/dead_sites.txt`.
+The daily updater only adds new sites. Categories were cleaned by hand in `data/info.json`. Streaming categories hold streaming sites only. Tools, guides and downloads sit in their own categories. Sites you never want back go in `scripts/dead_sites.txt`.
 
 
 ## Discord feed (everything that happens to the directory)
@@ -145,7 +149,7 @@ Adult sites are only counted, never named (add `--show-nsfw` in the workflow, or
 `python scripts/tools/build-sections.py` writes `sections/*.html` (plain HTML lists, no adult or flagged sites) and adds them to `sitemap.xml`. The daily and weekly jobs run it for you. After you change the site address run `set-site-address.py` and then `build-sections.py`.
 
 ## Other tools
-`scripts/tools/optimize-images.py` shrinks share-preview images. `scripts/tools/discord_notify.py` is the Discord poster (try it with `--dry-run`). Fuse.js is Apache-2.0 licensed (`assets/vendor/fuse.LICENSE.txt`).
+The share images (`assets/og-*.png`, `preview.png`) are full-colour PNGs with the logo on top; don't run them through a palette optimiser, it makes the logo blotchy. `scripts/tools/discord_notify.py` is the Discord poster (try it with `--dry-run`). Fuse.js is Apache-2.0 licensed (`assets/vendor/fuse.LICENSE.txt`).
 
 ## Security headers
 `vercel.json` enforces a safe subset of a Content-Security-Policy and sends the full policy as *Report-Only*. After deploying, open each page with the browser console open: if you see "Content Security Policy" warnings, a host is missing from the list. When there are none, rename the header `Content-Security-Policy-Report-Only` to `Content-Security-Policy` and add `script-src`, `connect-src` etc. to the enforced one.
@@ -158,7 +162,7 @@ Adult sites are only counted, never named (add `--show-nsfw` in the workflow, or
 | `update-links.yml` | daily 06:00 UTC | pulls new sites from the source lists, rebuilds `sections/`, posts to Discord |
 | `prune-dead.yml` | weekly, Monday | takes the worker's 21-day-dead list, **re-checks each from GitHub's network**, removes only the ones dead from both |
 | `heartbeat.yml` | every 6 hours | alerts Discord if the worker stalls or the daily update is late, and turns scheduled jobs back on if GitHub switched them off |
-| `notify-changes.yml` | when you push edits to info.json | posts your manual changes to Discord |
+| `notify-changes.yml` | when you push edits to `data/info.json` | posts your manual changes to Discord |
 
 One-time cleanup: older monitors treated bot-protected ("blocked") sites as dead after 21 days, so some live sites may be on `scripts/dead_sites.txt`. On your own computer run `python scripts/tools/recheck_blocklist.py` to list them and `--apply` to take them off.
 
@@ -192,3 +196,30 @@ Repo > Settings > Code security: enable **Secret scanning** and **Push protectio
 **Accessibility tests.** `tests/a11y.test.mjs` scans every page with axe-core on every push. It cannot judge colour contrast (that needs a real browser; Lighthouse covers it).
 
 **Update flow for new sites at a glance:** visitor suggests > Discord > you run `add_site.py` > push > Discord post, section page and feed update, safety screening.
+
+## Editing the site (it is all JSON files)
+**Start with `EDITING.md`.** It has the editing steps, the six JSON rules and copy-and-paste examples for every common change (new FAQ question, new app, new donation address, new menu link, new category and more). Every example in it is tested, so it works as written.
+
+| I want to change… | File |
+|---|---|
+| Discord invite, GitHub link, repo, branch, worker address, site name or address, top menu, footer links | `data/site.json` |
+| Home page title, tagline, link buttons, round social buttons | `data/home.json` |
+| Text of About / FAQ / Disclaimer (add, edit, reorder, delete cards) | `data/about.json`, `data/faq.json`, `data/disclaimer.json` |
+| Support page text and donation addresses | `data/donate.json` |
+| What Google and Discord show for a page | the `"seo"` part of that page's file (Directory and Products: `data/site.json`) |
+| Directory category names, emoji, and which sections belong where | `data/categories.json` |
+| Apps, downloads, feature lists, "coming soon" | `data/products.json` |
+| Which sites are listed | `data/info.json` (the daily job also adds new ones) |
+| Monitor limits (failed checks to confirm "down", days until removal, daily status hour, caps for reports and suggestions, the list it reads) | Cloudflare dashboard › worker › Settings › Variables (see `monitor-worker/SETUP.md`) |
+| Discord webhook(s), Safe Browsing key | GitHub secrets and Cloudflare secrets (see `START-HERE.md`) |
+| Your website address for alerts and the weekly speed check | GitHub variables `SITE_URL` and `SITE_BASE_URL` |
+
+**What happens after you commit.** Changes to anything in `data/` start the GitHub job *Rebuild pages from the JSON files*, which rewrites the pages (the parts between `<!-- @gen:… -->` markers; do not edit those by hand) and commits the result. If a file has a mistake the job changes nothing and Discord tells you which file and item. If a donation address or an important link changes, Discord is told that too, so a stolen password cannot quietly swap your wallet. `data/products.json` is read directly by the Products page; a check runs when it changes and every Monday (it also opens every download link). To check by hand on a computer: `python scripts/tools/build_site.py --check` and `python scripts/tools/check_products.py --check-links`.
+
+**Still written in the code, on purpose**
+- The look of the site (CSS, animations, petal effect).
+- The Products page's two built-in tools (Sakura Suit and Script Hub) and Script Hub's last-resort fallback copy. Script Hub's real content is data: `data/*.json`.
+- Third-party services the pages call (the exploit status API, the temp-mail tool, favicon service).
+- Schedules (when the daily and weekly jobs run): the `cron:` line at the top of each file in `.github/workflows/`, editable on GitHub with the pencil.
+- The text of the 404 and error pages, and the Directory page's own interface wording.
+- The single `data/` folder: it is the repo layout.

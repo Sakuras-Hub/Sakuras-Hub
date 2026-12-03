@@ -12,22 +12,22 @@
       content="This page doesn’t exist. It may have moved, or the link might be wrong."
     />
     <meta name="theme-color" content="#06060d" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <meta name="robots" content="noindex, nofollow" />
     <meta
       property="og:description"
       content="Who Sakura is and what Sakura does."
     />
-    <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96" />
-    <link rel="apple-touch-icon" href="/assets/icon-180.png" sizes="180x180" />
+    <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180" />
     <link
       rel="preload"
-      href="/assets/fonts/inter-latin.woff2"
+      href="assets/fonts/inter-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -739,46 +739,38 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- site-nav:start -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+<!-- site-nav:end -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
 
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <main class="page">
-      <header class="site-nav">
-        <a class="brand" href="/">Sakura’s Hub</a>
-        <nav aria-label="Main"><a href="/directory">Directory</a><a href="/products">Products</a><a href="/about">About</a><a href="/donate">Support</a></nav>
-      </header>
       <h1 class="code" aria-label="Error 404">404</h1>
       <p class="err-title">Page not found</p>
       <p class="intro">This page doesn’t exist. It may have moved, or the link might be wrong.</p>
@@ -790,24 +782,24 @@
           ><span class="txt"><span class="t">Back to the hub</span><span class="sub">Start from the home page</span></span
           ><span class="ar" aria-hidden="true">→</span>
         </a>
-        <a class="link" href="/directory">
+        <a class="link" href="directory.html">
           <span class="ic" aria-hidden="true">🔐</span
           ><span class="txt"><span class="t">Directory</span><span class="sub">Streaming, reading, gaming and privacy sites</span></span
           ><span class="ar" aria-hidden="true">→</span>
         </a>
-        <a class="link" href="/products">
+        <a class="link" href="products.html">
           <span class="ic" aria-hidden="true">📜</span
           ><span class="txt"><span class="t">Products</span><span class="sub">What I’ve made and still update</span></span
           ><span class="ar" aria-hidden="true">→</span>
         </a>
-        <a class="link" href="/about">
+        <a class="link" href="about.html">
           <span class="ic" aria-hidden="true">👋</span
           ><span class="txt"><span class="t">About Me</span><span class="sub">About me and my work</span></span
           ><span class="ar" aria-hidden="true">→</span>
         </a>
       </nav>
 
-      <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/disclaimer.html">Disclaimer</a></footer>
+      <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="disclaimer.html">Disclaimer</a></footer>
     </main>
 
     <canvas
@@ -1259,5 +1251,6 @@
         }
       })();
     </script>
-  </body>
+<script src="assets/site-nav.js" data-site-nav defer></script>
+</body>
 </html>

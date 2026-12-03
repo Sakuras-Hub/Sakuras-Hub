@@ -33,7 +33,7 @@
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -700,140 +700,93 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- @gen:nav  generated from the JSON files (see EDITING.md); do not edit here -->
+      <header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+      <!-- @/gen:nav -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
 
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <main class="page">
-      <header class="site-nav">
-        <a class="brand" href="index.html">Sakura’s Hub</a>
-        <nav aria-label="Main"><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="donate.html">Support</a></nav>
-      </header>
+      <!-- @gen:content  generated from the JSON files (see EDITING.md); do not edit here -->
       <h1 class="name">Disclaimer</h1>
       <p class="bio">Read this before you use the site.</p>
-
       <section class="cards" aria-label="Disclaimer">
         <article class="card wide">
           <h2>What this site is</h2>
-          <p>
-            Sakura’s Hub is a personal project. The Directory is a list of links to sites run by other people. I don’t own, host or control any of them.
-          </p>
+          <p>Sakura’s Hub is a personal project. The Directory is a list of links to sites run by other people. I don’t own, host or control any of them.</p>
         </article>
-
         <article class="card wide">
           <h2>Third-party sites</h2>
-          <p>
-            Listing a site is not an endorsement. Sites change, go offline or turn harmful without warning. The Monitor shows whether a site responds, not whether it is safe. Visit them at your own risk and keep your browser and an ad blocker up to date.
-          </p>
+          <p>Listing a site is not an endorsement. Sites change, go offline or turn harmful without warning. The Monitor shows whether a site responds, not whether it is safe. Visit them at your own risk and keep your browser and an ad blocker up to date.</p>
         </article>
-
         <article class="card wide">
           <h2>Adult content</h2>
-          <p>
-            Some entries are for adults. They stay hidden until you turn on 18+ in the Directory. Turn it on only if you are 18 or older, or the age of majority where you live.
-          </p>
+          <p>Some entries are for adults. They stay hidden until you turn on 18+ in the Directory. Turn it on only if you are 18 or older, or the age of majority where you live.</p>
         </article>
-
         <article class="card wide">
           <h2>Laws where you live</h2>
-          <p>
-            Copyright, streaming and download rules differ by country. You are responsible for following the laws where you live.
-          </p>
+          <p>Copyright, streaming and download rules differ by country. You are responsible for following the laws where you live.</p>
         </article>
-
         <article class="card wide">
           <h2>My own tools and scripts</h2>
-          <p>
-            The apps, scripts and tools on the Products page come as they are, with no promise that they work or keep working. Scripts for games can get an account banned. You use them at your own risk.
-          </p>
+          <p>The apps, scripts and tools on the Products page come as they are, with no promise that they work or keep working. Scripts for games can get an account banned. You use them at your own risk.</p>
         </article>
-
         <article class="card wide">
           <h2>Privacy</h2>
-          <p>
-            The site has no ads, no analytics and no cookies. Your light or dark theme, favorites, recently visited sites (never adult ones) and a dismissed safety tip are saved in your own browser and nowhere else. The Recently visited list can be cleared with its Clear button.
-          </p>
-          <p>
-            Vercel hosts the site and may log standard request data, such as your IP address. A few features load data from other services, and those services see your IP address like any website you visit: GitHub (the Directory list and Script Hub data), Cloudflare (the Monitor), GuerrillaMail (the throwaway inbox in the Suit) and weao.xyz (live executor status).
-          </p>
+          <p>The site has no ads, no analytics and no cookies. Your light or dark theme, favorites, recently visited sites (never adult ones) and a dismissed safety tip are saved in your own browser and nowhere else. The Recently visited list can be cleared with its Clear button.</p>
+          <p>Vercel hosts the site and may log standard request data, such as your IP address. A few features load data from other services, and those services see your IP address like any website you visit: GitHub (the Directory list and Script Hub data), Cloudflare (the Monitor), GuerrillaMail (the throwaway inbox in the Suit) and weao.xyz (live executor status).</p>
         </article>
-
         <article class="card wide">
           <h2>Report a link or ask for a removal</h2>
-          <p>
-            Tap the flag on any site’s card in the Directory to report it, or join my Discord server and open a ticket. Tell me which link is dead, unsafe or wrong. If you own a listed site and want it removed, open a ticket (not the flag button) and tell me how to confirm it is yours. Removal requests from verified owners are honoured. I don’t give out an email address.
-          </p>
+          <p>Tap the flag on any site’s card in the Directory to report it, or join my Discord server and open a ticket. Tell me which link is dead, unsafe or wrong. If you own a listed site and want it removed, open a ticket (not the flag button) and tell me how to confirm it is yours. Removal requests from verified owners are honoured. I don’t give out an email address.</p>
           <a class="link" style="margin-top:14px" href="https://discord.gg/8xVxy8Hc6v" target="_blank" rel="noopener noreferrer">
-            <span class="ic" aria-hidden="true">🎫</span
-            ><span class="txt"
-              ><span class="t">Open a ticket</span
-              ><span class="sub">Join the Discord server</span></span
-            ><span class="ar" aria-hidden="true">→</span>
-          </a>
+          <span class="ic" aria-hidden="true">🎫</span><span class="txt"><span class="t">Open a ticket</span><span class="sub">Join the Discord server</span></span><span class="ar" aria-hidden="true">→</span>
+        </a>
         </article>
-
         <article class="card wide">
           <h2>Donations</h2>
-          <p>
-            Donations are optional. Crypto payments can’t be reversed, so check the address before you send.
-          </p>
+          <p>Donations are optional. Crypto payments can’t be reversed, so check the address before you send.</p>
         </article>
-
         <article class="card wide">
           <h2>Changes</h2>
-          <p>
-            I may update this page at any time. Last updated: <time datetime="2026-11-12">November 12, 2026</time>.
-          </p>
+          <p>I may update this page at any time. Last updated: <time datetime="2026-11-12">November 12, 2026</time>.</p>
         </article>
       </section>
-
       <nav class="links back" aria-label="More">
         <a class="link" href="directory.html">
-          <span class="ic" aria-hidden="true">🔐</span
-          ><span class="txt"
-            ><span class="t">Directory</span
-            ><span class="sub">Streaming, reading, gaming and privacy sites</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">🔐</span><span class="txt"><span class="t">Directory</span><span class="sub">Streaming, reading, gaming and privacy sites</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
         <a class="link" href="index.html">
-          <span class="ic" aria-hidden="true">←</span
-          ><span class="txt"><span class="t">Back to the hub</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">←</span><span class="txt"><span class="t">Back to the hub</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
       </nav>
-
       <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="disclaimer.html">Disclaimer</a></footer>
+      <!-- @/gen:content -->
     </main>
 
     <canvas
@@ -1280,5 +1233,6 @@
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>

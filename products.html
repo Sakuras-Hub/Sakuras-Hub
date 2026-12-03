@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ============================================================
@@ -1231,6 +1231,17 @@ body::before,.hero::before{display:none}
 .app h3{font-size:.97rem;font-weight:720;letter-spacing:-.015em;line-height:1.25}
 .app .ver{font-size:.72rem;color:var(--muted2);font-weight:600}
 .app p{color:var(--muted);font-size:.84rem;line-height:1.55}
+.app-more{border-top:1px solid var(--border);padding-top:10px}
+.app-more summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--accent-text);list-style:none}
+.app-more summary::-webkit-details-marker{display:none}
+.app-more summary::before{content:"+ ";font-weight:800}
+.app-more[open] summary::before{content:"\2212  "}
+.app-more summary:focus-visible{outline:2px solid rgba(var(--accent-rgb),.5);outline-offset:3px;border-radius:6px}
+.app-features h4{font-size:.76rem;font-weight:720;letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin:14px 0 6px}
+.app-features ul{margin:0;padding-left:18px;color:var(--muted);font-size:.8rem;line-height:1.55}
+.app-features li{margin:0 0 4px}
+.app-note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.74rem;color:var(--muted2)}
+.app-note a{color:var(--accent-text)}
 .app-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 15px;
   background:linear-gradient(180deg,var(--accent),#e8478f);color:var(--accent-contrast);border:1px solid transparent;transition:filter .16s,transform .16s}
@@ -1278,22 +1289,36 @@ html[data-theme="light"] .plat-tab .n{background:rgba(24,18,40,.07)}
 html[data-theme="light"] .status.beta{color:var(--purple-text)}
 html[data-theme="light"] .tile{background:linear-gradient(145deg,rgba(var(--accent-rgb),.14),rgba(116,54,204,.12))}
 </style>
-<script>(function(){try{var s=localStorage.getItem("sakura-theme");var d=(s==="light"||s==="dark")?s:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<script>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<!-- @gen:config  generated from the JSON files (see EDITING.md); do not edit here -->
+      <script>window.SAKURA_CONFIG={"name":"Sakura’s Hub","address":"https://sakuras-hub.github.io/Sakuras-Hub/","discord":"https://discord.gg/8xVxy8Hc6v","github":"https://github.com/Sakuras-Hub","repo":"Sakuras-Hub/Sakuras-Hub","branch":"main","worker":"https://sakura-monitor.fadded-market.workers.dev","raw":"https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/","infoUrl":"https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/info.json","dataBases":["https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/"],"productsUrls":["data/products.json","https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/products.json"],"statusUrl":"https://sakura-monitor.fadded-market.workers.dev/status","summaryUrl":"https://sakura-monitor.fadded-market.workers.dev/summary"};document.addEventListener('DOMContentLoaded',function(){var C=window.SAKURA_CONFIG;document.querySelectorAll('[data-cfg-href]').forEach(function(a){var v=C[a.getAttribute('data-cfg-href')];if(v)a.setAttribute('href',v);});});</script>
+      <!-- @/gen:config -->
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
 </head>
 <body>
-<canvas id="petalsBack" class="petal-canvas petal-back" aria-hidden="true"></canvas>
-
-<nav class="top">
-  <div class="brand"><span class="m">Sakura’s<span class="brand-x"> Products</span></span></div>
-  <div class="nav-links">
-    <a href="index.html" class="hub-link">Hub</a>
-    <a href="#home" class="active" data-view="home">Home</a>
-    <a href="#apps" data-scroll="apps">Apps</a>
-    <a href="#suit" data-view="suit">Suit</a>
-    <a href="#script-hub" data-view="script-hub">Script Hub</a>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+<!-- site-nav:start -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html" aria-current="page">Products</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
   </div>
-</nav>
+</header>
+<!-- site-nav:end -->
+<canvas id="petalsBack" class="petal-canvas petal-back" aria-hidden="true"></canvas>
 
 <div class="view show" id="view-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1306,16 +1331,16 @@ html[data-theme="light"] .tile{background:linear-gradient(145deg,rgba(var(--acce
   </defs>
 </svg>
 
-<header class="hero">
-  <h1 class="hero-title">Sakura’s <span>Products</span></h1>
+<section class="hero" aria-labelledby="products-h">
+  <h1 class="hero-title" id="products-h">Sakura’s <span>Products</span></h1>
   <p class="hero-sub">Free tools and apps, built by one person. Use the web tools right here in your browser, or grab a native app for Windows, Linux, Android or macOS.</p>
   <div class="hero-links">
     <a href="#apps" data-scroll="apps">Browse apps</a>
     <a href="#suit" data-view="suit">Open the Suit</a>
     <a href="#script-hub" data-view="script-hub">Script Hub</a>
   </div>
-  <div class="hero-plats" id="heroPlats" aria-label="Jump to a platform"></div>
-</header>
+  <div class="hero-plats" id="heroPlats" role="group" aria-label="Jump to a platform"></div>
+</section>
 
 <section class="home-section" id="tools" aria-labelledby="tools-h">
   <div class="home-head">
@@ -1670,12 +1695,9 @@ function initViewTabs(){
 
 function initHome(){
   /* ------------------------------------------------------------------
-     EDIT HERE. Add your apps and roadmap items to these lists.
-     App fields:   name, desc, icon (emoji), version, tags[], href,
-                   action (button label), status ('beta' | 'new' | 'soon')
-     Leave href empty and the button shows as "Coming soon".
-     Roadmap:      name, desc, icon, platforms[] (e.g. ['Windows','Android']),
-                   eta (e.g. 'Winter 2026'), status ('soon' | 'beta')
+     The apps and the roadmap are NOT written here. They are read from
+     data/products.json in the data folder. Edit that file on
+     GitHub. See EDITING.md.
      ------------------------------------------------------------------ */
   var PLATFORMS = [
     { id: 'windows', name: 'Windows', icon: 'i-windows' },
@@ -1733,14 +1755,34 @@ function initHome(){
       a.tags.forEach(function(x){ tg.appendChild(el('span', 'tag', x)); });
       c.appendChild(tg);
     }
+    if (a.features && a.features.length){
+      var det = el('details', 'app-more');
+      det.appendChild(el('summary', null, 'All features'));
+      var box = el('div', 'app-features');
+      a.features.forEach(function(sec){
+        box.appendChild(el('h4', null, sec.h));
+        var ul = el('ul');
+        sec.items.forEach(function(it){ ul.appendChild(el('li', null, it)); });
+        box.appendChild(ul);
+      });
+      det.appendChild(box);
+      c.appendChild(det);
+    }
     var foot = el('div', 'app-foot');
     var href = safeHref(a.href);
     var btn = el('a', 'btn', href ? (a.action || 'Download') : 'Coming soon');
-    if (href){ btn.href = href; if (/^https?:/i.test(href)){ btn.target = '_blank'; btn.rel = 'noopener'; } }
+    if (href){ btn.href = href; if (a.direct){ btn.rel = 'noopener'; btn.setAttribute('download', ''); } else if (/^https?:/i.test(href)){ btn.target = '_blank'; btn.rel = 'noopener'; } }
     else btn.setAttribute('aria-disabled', 'true');
     foot.appendChild(btn);
     var s = statusChip(a.status); if (s) foot.appendChild(s);
     c.appendChild(foot);
+    if (a.note || a.more){
+      var meta = el('div', 'app-note');
+      if (a.note) meta.appendChild(el('span', null, a.note));
+      var mhref = safeHref(a.more);
+      if (mhref){ var ml = el('a', null, 'Release page'); ml.href = mhref; ml.target = '_blank'; ml.rel = 'noopener'; meta.appendChild(ml); }
+      c.appendChild(meta);
+    }
     return c;
   }
 
@@ -1768,87 +1810,175 @@ function initHome(){
     try { sessionStorage.setItem('sakura-plat', id); } catch (e) {}
   }
 
-  PLATFORMS.forEach(function(p){
-    var list = APPS[p.id] || [];
+  function renderAll(){
+    tabs.textContent = ''; panels.textContent = ''; road.textContent = '';
+    if (chips) chips.textContent = '';
+    PLATFORMS.forEach(function(p){
+      var list = APPS[p.id] || [];
 
-    var tb = el('button', 'plat-tab');
-    tb.type = 'button'; tb.id = 'plat-tab-' + p.id;
-    tb.setAttribute('role', 'tab');
-    tb.setAttribute('aria-controls', 'plat-panel-' + p.id);
-    tb.appendChild(icon(p.icon));
-    tb.appendChild(el('span', null, p.name));
-    tb.appendChild(el('span', 'n', String(list.length)));
-    tb.addEventListener('click', function(){ select(p.id); });
-    tb.addEventListener('keydown', function(e){
-      var i = order.indexOf(p.id), n = -1;
-      if (e.key === 'ArrowRight') n = (i + 1) % order.length;
-      else if (e.key === 'ArrowLeft') n = (i - 1 + order.length) % order.length;
-      else if (e.key === 'Home') n = 0;
-      else if (e.key === 'End') n = order.length - 1;
-      if (n > -1){ e.preventDefault(); select(order[n], true); }
-    });
-    tabs.appendChild(tb);
-
-    var pn = el('div', 'plat-panel');
-    pn.id = 'plat-panel-' + p.id;
-    pn.setAttribute('role', 'tabpanel');
-    pn.setAttribute('aria-labelledby', 'plat-tab-' + p.id);
-    if (list.length){
-      var g = el('div', 'app-grid');
-      list.forEach(function(a){ g.appendChild(appCard(a)); });
-      pn.appendChild(g);
-    } else pn.appendChild(emptyPanel(p));
-    panels.appendChild(pn);
-
-    if (chips){
-      var ch = el('button', 'plat-chip');
-      ch.type = 'button';
-      ch.appendChild(icon(p.icon));
-      ch.appendChild(el('span', null, p.name));
-      if (list.length) ch.appendChild(el('span', 'n', String(list.length)));
-      ch.addEventListener('click', function(){
-        select(p.id);
-        var s = document.getElementById('apps');
-        if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var tb = el('button', 'plat-tab');
+      tb.type = 'button'; tb.id = 'plat-tab-' + p.id;
+      tb.setAttribute('role', 'tab');
+      tb.setAttribute('aria-controls', 'plat-panel-' + p.id);
+      tb.appendChild(icon(p.icon));
+      tb.appendChild(el('span', null, p.name));
+      tb.appendChild(el('span', 'n', String(list.length)));
+      tb.addEventListener('click', function(){ select(p.id); });
+      tb.addEventListener('keydown', function(e){
+        var i = order.indexOf(p.id), n = -1;
+        if (e.key === 'ArrowRight') n = (i + 1) % order.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + order.length) % order.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = order.length - 1;
+        if (n > -1){ e.preventDefault(); select(order[n], true); }
       });
-      chips.appendChild(ch);
-    }
-  });
+      tabs.appendChild(tb);
 
-  var saved = null;
-  try { saved = sessionStorage.getItem('sakura-plat'); } catch (e) {}
-  var first = order.filter(function(id){ return (APPS[id] || []).length; })[0] || 'windows';
-  select(order.indexOf(saved) > -1 ? saved : first);
+      var pn = el('div', 'plat-panel');
+      pn.id = 'plat-panel-' + p.id;
+      pn.setAttribute('role', 'tabpanel');
+      pn.setAttribute('aria-labelledby', 'plat-tab-' + p.id);
+      if (list.length){
+        var g = el('div', 'app-grid');
+        list.forEach(function(a){ g.appendChild(appCard(a)); });
+        pn.appendChild(g);
+      } else pn.appendChild(emptyPanel(p));
+      panels.appendChild(pn);
 
-  /* roadmap */
-  if (UPCOMING.length){
-    UPCOMING.forEach(function(u){
-      var c = el('article', 'road-card');
-      var top = el('div', 'app-top');
-      top.appendChild(el('span', 'tile', u.icon || '🌸'));
-      var t = el('div');
-      t.appendChild(el('h3', null, u.name));
-      top.appendChild(t);
-      c.appendChild(top);
-      if (u.desc) c.appendChild(el('p', null, u.desc));
-      if (u.platforms && u.platforms.length){
-        var tg = el('div', 'tags');
-        u.platforms.forEach(function(x){ tg.appendChild(el('span', 'tag', x)); });
-        c.appendChild(tg);
+      if (chips){
+        var ch = el('button', 'plat-chip');
+        ch.type = 'button';
+        ch.appendChild(icon(p.icon));
+        ch.appendChild(el('span', null, p.name));
+        if (list.length) ch.appendChild(el('span', 'n', String(list.length)));
+        ch.addEventListener('click', function(){
+          select(p.id);
+          var s = document.getElementById('apps');
+          if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        chips.appendChild(ch);
       }
-      var m = el('div', 'road-meta');
-      m.appendChild(el('span', null, u.eta || 'Date to be announced'));
-      var s = statusChip(u.status || 'soon'); if (s) m.appendChild(s);
-      c.appendChild(m);
-      road.appendChild(c);
     });
-  } else {
-    var v = el('div', 'void road-void');
-    v.appendChild(icon('i-spark'));
-    v.appendChild(el('b', null, 'Nothing announced yet'));
-    v.appendChild(el('span', null, 'New apps and tools will show up here before they launch.'));
-    road.appendChild(v);
+
+    var saved = null;
+    try { saved = sessionStorage.getItem('sakura-plat'); } catch (e) {}
+    var first = order.filter(function(id){ return (APPS[id] || []).length; })[0] || 'windows';
+    select(order.indexOf(saved) > -1 ? saved : first);
+
+    /* roadmap */
+    if (UPCOMING.length){
+      UPCOMING.forEach(function(u){
+        var c = el('article', 'road-card');
+        var top = el('div', 'app-top');
+        top.appendChild(el('span', 'tile', u.icon || '🌸'));
+        var t = el('div');
+        t.appendChild(el('h3', null, u.name));
+        top.appendChild(t);
+        c.appendChild(top);
+        if (u.desc) c.appendChild(el('p', null, u.desc));
+        if (u.platforms && u.platforms.length){
+          var tg = el('div', 'tags');
+          u.platforms.forEach(function(x){ tg.appendChild(el('span', 'tag', x)); });
+          c.appendChild(tg);
+        }
+        var m = el('div', 'road-meta');
+        m.appendChild(el('span', null, u.eta || 'Date to be announced'));
+        var s = statusChip(u.status || 'soon'); if (s) m.appendChild(s);
+        c.appendChild(m);
+        road.appendChild(c);
+      });
+    } else {
+      var v = el('div', 'void road-void');
+      v.appendChild(icon('i-spark'));
+      v.appendChild(el('b', null, 'Nothing announced yet'));
+      v.appendChild(el('span', null, 'New apps and tools will show up here before they launch.'));
+      road.appendChild(v);
+    }
   }
+
+  /* ---- load products.json from data/ (with a saved copy so repeat visits are instant) ---- */
+  var CACHE_KEY = 'sakura-products-v1';
+  var SOURCES = window.SAKURA_CONFIG.productsUrls;
+  function str(v, max){ return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
+  function strList(v, n, max){
+    var out = [];
+    (Array.isArray(v) ? v : []).slice(0, n).forEach(function(x){ x = str(x, max); if (x) out.push(x); });
+    return out;
+  }
+  function cleanApp(a){
+    if (!a || typeof a !== 'object') return null;
+    var name = str(a.name, 80);
+    if (!name) return null;
+    var out = {
+      name: name, icon: str(a.icon, 8) || '🌸', version: str(String(a.version == null ? '' : a.version), 20),
+      desc: str(a.desc, 700), tags: strList(a.tags, 8, 30), href: str(a.href, 500), direct: a.direct === true,
+      action: str(a.action, 30), note: str(a.note, 80), more: str(a.more, 500),
+      status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: []
+    };
+    (Array.isArray(a.features) ? a.features : []).slice(0, 12).forEach(function(sec){
+      if (!sec || typeof sec !== 'object') return;
+      var h = str(sec.h, 80), items = strList(sec.items, 30, 500);
+      if (h && items.length) out.features.push({ h: h, items: items });
+    });
+    return out;
+  }
+  function cleanUpcoming(u){
+    if (!u || typeof u !== 'object') return null;
+    var name = str(u.name, 80);
+    if (!name) return null;
+    return {
+      name: name, icon: str(u.icon, 8) || '🌸', desc: str(u.desc, 700), platforms: strList(u.platforms, 6, 20),
+      eta: str(u.eta, 40), status: /^(new|beta|soon)$/.test(u.status) ? u.status : 'soon'
+    };
+  }
+  function applyData(raw){
+    var apps = (raw && raw.apps && typeof raw.apps === 'object') ? raw.apps : {};
+    PLATFORMS.forEach(function(p){
+      APPS[p.id] = (Array.isArray(apps[p.id]) ? apps[p.id] : []).map(cleanApp).filter(Boolean);
+    });
+    UPCOMING = (raw && Array.isArray(raw.upcoming) ? raw.upcoming : []).map(cleanUpcoming).filter(Boolean);
+    renderAll();
+  }
+  function showMessage(title, text, retry){
+    tabs.textContent = ''; panels.textContent = ''; road.textContent = '';
+    if (chips) chips.textContent = '';
+    var v = el('div', 'void');
+    v.appendChild(icon('i-spark'));
+    v.appendChild(el('b', null, title));
+    v.appendChild(el('span', null, text));
+    if (retry){
+      var b = el('button', 'btn', 'Try again');
+      b.type = 'button';
+      b.addEventListener('click', load);
+      v.appendChild(b);
+    }
+    panels.appendChild(v);
+  }
+  function readCache(){
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function fetchFrom(i){
+    if (i >= SOURCES.length) return Promise.reject(new Error('no source'));
+    return fetch(SOURCES[i], { cache: 'no-cache' })
+      .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){ if (!d || typeof d !== 'object' || !d.apps) throw new Error('shape'); return d; })
+      .catch(function(){ return fetchFrom(i + 1); });
+  }
+  function load(){
+    var cached = readCache();
+    var shown = !!(cached && cached.apps);
+    if (shown) applyData(cached); else showMessage('Loading apps…', 'One moment.', false);
+    fetchFrom(0).then(function(data){
+      var fresh = JSON.stringify(data);
+      if (!shown || fresh !== JSON.stringify(cached)){
+        applyData(data);
+        try { localStorage.setItem(CACHE_KEY, fresh); } catch (e) {}
+      }
+    }).catch(function(){
+      if (!shown) showMessage('Could not load the app list', 'Check your connection and try again.', true);
+    });
+  }
+  load();
 }
 
 /* ---------- Sakura petal rain (pixel-blossom port of the desktop app) ---------- */
@@ -3640,13 +3770,9 @@ initViewTabs();
     }
   });
 
-  // Newest data comes from the repo's script-hub-data folder on GitHub. The old
-  // data folder is the fallback, and the copies pasted above are the last resort
-  // if GitHub can't be reached.
-  var DATA_BASES = [
-    'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/script-hub-data/',
-    'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/need%20for%20the%20website%20to%20work/'
-  ];
+  // Newest data comes from the repo's data folder on GitHub. The copies pasted
+  // above are the last resort if GitHub can't be reached.
+  var DATA_BASES = window.SAKURA_CONFIG.dataBases;
   function isArr(d) { return Array.isArray(d); }
   function isStr(d) { return typeof d === 'string'; }
   function fetchRepoJson(name, isValid) {
@@ -3695,5 +3821,6 @@ initViewTabs();
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>

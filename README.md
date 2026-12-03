@@ -132,7 +132,7 @@
 <table align="center">
   <tr>
     <td align="center" bgcolor="0a0a14" style="background: #0a0a14; border: 1px solid #ff00ff20; border-radius: 14px; padding: 20px 30px;">
-      <a href="https://sakuras-hub.vercel.app/" style="text-decoration: none;">
+      <a href="https://github.com/Sakuras-Hub/Sakuras-Hub" style="text-decoration: none;">
         <samp><b style="color:#ff00ff; font-size:18px;">📁 Sakuras-Hub/Sakuras-Hub</b></samp>
         <br/>
         <samp><sub style="color:#e2ddf2;">The main hub — scripts, tools, resources & more</sub></samp>
@@ -153,10 +153,8 @@
 
 | Path | What it is |
 |---|---|
-| `index.html`, `directory.html`, `products.html`, `about.html`, `donate.html`, `disclaimer.html`, `404.html` | The website pages |
-| `script-hub-data/` | Script Hub data the Products page reads live |
-| `need for the website to work/info.json` | Site list for the Directory (name must not change) |
-| `status/` | Status data |
+| `index.html`, `directory.html`, `products.html`, `about.html`, `faq.html`, `donate.html`, `disclaimer.html`, `404.html`, `offline.html` | The website pages |
+| `data/` | Every JSON file the site uses: page text, settings, site list, products and Script Hub data |
 | `monitor-worker/` | Cloudflare Worker that checks sites every 2 minutes |
 | `scripts/` | Updater and helper scripts |
 | `.github/workflows/` | Daily link update and weekly dead-site prune |
@@ -183,7 +181,7 @@ Open http://localhost:8000
 <br/>
 
 <p align="center">
-  <a href="https://sakuras-hub.vercel.app/">
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/">
     <img src="https://img.shields.io/badge/WEBSITE-151225?style=for-the-badge&logo=firefoxbrowser&logoColor=ff88ff&color=ff00ff" />
   </a>
   <a href="https://discord.gg/f4X4jSRpHC">

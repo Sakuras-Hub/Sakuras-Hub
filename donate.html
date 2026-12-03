@@ -33,7 +33,7 @@
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -714,53 +714,42 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- @gen:nav  generated from the JSON files (see EDITING.md); do not edit here -->
+      <header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="donate.html" aria-current="page">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+      <!-- @/gen:nav -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
 
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <main class="page">
-      <header class="site-nav">
-        <a class="brand" href="index.html">Sakura’s Hub</a>
-        <nav aria-label="Main"><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="donate.html" aria-current="page">Support</a></nav>
-      </header>
+      <!-- @gen:content  generated from the JSON files (see EDITING.md); do not edit here -->
       <h1 class="name">Support</h1>
       <p class="bio">Free, no ads, no keys. Donations keep it running.</p>
-      <p class="intro">
-        Donations pay for hosting and my time. None is required. Thank you.
-      </p>
-
-      <!-- Wallet addresses. The QR code and the Copy button read the address from the text, so this is the only place to edit. -->
+      <p class="intro">Donations pay for hosting and my time. None is required. Thank you.</p>
       <section class="coins" aria-label="Donation addresses">
         <article class="coin" data-scheme="bitcoin">
           <div class="coin-head">
@@ -774,7 +763,6 @@
           <code class="addr">bc1q93g27pha9ymekw095m5f3qg0mm2vres3qawfl0</code>
           <button class="copy" type="button" aria-live="polite">Copy address</button>
         </article>
-
         <article class="coin" data-scheme="litecoin">
           <div class="coin-head">
             <span class="badge" aria-hidden="true">LTC</span>
@@ -787,7 +775,6 @@
           <code class="addr">ltc1qhd93zwejcnz2emx7dqnefxu72wv5h94q4x95ut</code>
           <button class="copy" type="button" aria-live="polite">Copy address</button>
         </article>
-
         <article class="coin" data-scheme="ethereum">
           <div class="coin-head">
             <span class="badge" aria-hidden="true">ETH</span>
@@ -800,7 +787,6 @@
           <code class="addr">0x42F32BA4B62486dA79dce7680Fd6e94c46fe3308</code>
           <button class="copy" type="button" aria-live="polite">Copy address</button>
         </article>
-
         <article class="coin" data-scheme="monero">
           <div class="coin-head">
             <span class="badge" aria-hidden="true">XMR</span>
@@ -813,7 +799,6 @@
           <code class="addr">4AzXYVu9MnWgeuygLZc1cShpDXiBX8CJKWvj1wxubo1A8z466wrpUiGDi5utkHhaZgVtg7jnXfEtPB8Xv3e5zf9GGYHGffi</code>
           <button class="copy" type="button" aria-live="polite">Copy address</button>
         </article>
-
         <article class="coin" data-scheme="solana">
           <div class="coin-head">
             <span class="badge" aria-hidden="true">SOL</span>
@@ -827,23 +812,14 @@
           <button class="copy" type="button" aria-live="polite">Copy address</button>
         </article>
       </section>
-
-      <p class="note">
-        Send each coin only to its own address. Before you send, check that the
-        first and last few characters of the address match this page. Some
-        malware swaps copied addresses.
-      </p>
-
+      <p class="note">Send each coin only to its own address. Before you send, check that the first and last few characters of the address match this page. Some malware swaps copied addresses.</p>
       <nav class="links back" aria-label="Back">
         <a class="link" href="index.html">
-          <span class="ic" aria-hidden="true">←</span
-          ><span class="txt"
-            ><span class="t">Back to the hub</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">←</span><span class="txt"><span class="t">Back to the hub</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
       </nav>
-
       <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="disclaimer.html">Disclaimer</a></footer>
+      <!-- @/gen:content -->
     </main>
 
     <canvas
@@ -3661,5 +3637,6 @@ var qrcode = function() {
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>

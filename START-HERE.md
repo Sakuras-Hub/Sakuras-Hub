@@ -27,14 +27,12 @@ From the `monitor-worker/` folder on your computer:
     npx wrangler secret put DISCORD_WEBHOOK_URL_ALERTS   (optional, second webhook)
     npx wrangler deploy
 
-Then open `https://sakura-monitor.fadded-market.workers.dev/health`. After a few minutes it should say `"ok": true`.
+Then open `https://sakura-monitor.<your-subdomain>.workers.dev/health`. After a few minutes it should say `"ok": true`.
 Optional worker setting: `ALLOWED_ORIGINS` = your site address, so only your site can send reports.
 
 ## 4. Pick your final website address, then run these once
     python scripts/tools/set-site-address.py https://your-final-address
-    python scripts/tools/build-sections.py
-    python scripts/tools/build-feed.py
-Commit and push. Then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools so the new pages get indexed.
+(it changes the `"address"` line in `data/site.json` and rebuilds the pages; you can also edit that line on GitHub). Commit and push. Then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools so the new pages get indexed.
 
 ## 5. Try everything once by hand
 Repo > Actions > pick each workflow > **Run workflow**: Update links, Prune dead sites, Heartbeat.
@@ -54,12 +52,17 @@ Older monitors could wrongly blacklist live sites that sit behind bot protection
 | Update links | daily 06:00 UTC | new sites added and screened, section pages and feed rebuilt, Discord post |
 | Prune dead sites | Mondays | removes sites dead for 21+ days that are dead from GitHub's network too, re-screens everything |
 | Heartbeat | every 6 hours | warns you if the worker, the daily update or the website stops; re-enables jobs GitHub switches off |
+| Rebuild pages | when a file in `data/` changes | rebuilds the pages from the JSON files; warns on Discord if a donation address or key link changed |
+| Products check | when data/products.json changes, and Mondays | checks the file and opens every download link; Discord alert if one is broken |
 | Lighthouse | Sundays | opens your live site in Chrome, posts speed / accessibility / SEO scores to Discord (needs `SITE_URL`) |
 | Tests | every push | red cross = something you edited broke a feature |
+
+## Changing text, links, apps or settings
+Everything is a small JSON file you edit on GitHub (open the file, click the pencil, change it, **Commit changes**). **Read `EDITING.md` first**: it has the six JSON rules and copy-and-paste examples for the common changes. Quick map: `data/site.json` (links, menus), `data/*.json` (page text, donation addresses), `data/categories.json` (Directory categories), `data/products.json` (apps and downloads). The pages rebuild by themselves, and Discord tells you if a file has a mistake.
 
 ## If something looks wrong
 - **Discord is quiet.** Normal on days with no changes. Run the Heartbeat workflow by hand; it posts only if there is a problem.
 - **A red cross on a workflow.** Open it in the Actions tab. You also get a Discord alert for failed update and cleanup jobs.
 - **The Monitor tab is empty.** Open the worker's `/health` address. It lists what is wrong.
 - **A visitor suggested a site you like.** Run `python scripts/tools/add_site.py example.com "Name" "Section"`, then commit and push.
-- **You want a site gone or fixed.** Edit `need for the website to work/info.json` and push; the change is announced in Discord.
+- **You want a site gone or fixed.** Edit `data/info.json` and push; the change is announced in Discord.

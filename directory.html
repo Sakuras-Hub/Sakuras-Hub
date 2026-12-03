@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ============================================================
@@ -803,7 +803,19 @@ body::before,.hero::before{display:none}
 .stat b{display:inline;background:none;-webkit-text-fill-color:currentColor;color:var(--text);font-size:1.05rem;font-weight:700}
 .stat span{display:inline;margin:0;font-size:.85rem;color:var(--muted);font-weight:500}
 </style>
-<script>(function(){try{var s=localStorage.getItem("sakura-theme");var d=(s==="light"||s==="dark")?s:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<script>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
 <style id="extras-css">
 /* EXTRAS-CSS:START */
 /* Directory extras: quick search palette, recently visited, safety tip.
@@ -887,39 +899,27 @@ html.kp-open{overflow:hidden}
 /* EXTRAS-CSS:END */
 </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Directory · Sakura’s Hub", "url": "https://sakuras-hub.github.io/Sakuras-Hub/directory", "description": "Free streaming, reading, gaming and privacy sites with live uptime checks.", "isPartOf": {"@type": "WebSite", "name": "Sakura’s Hub", "url": "https://sakuras-hub.github.io/Sakuras-Hub/", "inLanguage": "en"}}</script>
+<!-- @gen:config  generated from the JSON files (see EDITING.md); do not edit here -->
+      <script>window.SAKURA_CONFIG={"name":"Sakura’s Hub","address":"https://sakuras-hub.github.io/Sakuras-Hub/","discord":"https://discord.gg/8xVxy8Hc6v","github":"https://github.com/Sakuras-Hub","repo":"Sakuras-Hub/Sakuras-Hub","branch":"main","worker":"https://sakura-monitor.fadded-market.workers.dev","raw":"https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/","infoUrl":"https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/info.json","dataBases":["https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/"],"productsUrls":["data/products.json","https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/products.json"],"statusUrl":"https://sakura-monitor.fadded-market.workers.dev/status","summaryUrl":"https://sakura-monitor.fadded-market.workers.dev/summary","categories":{"meta":{"movies-tv":{"label":"Movies / TV","emoji":"🎬"},"anime":{"label":"Anime","emoji":"⛩️"},"hentai":{"label":"Hentai","emoji":"🔞"},"manga":{"label":"Manga","emoji":"📖"},"manhwa":{"label":"Manhwa","emoji":"🇰🇷"},"novel":{"label":"Novel","emoji":"📚"},"drama":{"label":"Drama","emoji":"🎭"},"live-tv":{"label":"Live TV / Sports","emoji":"📡"},"games":{"label":"Free Games","emoji":"🎮"},"apps":{"label":"Apps","emoji":"📱"},"gacha":{"label":"Gacha","emoji":"🎰"},"download":{"label":"Download","emoji":"⬇️"},"music":{"label":"Music","emoji":"🎵"},"amv":{"label":"AMV","emoji":"🎞️"},"cosplay":{"label":"Cosplay","emoji":"🦸"},"schedule":{"label":"Schedule","emoji":"📅"},"release-schedule":{"label":"Release Schedule","emoji":"📅"},"database":{"label":"Database","emoji":"🗃️"},"tools":{"label":"Tools","emoji":"🛠️"},"quiz":{"label":"Quiz","emoji":"🧠"},"trends":{"label":"Trends","emoji":"📈"},"guides":{"label":"Guides","emoji":"🗺️"},"western":{"label":"Western","emoji":"🤠"},"imageboards":{"label":"Imageboards","emoji":"🖼️"},"vtuber":{"label":"VTuber","emoji":"🟣"},"forums":{"label":"Forums","emoji":"💬"},"xxx":{"label":"XXX","emoji":"🔞"},"sports":{"label":"Sports","emoji":"⚽"},"news":{"label":"News","emoji":"📰"},"search":{"label":"Search Engines","emoji":"🔍"},"software":{"label":"Software","emoji":"💻"},"other":{"label":"Other","emoji":"📁"},"AI":{"label":"AI","emoji":"🤖"},"Adblocking / Privacy":{"label":"Adblocking / Privacy","emoji":"🔒"},"Educational":{"label":"Educational","emoji":"🎓"},"Developer Tools":{"label":"Developer Tools","emoji":"🔧"},"Design Resources":{"label":"Design Resources","emoji":"🎨"},"Video Editing":{"label":"Video Editing","emoji":"🎬"},"Health & Fitness":{"label":"Health & Fitness","emoji":"💪"},"Food & Recipes":{"label":"Food & Recipes","emoji":"🍳"},"Browser Extensions":{"label":"Browser Extensions","emoji":"🧩"},"Cloud Storage":{"label":"Cloud Storage","emoji":"☁️"},"Torrenting":{"label":"Torrenting","emoji":"🌀"},"Media Centers":{"label":"Media Centers","emoji":"📺"},"Internet Tools":{"label":"Internet Tools","emoji":"🌐"},"News":{"label":"News","emoji":"📰"},"Travel Tools":{"label":"Travel Tools","emoji":"✈️"},"android":{"label":"Android","emoji":"📱"},"ios":{"label":"iOS","emoji":"🍎"},"linux":{"label":"Linux","emoji":"🐧"},"debrid":{"label":"Debrid Services","emoji":"⚡"},"usenet":{"label":"Usenet","emoji":"📰"},"irc":{"label":"IRC","emoji":"💬"},"automation":{"label":"Automation","emoji":"🤖"},"seedboxes":{"label":"Seedboxes","emoji":"🖥️"},"monitoring":{"label":"Monitoring","emoji":"📊"}},"map":{"Games":"games","Apps":"apps","Music":"music","AMV":"amv","Anime Streaming":"anime","Anime Piracy":"anime","Donghua Streaming":"anime","Manga Reading":"manga","Manga Piracy":"manga","Manhwa Reading":"manhwa","Novel Reading":"novel","Hentai Streaming":"hentai","Hentai Reading":"hentai","Movies & TV Streaming":"movies-tv","Asian Drama":"drama","Live TV & Sports":"live-tv","Pirated Games":"games","PS4 Piracy":"games","PS4 Homebrew":"games","Gacha Games":"gacha","Forums/Community":"forums","Art/Imageboards":"imageboards","Database/Tracker":"database","Rank/Trends":"trends","Wiki/Guides":"guides","Western Streaming":"western","Open Directories":"download","Piracy Resources":"tools","Download":"download","Tools":"tools","Cosplay":"cosplay","VTuber":"vtuber","Quiz":"quiz","Schedule":"release-schedule","Misc Tools":"tools","Collections":"other","All Purpose":"other","Greatest Treasures":"other","Mobile Apps":"apps","AI":"AI","Adblocking / Privacy":"Adblocking / Privacy","Educational":"Educational","Developer Tools":"Developer Tools","Design Resources":"Design Resources","Video Editing":"Video Editing","Health & Fitness":"Health & Fitness","Food & Recipes":"Food & Recipes","Browser Extensions":"Browser Extensions","Cloud Storage":"Cloud Storage","Torrenting":"Torrenting","Media Centers":"Media Centers","Internet Tools":"Internet Tools","News":"News","Travel Tools":"Travel Tools","Android":"android","iOS":"ios","Linux":"linux","Debrid Services":"debrid","Debrid / Leeches":"debrid","Usenet":"usenet","IRC":"irc","IRC Tools":"irc","Release Schedule":"release-schedule","Trackers":"tools","Automation":"automation","Seedboxes":"seedboxes","Monitoring":"monitoring"},"normalize":{"Pirated Games":"Games","PS4 Piracy":"Games","PS4 Homebrew":"Games","Greatest Treasures":"Misc Tools","Mobile Apps":"Apps","AMV":"Misc Tools"}}};document.addEventListener('DOMContentLoaded',function(){var C=window.SAKURA_CONFIG;document.querySelectorAll('[data-cfg-href]').forEach(function(a){var v=C[a.getAttribute('data-cfg-href')];if(v)a.setAttribute('href',v);});});</script>
+      <!-- @/gen:config -->
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
 </head>
 <body>
+<!-- site-nav:start -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html" aria-current="page">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+<!-- site-nav:end -->
 <canvas id="petalsBack" class="petal-canvas petal-back" aria-hidden="true"></canvas>
 
-<nav class="top">
-  <div class="fl-select-wrap nav-dd nav-dd-country">
-    <div class="fl-custom-dd" id="flCountry">
-      <div class="fl-trigger" id="countryTrigger">All countries</div>
-      <span class="fl-dd-arrow">▾</span>
-      <div class="fl-dd-menu" id="countryMenu"></div>
-    </div>
-  </div>
-  <div class="brand"><span class="m">Sakura’s Directory</span></div>
-  <div class="fl-select-wrap nav-dd nav-dd-cat">
-    <div class="fl-custom-dd" id="navCatDd">
-      <div class="fl-trigger" id="catTrigger">All categories</div>
-      <span class="fl-dd-arrow">▾</span>
-      <div class="fl-dd-menu" id="catMenu"></div>
-    </div>
-  </div>
-  <div class="nav-links">
-    <a href="index.html" class="hub-link">Hub</a>
-    <a href="#directory" class="active" data-view="directory">Directory</a>
-    <a href="#guides" data-view="guides">Guides</a>
-    <a href="#monitor" data-view="monitor">Monitor</a>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
-    <button id="adultBtn" type="button">18+</button>
-  </div>
-</nav>
-
 <div class="view show" id="view-directory">
-<header class="hero">
-    <h1 class="hero-title">Sakura’s <span>Directory</span></h1>
+<section class="hero" aria-labelledby="directory-h">
+    <h1 class="hero-title" id="directory-h">Sakura’s <span>Directory</span></h1>
   <p class="hero-sub">Streaming, reading, gaming and privacy sites, sorted by section. Adult entries stay hidden until you turn on 18+.</p>
   <!-- Update the date below (and the datetime value) whenever you change the directory -->
   <p class="hero-updated">Last updated: <time datetime="2026-11-11">November 11, 2026</time></p>
@@ -936,17 +936,32 @@ html.kp-open{overflow:hidden}
     <input type="text" id="searchInput" placeholder="Search sites…  (press / to focus)" autocomplete="off" autocorrect="off" spellcheck="false">
     <button type="button" id="kpBtn" class="kp-btn" aria-label="Open quick search"></button>
   </div>
-</header>
+</section>
 
 <main class="container" id="directory">
   <div class="filter-bar" id="filterBar">
+    <div class="fl-select-wrap nav-dd nav-dd-country">
+    <div class="fl-custom-dd" id="flCountry">
+      <div class="fl-trigger" id="countryTrigger">All countries</div>
+      <span class="fl-dd-arrow">▾</span>
+      <div class="fl-dd-menu" id="countryMenu"></div>
+    </div>
+  </div>
+    <div class="fl-select-wrap nav-dd nav-dd-cat">
+    <div class="fl-custom-dd" id="navCatDd">
+      <div class="fl-trigger" id="catTrigger">All categories</div>
+      <span class="fl-dd-arrow">▾</span>
+      <div class="fl-dd-menu" id="catMenu"></div>
+    </div>
+  </div>
+    <button id="adultBtn" type="button">18+</button>
     <button class="fl-toggle" id="avoidToggle" type="button">Avoid</button>
     <button class="fl-toggle danger" id="nsfwToggle" type="button">NSFW</button>
     <button class="fl-toggle" id="favToggle" type="button" aria-pressed="false">★ Favorites</button>
     <button class="fl-toggle" id="freeToggle" type="button" aria-pressed="false">Free</button>
     <button class="fl-toggle" id="onlineToggle" type="button" aria-pressed="false">Online</button>
     <select class="fl-sort" id="sortSelect" autocomplete="off" aria-label="Sort sites"><option value="rank">Sort: Rank</option><option value="az">Sort: A to Z</option></select>
-    <a class="fl-hint" href="https://discord.gg/8xVxy8Hc6v" target="_blank" rel="noopener noreferrer">Know a site we are missing? Suggest it</a>
+    <a class="fl-hint" href="#" data-cfg-href="discord" target="_blank" rel="noopener noreferrer">Know a site we are missing? Suggest it</a>
   </div>
   <div id="recentsBar" hidden></div>
   <div id="grid"></div>
@@ -1423,7 +1438,8 @@ html.kp-open{overflow:hidden}
 /* ---------- real site constants ---------- */
 var LIST_KEY = 'sakura_list_data';
 var LIST_TTL_MS = 15 * 60 * 1000;
-var PRESETS_URL = 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/need%20for%20the%20website%20to%20work/info.json';
+var PRESETS_URL = window.SAKURA_CONFIG.infoUrl;
+var PRESETS_URLS = ['data/info.json', PRESETS_URL];
 
 /* ---------- metadata (ported verbatim from index.html) ---------- */
 var COUNTRY_META = {
@@ -1439,71 +1455,9 @@ var COUNTRY_META = {
 function getCountryMeta(cc){ return COUNTRY_META[cc] || { label: cc, flag: '🌍' }; }
 function siteCountryCodes(site){ return (site && Array.isArray(site.countries)) ? site.countries.filter(function(c){ return c && typeof c === 'string'; }) : []; }
 
-var CAT_META = {
-  'movies-tv': { label: 'Movies / TV', emoji: '🎬' }, 'anime': { label: 'Anime', emoji: '⛩️' },
-  'hentai': { label: 'Hentai', emoji: '🔞' }, 'manga': { label: 'Manga', emoji: '📖' },
-  'manhwa': { label: 'Manhwa', emoji: '🇰🇷' }, 'novel': { label: 'Novel', emoji: '📚' },
-  'drama': { label: 'Drama', emoji: '🎭' }, 'live-tv': { label: 'Live TV / Sports', emoji: '📡' },
-  'games': { label: 'Free Games', emoji: '🎮' }, 'apps': { label: 'Apps', emoji: '📱' },
-  'gacha': { label: 'Gacha', emoji: '🎰' }, 'download': { label: 'Download', emoji: '⬇️' },
-  'music': { label: 'Music', emoji: '🎵' }, 'amv': { label: 'AMV', emoji: '🎞️' },
-  'cosplay': { label: 'Cosplay', emoji: '🦸' }, 'schedule': { label: 'Schedule', emoji: '📅' },
-  'release-schedule': { label: 'Release Schedule', emoji: '📅' }, 'database': { label: 'Database', emoji: '🗃️' },
-  'tools': { label: 'Tools', emoji: '🛠️' }, 'quiz': { label: 'Quiz', emoji: '🧠' },
-  'trends': { label: 'Trends', emoji: '📈' }, 'guides': { label: 'Guides', emoji: '🗺️' },
-  'western': { label: 'Western', emoji: '🤠' }, 'imageboards': { label: 'Imageboards', emoji: '🖼️' },
-  'vtuber': { label: 'VTuber', emoji: '🟣' }, 'forums': { label: 'Forums', emoji: '💬' },
-  'xxx': { label: 'XXX', emoji: '🔞' }, 'sports': { label: 'Sports', emoji: '⚽' },
-  'news': { label: 'News', emoji: '📰' }, 'search': { label: 'Search Engines', emoji: '🔍' },
-  'software': { label: 'Software', emoji: '💻' }, 'other': { label: 'Other', emoji: '📁' },
-  'AI': { label: 'AI', emoji: '🤖' }, 'Adblocking / Privacy': { label: 'Adblocking / Privacy', emoji: '🔒' },
-  'Educational': { label: 'Educational', emoji: '🎓' }, 'Developer Tools': { label: 'Developer Tools', emoji: '🔧' },
-  'Design Resources': { label: 'Design Resources', emoji: '🎨' }, 'Video Editing': { label: 'Video Editing', emoji: '🎬' },
-  'Health & Fitness': { label: 'Health & Fitness', emoji: '💪' }, 'Food & Recipes': { label: 'Food & Recipes', emoji: '🍳' },
-  'Browser Extensions': { label: 'Browser Extensions', emoji: '🧩' }, 'Cloud Storage': { label: 'Cloud Storage', emoji: '☁️' },
-  'Torrenting': { label: 'Torrenting', emoji: '🌀' }, 'Media Centers': { label: 'Media Centers', emoji: '📺' },
-  'Internet Tools': { label: 'Internet Tools', emoji: '🌐' }, 'News': { label: 'News', emoji: '📰' },
-  'Travel Tools': { label: 'Travel Tools', emoji: '✈️' }, 'android': { label: 'Android', emoji: '📱' },
-  'ios': { label: 'iOS', emoji: '🍎' }, 'linux': { label: 'Linux', emoji: '🐧' },
-  'debrid': { label: 'Debrid Services', emoji: '⚡' }, 'usenet': { label: 'Usenet', emoji: '📰' },
-  'irc': { label: 'IRC', emoji: '💬' }, 'automation': { label: 'Automation', emoji: '🤖' },
-  'seedboxes': { label: 'Seedboxes', emoji: '🖥️' }, 'monitoring': { label: 'Monitoring', emoji: '📊' }
-};
+var CAT_META = window.SAKURA_CONFIG.categories.meta;
 
-var SECTION_MAP = {
-  'Games': 'games', 'Apps': 'apps', 'Music': 'music', 'AMV': 'amv',
-  'Anime Streaming': 'anime', 'Anime Piracy': 'anime', 'Donghua Streaming': 'anime',
-  'Manga Reading': 'manga', 'Manga Piracy': 'manga',
-  'Manhwa Reading': 'manhwa', 'Novel Reading': 'novel',
-  'Hentai Streaming': 'hentai', 'Hentai Reading': 'hentai',
-  'Movies & TV Streaming': 'movies-tv', 'Asian Drama': 'drama',
-  'Live TV & Sports': 'live-tv',
-  'Pirated Games': 'games', 'PS4 Piracy': 'games', 'PS4 Homebrew': 'games',
-  'Gacha Games': 'gacha',
-  'Forums/Community': 'forums', 'Art/Imageboards': 'imageboards',
-  'Database/Tracker': 'database', 'Rank/Trends': 'trends',
-  'Wiki/Guides': 'guides', 'Western Streaming': 'western',
-  'Open Directories': 'download', 'Piracy Resources': 'tools',
-  'Download': 'download', 'Tools': 'tools',
-  'Cosplay': 'cosplay', 'VTuber': 'vtuber', 'Quiz': 'quiz',
-  'Schedule': 'release-schedule',
-  'Misc Tools': 'tools', 'Collections': 'other',
-  'All Purpose': 'other', 'Greatest Treasures': 'other',
-  'Mobile Apps': 'apps',
-  'AI': 'AI',
-  'Adblocking / Privacy': 'Adblocking / Privacy',
-  'Educational': 'Educational', 'Developer Tools': 'Developer Tools',
-  'Design Resources': 'Design Resources', 'Video Editing': 'Video Editing',
-  'Health & Fitness': 'Health & Fitness', 'Food & Recipes': 'Food & Recipes',
-  'Browser Extensions': 'Browser Extensions', 'Cloud Storage': 'Cloud Storage',
-  'Torrenting': 'Torrenting', 'Media Centers': 'Media Centers',
-  'Internet Tools': 'Internet Tools', 'News': 'News', 'Travel Tools': 'Travel Tools',
-  'Android': 'android', 'iOS': 'ios', 'Linux': 'linux',
-  'Debrid Services': 'debrid', 'Debrid / Leeches': 'debrid',
-  'Usenet': 'usenet', 'IRC': 'irc', 'IRC Tools': 'irc',
-  'Release Schedule': 'release-schedule', 'Trackers': 'tools',
-  'Automation': 'automation', 'Seedboxes': 'seedboxes', 'Monitoring': 'monitoring'
-};
+var SECTION_MAP = window.SAKURA_CONFIG.categories.map;
 
 function getSectionMeta(section){
   var key = SECTION_MAP[section];
@@ -1586,7 +1540,7 @@ function isAvoidSite(site){
 }
 /* ---------- favorites, extra filters, sort ---------- */
 var FAV_KEY = 'sakura-favorites';
-var DISCORD_URL = 'https://discord.gg/8xVxy8Hc6v';
+var DISCORD_URL = window.SAKURA_CONFIG.discord;
 var favs = {};
 try { (JSON.parse(localStorage.getItem(FAV_KEY) || '[]') || []).forEach(function(u){ favs[u] = 1; }); } catch (e) {}
 var showFavs = false, onlyFree = false, onlyOnline = false, sortMode = 'rank';
@@ -1640,10 +1594,7 @@ function buildListCard(site){
 }
 
 /* ---------- grouping (SECTION_NORMALIZE + TAG_ROUTES, verbatim) ---------- */
-var SECTION_NORMALIZE = {
-  'Pirated Games': 'Games', 'PS4 Piracy': 'Games', 'PS4 Homebrew': 'Games',
-  'Greatest Treasures': 'Misc Tools', 'Mobile Apps': 'Apps', 'AMV': 'Misc Tools'
-};
+var SECTION_NORMALIZE = window.SAKURA_CONFIG.categories.normalize;
 var TAG_ROUTES = [
   { tags: ['AI','Artificial Intelligence'], section: 'AI' },
   { tags: ['Adblocking','Privacy','VPN'], section: 'Adblocking / Privacy' },
@@ -1738,17 +1689,21 @@ function loadData(){
   var cached = loadFromStorage();
   if (cached && cached.length) { build(cached); return; }
   el.grid.innerHTML = '<div class="loading">🌸 Loading directory…</div>';
-  fetch(PRESETS_URL + '?_=' + Date.now())
-    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function(list){
-      if (!Array.isArray(list) || !list.length) throw new Error('Empty list');
-      saveToStorage(list);
-      build(list);
-      
-    })
-    .catch(function(err){
-      el.grid.innerHTML = '<div class="empty"><h3>⚠️ Could not load the directory</h3><p style="margin-top:8px">' + esc(err.message || String(err)) + '</p><p style="margin-top:6px;font-size:.75rem">Open this file with internet access, or reload to retry.</p></div>';
-    });
+  function tryList(i) {
+    if (i >= PRESETS_URLS.length) {
+      el.grid.innerHTML = '<div class="empty"><h3>⚠️ Could not load the directory</h3><p style="margin-top:8px">No list source answered.</p><p style="margin-top:6px;font-size:.75rem">Open this file with internet access, or reload to retry.</p></div>';
+      return;
+    }
+    fetch(PRESETS_URLS[i] + '?_=' + Date.now())
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(list){
+        if (!Array.isArray(list) || !list.length) throw new Error('Empty list');
+        saveToStorage(list);
+        build(list);
+      })
+      .catch(function(){ tryList(i + 1); });
+  }
+  tryList(0);
 }
 
 /* ---------- grouping + render ---------- */
@@ -12592,7 +12547,7 @@ var MONITOR_DATA = {
 };
 
 var monitorActive = false;
-var MONITOR_API_URL = 'https://sakura-monitor.fadded-market.workers.dev/status';
+var MONITOR_API_URL = window.SAKURA_CONFIG.statusUrl;
 var MONITOR_POLL_MS = 5 * 60 * 1000;
 var MONITOR_RETRY_MS = 30 * 1000;
 var monitorPollTimer = null;
@@ -12922,7 +12877,7 @@ function renderMonitorSection(preserveState) {
 
     if (!source) {
       root.insertAdjacentHTML('beforeend',
-        '<div class="monitor-view"><div class="monitor-wrap"><p style="padding:24px;color:var(--muted);font-size:.8rem;text-align:center">No monitor data. Deploy the Worker and set MONITOR_API_URL (see SETUP.md).</p></div></div>');
+        '<div class="monitor-view"><div class="monitor-wrap"><p style="padding:24px;color:var(--muted);font-size:.8rem;text-align:center">No monitor data. Deploy the Worker and set links.worker in data/site.json (see SETUP.md).</p></div></div>');
       return;
     }
 
@@ -13120,5 +13075,6 @@ loadData();
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>

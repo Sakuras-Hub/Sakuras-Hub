@@ -33,7 +33,7 @@
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -700,152 +700,101 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- @gen:nav  generated from the JSON files (see EDITING.md); do not edit here -->
+      <header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="index.html"><img src="assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="index.html">Home</a><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="faq.html" aria-current="page">FAQ</a><a href="donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+      <!-- @/gen:nav -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
 
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <main class="page">
-      <header class="site-nav">
-        <a class="brand" href="index.html">Sakura’s Hub</a>
-        <nav aria-label="Main"><a href="directory.html">Directory</a><a href="products.html">Products</a><a href="about.html">About</a><a href="donate.html">Support</a></nav>
-      </header>
+      <!-- @gen:content  generated from the JSON files (see EDITING.md); do not edit here -->
       <h1 class="name">FAQ</h1>
       <p class="bio">Quick answers to common questions.</p>
-
       <section class="cards" aria-label="FAQ">
         <article class="card wide">
           <h2>What is Sakura’s Hub?</h2>
-          <p>
-            A personal site with a Directory of links, a Products page with my tools and the Script Hub, and ways to reach me. I build and maintain all of it.
-          </p>
+          <p>A personal site with a Directory of links, a Products page with my tools and the Script Hub, and ways to reach me. I build and maintain all of it.</p>
         </article>
-
         <article class="card wide">
           <h2>Are the sites in the Directory safe?</h2>
-          <p>
-            Not always. I list them. I don’t run or vouch for them. The Online tag means a site answered when the Monitor checked it, not that it is safe. Read the <a href="disclaimer.html">disclaimer</a> and keep an ad blocker on.
-          </p>
+          <p>Not always. I list them. I don’t run or vouch for them. The Online tag means a site answered when the Monitor checked it, not that it is safe. Read the <a class="inl" href="disclaimer.html">disclaimer</a> and keep an ad blocker on.</p>
         </article>
-
         <article class="card wide">
           <h2>What does Online mean?</h2>
-          <p>
-            The Monitor checks every site on a rotation, about once every 10 hours. A site that fails a check is re-checked every few minutes, so a dead site is spotted quickly. Online means the site replied. Down means it errored. Blocked means it refused the check, often behind a challenge page.
-          </p>
+          <p>The Monitor checks every site on a rotation, about once every 10 hours. A site that fails a check is re-checked every few minutes, so a dead site is spotted quickly. Online means the site replied. Down means it errored. Blocked means it refused the check, often behind a challenge page.</p>
         </article>
-
         <article class="card wide">
           <h2>A site is missing. Can I suggest it?</h2>
-          <p>
-            Yes. In the Directory tap “+ Suggest a site” under the search box, or search for the site and tap the suggest button when nothing is found. I check every suggestion before it is added.
-          </p>
+          <p>Yes. In the Directory tap “+ Suggest a site” under the search box, or search for the site and tap the suggest button when nothing is found. I check every suggestion before it is added.</p>
         </article>
-
         <article class="card wide">
           <h2>A link is broken. What do I do?</h2>
-          <p>
-            Tap the flag on the site’s card, pick what is wrong and send it. I get the report right away and will fix or remove the link. If sending fails, it copies the site name and link and opens my Discord so you can paste it into a ticket.
-          </p>
+          <p>Tap the flag on the site’s card, pick what is wrong and send it. I get the report right away and will fix or remove the link. If sending fails, it copies the site name and link and opens my Discord so you can paste it into a ticket.</p>
         </article>
-
         <article class="card wide">
           <h2>How do I suggest a site?</h2>
-          <p>
-            Join the Discord and open a ticket with the name and link. I add good ones in the next update.
-          </p>
+          <p>Join the Discord and open a ticket with the name and link. I add good ones in the next update.</p>
         </article>
-
         <article class="card wide">
           <h2>How do I save sites I use?</h2>
-          <p>
-            Tap the star on a card. Favorites stay in your browser. Use the Favorites filter to see only those.
-          </p>
+          <p>Tap the star on a card. Favorites stay in your browser. Use the Favorites filter to see only those.</p>
         </article>
-
         <article class="card wide">
           <h2>How do I turn on 18+ entries?</h2>
-          <p>
-            Press the 18+ button in the Directory and confirm your age. Adult sites stay hidden until you do.
-          </p>
+          <p>Press the 18+ button in the Directory and confirm your age. Adult sites stay hidden until you do.</p>
         </article>
-
         <article class="card wide">
           <h2>Do you track me or use cookies?</h2>
-          <p>
-            No cookies and no analytics. Your browser stores your theme, your favorites, your recently visited sites (adult sites are never saved), a cached copy of the site list and whether you dismissed the safety tip. That data never leaves your device. The site does load data from GitHub and Cloudflare, and site icons from Google’s favicon service.
-          </p>
+          <p>No cookies and no analytics. Your browser stores your theme, your favorites, your recently visited sites (adult sites are never saved), a cached copy of the site list and whether you dismissed the safety tip. That data never leaves your device. The site does load data from GitHub and Cloudflare, and site icons from Google’s favicon service.</p>
         </article>
-
         <article class="card wide">
           <h2>Does it cost anything?</h2>
-          <p>
-            The Directory and the web tools are free, with no ads and no keys. Donations on the Support page cover hosting and my time.
-          </p>
+          <p>The Directory and the web tools are free, with no ads and no keys. Donations on the Support page cover hosting and my time.</p>
         </article>
-
         <article class="card wide">
           <h2>Can you build something for me?</h2>
-          <p>
-            Yes. I take custom work: Roblox scripts, Windows apps and websites. Join the Discord, open a ticket and tell me what you need, what it should do and when you need it.
-          </p>
+          <p>Yes. I take custom work: Roblox scripts, Windows apps and websites. Join the Discord, open a ticket and tell me what you need, what it should do and when you need it.</p>
         </article>
-
         <article class="card wide">
           <h2>How do I search faster?</h2>
-          <p>
-            Press / on the Directory to jump to the search box.
-          </p>
+          <p>Press / on the Directory to jump to the search box.</p>
         </article>
-
       </section>
-
       <nav class="links back" aria-label="More">
         <a class="link" href="directory.html">
-          <span class="ic" aria-hidden="true">🔐</span
-          ><span class="txt"
-            ><span class="t">Directory</span
-            ><span class="sub">Streaming, reading, gaming and privacy sites</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">🔐</span><span class="txt"><span class="t">Directory</span><span class="sub">Streaming, reading, gaming and privacy sites</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
         <a class="link" href="index.html">
-          <span class="ic" aria-hidden="true">←</span
-          ><span class="txt"><span class="t">Back to the hub</span></span
-          ><span class="ar" aria-hidden="true">→</span>
+          <span class="ic" aria-hidden="true">←</span><span class="txt"><span class="t">Back to the hub</span></span><span class="ar" aria-hidden="true">→</span>
         </a>
       </nav>
-
       <footer>© <span id="year">2026</span> Sakura’s Hub · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Hub</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="directory.html">Directory</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="products.html">Products</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="about.html">About</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="faq.html">FAQ</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="donate.html">Support</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="disclaimer.html">Disclaimer</a></footer>
+      <!-- @/gen:content -->
     </main>
 
     <canvas
@@ -1292,5 +1241,6 @@
       });
     }
   </script>
+<script src="assets/site-nav.js" data-site-nav defer></script>
 </body>
 </html>
