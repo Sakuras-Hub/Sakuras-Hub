@@ -1,0 +1,180 @@
+{
+  "_help": "This file lists the apps on the Products page. See EDITING.md for copy-and-paste examples. Edit it on GitHub (pencil icon) and commit; a check runs and tells you on Discord if something is wrong.",
+  "apps": {
+    "windows": [
+      {
+        "name": "Sakura Launcher",
+        "icon": "🎮",
+        "version": "1.0",
+        "status": "new",
+        "desc": "Save all your Roblox accounts and launch them from one window. Rejoins on its own after a crash or lost connection, shows live CPU, GPU and RAM graphs, runs in the tray and can send Discord alerts.",
+        "tags": ["Roblox", "Multi-account", "Auto-rejoin", "Hardware monitor"],
+        "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1/SakruasLauncher.exe",
+        "direct": true,
+        "action": "Download",
+        "note": "Windows · .exe",
+        "more": "https://github.com/Sakuras-Hub/Products/releases/tag/v1",
+        "features": [
+          {
+            "h": "Multi-account launching",
+            "items": [
+              "Save all your Roblox accounts and launch them from one place",
+              "Choose a default game and launch accounts in a spaced-out queue",
+              "Launch every saved account with one click, or automatically when the launcher starts"
+            ]
+          },
+          {
+            "h": "Auto-rejoin (built for farming)",
+            "items": [
+              "Rejoins automatically when a client crashes, stops responding, or stalls (CPU idle for N minutes)",
+              "Internet loss detection: rejoins once your connection is back",
+              "Staggered restarts so accounts do not all relaunch at once",
+              "Smart retries with backoff, plus a guard against clients that keep dying",
+              "Periodic restart option every N minutes",
+              "Per-account schedules: set a time window and the launcher starts and stops the client for you"
+            ]
+          },
+          {
+            "h": "Live hardware monitor",
+            "items": [
+              "Smooth live graphs for CPU, GPU, RAM, and RAM used by your Roblox clients",
+              "Per-client usage list, with restart and close actions for each client",
+              "RAM guard with automatic memory trimming and a low-RAM warning"
+            ]
+          },
+          {
+            "h": "Runs in the background",
+            "items": [
+              "Start with Windows, optionally straight into the background",
+              "Keep running in the system tray when you close the window",
+              "Tray menu listing your running Roblox clients, with actions for each",
+              "Prompt on close if auto-rejoin is active and the tray is off"
+            ]
+          },
+          {
+            "h": "Monitoring and notifications",
+            "items": [
+              "Discord webhook alerts",
+              "Background cookie validity checks",
+              "Session summary: uptime, outage count, and outage time",
+              "Activity log of the last 200 events"
+            ]
+          },
+          {
+            "h": "Roblox version control",
+            "items": [
+              "Pin a specific Roblox version, or leave it on automatic updates"
+            ]
+          },
+          {
+            "h": "Account backups",
+            "items": [
+              "Export and import accounts with a password",
+              "Uses AES-256-GCM encryption"
+            ]
+          },
+          {
+            "h": "Why webhooks send",
+            "items": [
+              "Network: connection lost (waiting for it to come back), then back after N seconds",
+              "Rejoins: an account is rejoining and why (crash, stall, not responding), plus the result: rejoined as PID, or attempt 2/N failed with the reason",
+              "Gave up: an account failed all its attempts, so you will need to launch it by hand",
+              "Crash loop: a client crashed 3 times right after launching, so auto-rejoin stopped for it",
+              "Cancelled: a restart or rejoin was cancelled because you closed the client yourself",
+              "Schedules: an account was started or stopped by its schedule"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sakura Onion",
+        "icon": "🧅",
+        "version": "1.0",
+        "status": "new",
+        "desc": "A friendly Tor client with a Sakura theme. Route just the apps that use its proxy, set the Windows system proxy, or send all traffic through Tor. Includes bridges, an exit-country picker, new-identity and leak tests. Full VPN mode needs admin rights.",
+        "tags": ["Tor", "Privacy", "Bridges", "VPN mode"],
+        "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1.0/SakuraOnion.exe",
+        "direct": true,
+        "action": "Download",
+        "note": "Windows · .exe",
+        "more": "https://github.com/Sakuras-Hub/Products/releases/tag/v1.0",
+        "features": [
+          {
+            "h": "Core (Tor client, friendly UI)",
+            "items": [
+              "One-window Qt app (PySide6) with Sakura theme: dark/light toggle, optional petal animation, custom fonts and icons",
+              "Start and stop Tor from the GUI, with connection state, bootstrap progress and phase, and clear status messages",
+              "Tray support: minimize or close to tray (optional), a tray icon that reflects connection state, and a tray menu with show, status, start/stop, new identity and quit",
+              "Optional \"start minimized\"",
+              "Single-instance behavior (focuses the existing window if launched again)",
+              "Built-in Help/About pages and tooltips throughout the UI"
+            ]
+          },
+          {
+            "h": "Traffic routing modes",
+            "items": [
+              "Off (proxy only): runs Tor locally, and apps that use the SOCKS proxy connect through Tor (default SOCKS shown, e.g. 127.0.0.1:9050)",
+              "System proxy: applies the Windows system proxy so browsers and other apps that follow it use Tor. Settings can be backed up and restored",
+              "Full VPN mode (Windows): routes all traffic and DNS through Tor via a Wintun + tun2socks setup with an elevated helper. Intended for whole-system coverage and requires admin (UAC). Includes in-app notes about VPN/Tor interaction"
+            ]
+          },
+          {
+            "h": "Bridges and censorship circumvention",
+            "items": [
+              "Bridge support (obfs4, Snowflake, meek) managed in the Bridges tab",
+              "Apply bridges from the app (may restart Tor)",
+              "Built-in/default bridges (bundled data), plus pluggable transport support when present",
+              "UI and docs notes on how some transports behave with tunnel modes (e.g. guidance for VPN mode with certain bridges)"
+            ]
+          },
+          {
+            "h": "Exit and identity controls",
+            "items": [
+              "Choose an exit country (or auto) and apply it via Tor control, with a reconnect/reload flow when needed",
+              "Change IP Now / new identity (NEWNYM) with safeguards, waits, and feedback",
+              "Auto-rotate exit identity on a timer: fixed interval or range, optional repeat count, start/stop controls"
+            ]
+          },
+          {
+            "h": "Monitoring and visibility",
+            "items": [
+              "Bandwidth tab with live graph of Tor traffic",
+              "Circuits view (current relays/paths when available)",
+              "Log tab showing Tor output and messages",
+              "History tab with session history of IP and exit changes",
+              "Displays current exit IP and exit country, with copy-to-clipboard for the IP"
+            ]
+          },
+          {
+            "h": "Safety, recovery and checks",
+            "items": [
+              "Tests/Leak checks tab to help verify routing behavior",
+              "Restore internet action: removes firewall, route, and proxy changes made by the app (may require elevation) and restores the system proxy backup when present",
+              "Detects leftover VPN/firewall state from a previous unclean shutdown and warns you",
+              "Startup behavior can undo a stale proxy backup if Tor is not running",
+              "Optional \"start Tor on launch\""
+            ]
+          }
+        ]
+      }
+    ],
+    "linux": [
+      {
+        "name": "Sakura Onion",
+        "icon": "🧅",
+        "version": "2.3",
+        "status": "new",
+        "desc": "The Linux version of Sakura Onion, the friendly Tor client with a Sakura theme. Download the .run installer, make it executable (chmod +x), then run it.",
+        "tags": ["Tor", "Privacy", "Linux"],
+        "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1.00/Sakura-Onion-2.3.run",
+        "direct": true,
+        "action": "Download",
+        "note": "Linux · .run installer",
+        "more": "https://github.com/Sakuras-Hub/Products/releases/tag/v1.00"
+      }
+    ],
+    "android": [],
+    "mac": []
+  },
+  "upcoming": []
+}

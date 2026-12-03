@@ -1,0 +1,286 @@
+/* Sakura’s Hub — one top navigation bar for every page.
+   Loaded last on each page so it intentionally overrides the old inline nav styles. */
+
+:root {
+  --sakura-nav-h: 58px;
+}
+
+html {
+  scroll-padding-top: calc(var(--sakura-nav-h) + 14px);
+}
+
+/* Universal bar ---------------------------------------------------------- */
+.site-nav.site-nav,
+.site-nav.site-nav *,
+.to-top.to-top {
+  box-sizing: border-box;
+}
+
+.site-nav.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: block;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border, rgba(158, 148, 192, 0.16));
+  background: var(--nav-bg, var(--card-bg, rgba(23, 19, 38, 0.82)));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1120px;
+  min-height: var(--sakura-nav-h);
+  margin: 0 auto;
+  padding: 7px clamp(12px, 3vw, 28px);
+}
+
+.site-nav .brand.site-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--text, #e8eaf6);
+}
+
+.site-nav .brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex: none;
+}
+
+.site-nav-brand .brand-text {
+  background: var(--grad-sakura, linear-gradient(94deg, #ff9ec4, #b98cff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.site-nav .site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-nav .site-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav .site-nav-links a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--muted, #9e94c0);
+  text-decoration: none;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.site-nav .site-nav-links a:hover {
+  color: var(--text, #e8eaf6);
+  background: var(--surface2, rgba(30, 24, 48, 0.8));
+}
+
+.site-nav .site-nav-links a:focus-visible {
+  outline: 2px solid var(--accent, #ff5faf);
+  outline-offset: 2px;
+}
+
+.site-nav .site-nav-links a[aria-current="page"] {
+  color: var(--accent-text, #ff9ec4);
+  background: rgba(var(--accent-rgb, 255, 95, 175), 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb, 255, 95, 175), 0.28);
+}
+
+.site-nav .site-nav-context {
+  gap: 2px;
+  flex: none;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border, rgba(158, 148, 192, 0.2));
+}
+
+.site-nav .site-nav-context a {
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+
+.site-nav .site-nav-context a.active {
+  color: var(--accent-text, #ff9ec4);
+  background: rgba(var(--accent-rgb, 255, 95, 175), 0.12);
+}
+
+/* Theme switch lives in the same spot on every page. */
+.site-nav .theme-btn.site-nav-theme {
+  position: static;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border, rgba(158, 148, 192, 0.16));
+  border-radius: 50%;
+  background: var(--surface2, rgba(30, 24, 48, 0.8));
+  color: var(--text, #e8eaf6);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.site-nav .theme-btn.site-nav-theme:hover {
+  border-color: rgba(var(--accent-rgb, 255, 95, 175), 0.5);
+  transform: scale(1.06);
+}
+
+/* App-style sub-navigation on Directory / Products sits directly below. */
+body nav.top {
+  top: var(--sakura-nav-h);
+  z-index: 90;
+}
+
+/* Back-to-top button ------------------------------------------------------ */
+.to-top.to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(var(--accent-rgb, 255, 95, 175), 0.38);
+  border-radius: 50%;
+  background: var(--card-bg, rgba(23, 19, 38, 0.9));
+  color: var(--accent-text, #ff9ec4);
+  font: 700 1.1rem/1 var(--font, inherit);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease,
+    background 0.16s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.to-top.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.to-top.to-top:hover {
+  background: rgba(var(--accent-rgb, 255, 95, 175), 0.16);
+}
+
+.to-top.to-top:focus-visible {
+  outline: 2px solid var(--accent, #ff5faf);
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  .site-nav:has(.site-nav-context) .site-nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav:has(.site-nav-context) .site-nav-links {
+    flex: 1 1 0;
+    width: 0;
+  }
+
+  .site-nav .site-nav-context {
+    order: 3;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 5px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border, rgba(158, 148, 192, 0.2));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav .site-nav-context::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --sakura-nav-h: 54px;
+  }
+
+  html:has(.site-nav-context) {
+    --sakura-nav-h: 88px;
+  }
+
+  .site-nav-inner {
+    gap: 7px;
+    padding: 6px 10px;
+  }
+
+  .site-nav .brand.site-nav-brand {
+    font-size: 0.86rem;
+    gap: 6px;
+  }
+
+  .site-nav .brand img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .site-nav .site-nav-links a {
+    padding: 7px 9px;
+    font-size: 0.76rem;
+  }
+
+  .site-nav .theme-btn.site-nav-theme {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .to-top.to-top {
+    width: 38px;
+    height: 38px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-nav .site-nav-links a,
+  .site-nav .theme-btn.site-nav-theme,
+  .to-top.to-top {
+    transition: none;
+  }
+}

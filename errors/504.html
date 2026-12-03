@@ -26,7 +26,7 @@
       type="font/woff2"
       crossorigin
     />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <style>
       @font-face {
         font-family: "Inter";
@@ -687,40 +687,36 @@
       }
     </style>
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem("sakura-theme");
-          var d =
-            s === "light" || s === "dark"
-              ? s
-              : window.matchMedia &&
-                  window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", d);
-          document.documentElement.style.colorScheme = d;
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
+(function () {
+  try {
+    var s = localStorage.getItem("sakura-theme");
+    var d = s === "light" || s === "dark" ? s : "dark";
+    document.documentElement.setAttribute("data-theme", d);
+    document.documentElement.style.colorScheme = d;
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+</script>
+<script src="../assets/site-theme.js" data-site-theme></script>
+<link rel="stylesheet" href="../assets/site-nav.css" data-site-nav>
+</head>
   <body>
+<!-- site-nav:start -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+    <a class="brand site-nav-brand" href="../index.html"><img src="../assets/icon-96.png" width="28" height="28" alt="" decoding="async"><span class="brand-text">Sakura’s Hub</span></a>
+    <nav class="site-nav-links" aria-label="Main"><a href="../index.html">Home</a><a href="../directory.html">Directory</a><a href="../products.html">Products</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../donate.html">Support</a></nav>
+    <button id="themeBtn" class="theme-btn site-nav-theme" type="button" aria-label="Switch to light theme" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+<!-- site-nav:end -->
     <canvas
       id="petalsBack"
       class="petal-canvas petal-back"
       aria-hidden="true"
     ></canvas>
-
-    <button
-      id="themeBtn"
-      class="theme-btn"
-      type="button"
-      aria-label="Switch to light theme"
-      title="Switch theme"
-    >
-      <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
 
     <main class="page">
       <h1 class="code" aria-label="Error 504">504</h1>
@@ -1207,5 +1203,6 @@
         }
       })();
     </script>
-  </body>
+<script src="../assets/site-nav.js" data-site-nav defer></script>
+</body>
 </html>

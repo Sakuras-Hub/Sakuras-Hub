@@ -1,0 +1,115 @@
+{
+  "_help": "The text of this page. See EDITING.md for examples. Each card is one { } block; keep a comma between blocks and none after the last.",
+  "title": "FAQ",
+  "bio": "Quick answers to common questions.",
+  "label": "FAQ",
+  "blocks": [
+    {
+      "type": "card",
+      "title": "What is Sakura’s Hub?",
+      "wide": true,
+      "paragraphs": [
+        "A personal site with a Directory of links, a Products page with my tools and the Script Hub, and ways to reach me. I build and maintain all of it."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Are the sites in the Directory safe?",
+      "wide": true,
+      "paragraphs": [
+        "Not always. I list them. I don’t run or vouch for them. The Online tag means a site answered when the Monitor checked it, not that it is safe. Read the [disclaimer](disclaimer.html) and keep an ad blocker on."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "What does Online mean?",
+      "wide": true,
+      "paragraphs": [
+        "The Monitor checks every site on a rotation, about once every 10 hours. A site that fails a check is re-checked every few minutes, so a dead site is spotted quickly. Online means the site replied. Down means it errored. Blocked means it refused the check, often behind a challenge page."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "A site is missing. Can I suggest it?",
+      "wide": true,
+      "paragraphs": [
+        "Yes. In the Directory tap “+ Suggest a site” under the search box, or search for the site and tap the suggest button when nothing is found. I check every suggestion before it is added."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "A link is broken. What do I do?",
+      "wide": true,
+      "paragraphs": [
+        "Tap the flag on the site’s card, pick what is wrong and send it. I get the report right away and will fix or remove the link. If sending fails, it copies the site name and link and opens my Discord so you can paste it into a ticket."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "How do I suggest a site?",
+      "wide": true,
+      "paragraphs": [
+        "Join the Discord and open a ticket with the name and link. I add good ones in the next update."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "How do I save sites I use?",
+      "wide": true,
+      "paragraphs": [
+        "Tap the star on a card. Favorites stay in your browser. Use the Favorites filter to see only those."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "How do I turn on 18+ entries?",
+      "wide": true,
+      "paragraphs": [
+        "Press the 18+ button in the Directory and confirm your age. Adult sites stay hidden until you do."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Do you track me or use cookies?",
+      "wide": true,
+      "paragraphs": [
+        "No cookies and no analytics. Your browser stores your theme, your favorites, your recently visited sites (adult sites are never saved), a cached copy of the site list and whether you dismissed the safety tip. That data never leaves your device. The site does load data from GitHub and Cloudflare, and site icons from Google’s favicon service."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Does it cost anything?",
+      "wide": true,
+      "paragraphs": [
+        "The Directory and the web tools are free, with no ads and no keys. Donations on the Support page cover hosting and my time."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Can you build something for me?",
+      "wide": true,
+      "paragraphs": [
+        "Yes. I take custom work: Roblox scripts, Windows apps and websites. Join the Discord, open a ticket and tell me what you need, what it should do and when you need it."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "How do I search faster?",
+      "wide": true,
+      "paragraphs": [
+        "Press / on the Directory to jump to the search box."
+      ]
+    }
+  ],
+  "back_label": "More",
+  "back": [
+    { "icon": "🔐", "title": "Directory", "sub": "Streaming, reading, gaming and privacy sites", "href": "directory.html" },
+    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+  ],
+  "seo": {
+    "title": "FAQ | Sakura’s Hub",
+    "description": "Answers about the Sakura’s Hub Directory, the Monitor, favorites, custom work and privacy.",
+    "og_title": "FAQ | Sakura’s Hub",
+    "og_description": "Answers about the Directory, the Monitor, favorites, custom work and privacy."
+  }
+}

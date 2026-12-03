@@ -1,0 +1,46 @@
+{
+  "_help": "Site-wide settings: links, name, address, menus, footer. See EDITING.md for examples. Edit on GitHub (pencil icon), commit, and the pages rebuild by themselves.",
+  "site": {
+    "name": "Sakura’s Hub",
+    "address": "https://sakuras-hub.github.io/Sakuras-Hub/",
+    "updated": "2026-11-12"
+  },
+  "links": {
+    "discord": "https://discord.gg/8xVxy8Hc6v",
+    "github": "https://github.com/Sakuras-Hub",
+    "repo": "Sakuras-Hub/Sakuras-Hub",
+    "branch": "main",
+    "worker": "https://sakura-monitor.fadded-market.workers.dev"
+  },
+  "nav": [
+    { "label": "Home", "href": "index.html" },
+    { "label": "Directory", "href": "directory.html" },
+    { "label": "Products", "href": "products.html" },
+    { "label": "About", "href": "about.html" },
+    { "label": "FAQ", "href": "faq.html" },
+    { "label": "Support", "href": "donate.html" }
+  ],
+  "footer": [
+    { "label": "Hub", "href": "index.html" },
+    { "label": "Directory", "href": "directory.html" },
+    { "label": "Products", "href": "products.html" },
+    { "label": "About", "href": "about.html" },
+    { "label": "FAQ", "href": "faq.html" },
+    { "label": "Support", "href": "donate.html" },
+    { "label": "Disclaimer", "href": "disclaimer.html" }
+  ],
+  "seo": {
+    "directory": {
+      "title": "Directory · Sakura’s Hub",
+      "description": "Free streaming, reading, gaming and privacy sites with live uptime checks.",
+      "og_title": "Directory · Sakura’s Hub",
+      "og_description": "Free streaming, reading, gaming and privacy sites with live uptime checks."
+    },
+    "products": {
+      "title": "Products · Sakura’s Hub",
+      "description": "Password, username and PIN generators, throwaway inboxes and a local vault, plus the Sakura Roblox script hub.",
+      "og_title": "Products · Sakura’s Hub",
+      "og_description": "Password, username and PIN generators, throwaway inboxes, a local vault and the Sakura Roblox script hub."
+    }
+  }
+}

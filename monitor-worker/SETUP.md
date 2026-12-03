@@ -59,25 +59,14 @@ all sites have statuses.
 
 ## 5. Wire the page to the worker
 
-Open `scripts/page-code/monitor.js` in the site and set the API endpoint(s).
-The default is already:
+Set `links.worker` in `data/site.json` to your worker address (for example,
+`https://sakura-monitor.<your-subdomain>.workers.dev`). The rebuild job writes
+`window.SAKURA_CONFIG.statusUrl` into the Directory page, so you do not need to
+edit any HTML. `scripts/page-code/monitor.js` is only a legacy fallback.
 
-```js
-var MONITOR_API_URLS = ['https://sakura-monitor.<your-subdomain>.workers.dev/status'];
-```
-
-For sharded deployments, list every shard:
-
-```js
-var MONITOR_API_URLS = [
-  'https://sakura-monitor.<your-subdomain>.workers.dev/status',   // shard 0
-  'https://sakura-monitor-shard1.<your-subdomain>.workers.dev/status' // shard 1
-];
-```
-
-`MONITOR_API_URL` (single string) is still honored as a fallback.
-
-Commit and push the page files. GitHub Pages redeploys automatically.
+For sharded deployments, point `links.worker` at one status URL that aggregates
+the shards; the generated page reads a single `statusUrl`. Commit and push the
+JSON file. The pages rebuild automatically.
 
 ## 6. How it works
 
@@ -85,7 +74,7 @@ Commit and push the page files. GitHub Pages redeploys automatically.
   10 in parallel, 5s timeout each, with a 20s budget per tick. A tick that
   runs long stops starting new probe rounds and still writes state, so the
   cursor can never wedge on one slow chunk (it only advances past sites that
-  were actually probed). A full sweep of ~6,300 sites takes ~10.5 hours, and
+  were actually probed). A full sweep of ~6,500 sites takes ~11 hours, and
   each site keeps its last 24 probe verdicts.
 - Classification:
   - `up`: HTTP 2xx/3xx
@@ -110,7 +99,7 @@ Commit and push the page files. GitHub Pages redeploys automatically.
   One KV read + one KV write per tick, with a sliding 7-day TTL. No guard
   flags, no per-site keys, no deletes, a crashed tick just re-probes the
   same chunk next time (idempotent merge).
-- The site list auto-refreshes from `info.json` (max once per 6 hours),
+- The site list auto-refreshes from `data/info.json` (max once per 6 hours),
   cached under a second KV key (`sites`).
 - Sharding (optional): set `SHARD_COUNT` and `SHARD_INDEX` env vars (or
   wrangler `[vars]`) to split sites across multiple workers using a
@@ -120,7 +109,7 @@ Commit and push the page files. GitHub Pages redeploys automatically.
 
 ## 7. Adding / removing sites
 
-Edit `info.json`, commit, push. The worker picks the change up on its next
+Edit `data/info.json`, commit, push. The worker picks the change up on its next
 list refresh (≤ 6h), no worker changes or redeploys needed. The blocklist
 (`scripts/dead_sites.txt`) prevents known-dead sites from being re-added by
 the merge updater.
@@ -143,7 +132,7 @@ scales past 10,000 sites via sharding, still one write per shard per tick.
 ## 9. Troubleshooting
 
 - Monitor panel shows "Monitor API not configured, see SETUP.md":
-  `MONITOR_API_URLS` is empty in `scripts/page-code/monitor.js`.
+  `links.worker` is missing or wrong in `data/site.json`.
 - `/status` returns 503 "no data yet": the first sweep hasn't run yet
   (wait up to ~2 min after deploy).
 - Statuses look stale: reopen the panel or hit "⟳ Re-check".
@@ -176,7 +165,7 @@ Adult sites are only counted, not named. New, removed and risky-flagged sites ar
 - **Blocked is not dead.** A site that answers 403 / 401 / a bot challenge is alive. It no longer counts toward the 21-day removal timer.
 - **Parked and moved sites.** A tiny "this domain is for sale" page counts as down. A site that redirects to another domain is reported once as *moved* (it stays up). Turn off with `DETECT_PARKED=0` / `NOTIFY_MOVED=0`.
 - **`/health`** says whether the monitor itself is working. `/summary` carries a `stale` flag. `/status` is cached for 60 seconds at the edge.
-- **Self-cleaning.** Results for sites no longer in info.json are dropped. If info.json can't be read, the old list keeps working and `/health` shows the problem.
+- **Self-cleaning.** Results for sites no longer in `data/info.json` are dropped. If it can't be read, the old list keeps working and `/health` shows the problem.
 - **Real subrequest counting**, so a tick never goes over the free-tier limit of 50.
 
 Deploy: `npx wrangler deploy` from this folder (your KV data and history carry over). Then open `https://YOUR-WORKER.workers.dev/health`. After a few minutes it should say `"ok": true`.
@@ -191,3 +180,17 @@ Deploy a second copy under another name with its own KV namespace and set `SHARD
 - Reports use at most 100 KV writes a day (one per accepted report), on top of the ~720 the monitor uses, so the free tier's ~1,000 writes a day is still enough.
 
 - `POST /suggest` takes `{url, name, section, note}` from the "Suggest a site" form and posts it to Discord. At most 50 a day (one KV write each), so the free tier's ~1,000 writes a day still holds (about 720 + 100 + 50). Redeploy with `npx wrangler deploy` to turn it on.
+
+## Settings you can change without touching the code
+In the Cloudflare dashboard open your worker › Settings › Variables and add any of these as plain text (all optional; wrong values are ignored and the default is used):
+
+| Name | What it does | Default |
+|---|---|---|
+| `CONFIRM_COUNT` | failed checks in a row before a site counts as down | 3 |
+| `REMOVE_AFTER_DAYS` | days dead before a site is queued for removal | 21 |
+| `DIGEST_UTC_HOUR` | hour (0-23, UTC) of the daily status post | 12 |
+| `REPORT_DAILY_CAP` | visitor reports accepted per day | 100 |
+| `SUGGEST_DAILY_CAP` | site suggestions accepted per day | 50 |
+| `INFO_URL` | the list the monitor reads (must be https) | your repo's `data/info.json` |
+| `ALLOWED_ORIGINS` | websites allowed to send reports and suggestions | any |
+| `NOTIFY_SHOW_NSFW`, `DETECT_PARKED`, `NOTIFY_MOVED` | see the top of worker.js | |

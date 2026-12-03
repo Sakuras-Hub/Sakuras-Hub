@@ -1,0 +1,94 @@
+{
+  "_help": "The text of this page. See EDITING.md for examples. Each card is one { } block; keep a comma between blocks and none after the last.",
+  "title": "About Me",
+  "bio": "About me and my work.",
+  "intro": "Hi, I’m Sakura, a solo developer making Roblox scripts, Windows applications and websites.",
+  "label": "About",
+  "blocks": [
+    {
+      "type": "card",
+      "title": "At a glance",
+      "wide": true,
+      "facts": [
+        { "value": "Solo", "label": "developer" },
+        { "value": "3", "label": "things I build" },
+        { "value": "Open", "label": "for custom work" },
+        { "value": "0", "label": "ads" }
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Hello",
+      "paragraphs": [
+        "This hub is where my work lives.",
+        "Some projects are open source and others are for sale."
+      ]
+    },
+    {
+      "type": "row",
+      "cards": [
+        {
+          "type": "card",
+          "title": "What I do",
+          "paragraphs": [
+            "I build the scripts, tools and apps on the Products page and maintain the Directory of streaming, reading, gaming and privacy sites."
+          ]
+        },
+        {
+          "type": "card",
+          "title": "No ads, no keys",
+          "paragraphs": [
+            "Nothing in the hub shows an ad or asks you for a key."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Things I work with",
+      "wide": true,
+      "list": [
+        "Lua",
+        "Roblox scripting",
+        "Windows apps",
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "Git",
+        "Docker",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Custom work",
+      "wide": true,
+      "id": "custom-work",
+      "paragraphs": [
+        "I take custom work: Roblox scripts, Windows applications, websites, and changes to ones you already have.",
+        "To get a quote, join my Discord server and open a ticket. Tell me what you want built, what it should do and when you need it."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Get in touch",
+      "wide": true,
+      "paragraphs": [
+        "Message me on Discord or Telegram (links on the hub page) with questions, bug reports, broken links or sites to add. Common questions are answered in the [FAQ](faq.html). My code is on [GitHub]({github})."
+      ]
+    }
+  ],
+  "back_label": "More",
+  "back": [
+    { "icon": "chat", "title": "Request custom work", "sub": "Join the Discord and open a ticket", "href": "{discord}" },
+    { "icon": "box", "title": "Products", "sub": "What I’ve made and still update", "href": "products.html" },
+    { "icon": "heart", "title": "Support Me", "sub": "Donations keep it running", "href": "donate.html" },
+    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+  ],
+  "seo": {
+    "title": "About · Sakura’s Hub",
+    "description": "Sakura is a solo developer who builds Roblox scripts, Windows apps and websites, and takes custom work.",
+    "og_title": "About · Sakura’s Hub",
+    "og_description": "Sakura is a solo developer who builds Roblox scripts, Windows apps and websites, and takes custom work."
+  }
+}

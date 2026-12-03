@@ -55,6 +55,9 @@
  * Two Discord channels (optional): DISCORD_WEBHOOK_URL_ALERTS receives monitor
  *   events and reports; if it is not set they go to DISCORD_WEBHOOK_URL.
  *
+ * Dashboard variables (all optional; see settings()): INFO_URL, CONFIRM_COUNT, REMOVE_AFTER_DAYS,
+ *   DIGEST_UTC_HOUR, REPORT_DAILY_CAP, SUGGEST_DAILY_CAP.
+ *
  * Optional env vars: SHARD_COUNT / SHARD_INDEX (split the list over several
  *   workers), CHUNK (sites per tick, default 20; raise only on a paid plan
  *   together with SUBREQUEST_LIMIT), DETECT_PARKED=0, NOTIFY_MOVED=0.
@@ -68,7 +71,10 @@
  * changes nothing; the next tick redoes it.
  */
 
-const INFO_URL = 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/need%20for%20the%20website%20to%20work/info.json';
+// Defaults. Every one of these can be changed in the Cloudflare dashboard (Worker > Settings > Variables)
+// without touching this file: INFO_URL, CONFIRM_COUNT, REMOVE_AFTER_DAYS, DIGEST_UTC_HOUR,
+// REPORT_DAILY_CAP, SUGGEST_DAILY_CAP. See settings() below.
+const DEFAULT_INFO_URL = 'https://raw.githubusercontent.com/Sakuras-Hub/Sakuras-Hub/refs/heads/main/data/info.json';
 
 const DEFAULT_CHUNK = 20;                      // probes per tick
 const CONCURRENCY = 10;                        // parallel probes
@@ -79,6 +85,8 @@ const LIST_RETRY_MS = 10 * 60 * 1000;          // after a failed refetch wait th
 const KEEP_TTL_S = 7 * 24 * 3600;              // sliding TTL for KV keys (rewritten every tick)
 const CONFIRM_COUNT = 3;                       // failures in a row needed to confirm
 const REMOVE_AFTER_DAYS = 21;                  // dead this long -> removed[]
+const DEFAULT_REPORT_CAP = 100;                // visitor reports accepted per UTC day, all visitors
+const DEFAULT_SUGGEST_CAP = 50;                // site suggestions accepted per UTC day
 const REMOVE_PRUNE_DAYS = 90;                  // forget removed[] entries after this
 const DEFAULT_SUBREQUEST_LIMIT = 50;           // Workers free tier
 const SUBREQUEST_RESERVE = 4;                  // kept back for the list refetch + Discord
@@ -103,6 +111,24 @@ const K = { sites: 'sites', state: 'state' };
 // Probe history per site as verdict chars: 0=up 1=blocked 2=down 3=unreachable.
 const HISTORY_LEN = 24;
 const HISTORY_CHAR = { up: '0', blocked: '1', down: '2', unreachable: '3' };
+
+// ---------------------------------------------------------------------------
+// Settings you can change from the Cloudflare dashboard
+// ---------------------------------------------------------------------------
+
+/** Read the adjustable settings from the worker's variables; anything missing or silly falls back to the default. */
+export function settings(env) {
+  const e = env || {};
+  const n = (v, d, lo, hi) => { const x = parseInt(v, 10); return isFinite(x) && x >= lo && x <= hi ? x : d; };
+  return {
+    infoUrl: /^https:\/\//.test(String(e.INFO_URL || '')) ? String(e.INFO_URL) : DEFAULT_INFO_URL,
+    confirmCount: n(e.CONFIRM_COUNT, CONFIRM_COUNT, 1, 10),
+    removeAfterDays: n(e.REMOVE_AFTER_DAYS, REMOVE_AFTER_DAYS, 1, 365),
+    digestHour: n(e.DIGEST_UTC_HOUR, DIGEST_UTC_HOUR, 0, 23),
+    reportCap: n(e.REPORT_DAILY_CAP, DEFAULT_REPORT_CAP, 1, 1000),
+    suggestCap: n(e.SUGGEST_DAILY_CAP, DEFAULT_SUGGEST_CAP, 1, 1000)
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Small pure helpers (exported so they can be tested)
@@ -276,7 +302,7 @@ async function ensureSiteList(env, state, budget, nowMs) {
   }
   try {
     budget.used++;
-    const res = await fetch(INFO_URL, { headers: HEADERS });
+    const res = await fetch(settings(env).infoUrl, { headers: HEADERS });
     if (!res.ok) throw new Error('info.json HTTP ' + res.status);
     const raw = await res.json();
     const base = Array.isArray(raw) ? raw : (raw && raw.sites) || [];
@@ -302,7 +328,7 @@ async function ensureSiteList(env, state, budget, nowMs) {
 // Discord feed
 // ---------------------------------------------------------------------------
 const DISCORD_TIMEOUT_MS = 4000;
-const DIGEST_UTC_HOUR = 12;                    // one status digest a day, 12:00 UTC
+const DIGEST_UTC_HOUR = 12;                    // default hour (UTC) for the daily status digest
 const NOTIFY_COLORS = { down: 0xff5f6d, up: 0x3ecf8e, moved: 0xf0b429, removed: 0x9e94c0, digest: 0xb98cff };
 const MD_ESCAPE = new Set(['\\', '*', '_', '`', '~', '|']);
 const MD_LOOKALIKE = { '[': '‹', ']': '›', '(': '﹙', ')': '﹚', '<': '‹', '>': '›' };
@@ -344,7 +370,7 @@ export function buildDiscordPayload(events, digest, env, nowMs) {
     ['down', '🔻 Went down (confirmed)'],
     ['up', '💚 Back online'],
     ['moved', '↪️ Moved to a new address'],
-    ['removed', '🪦 Dead for ' + REMOVE_AFTER_DAYS + '+ days: queued for removal']
+    ['removed', '🪦 Dead for ' + settings(env).removeAfterDays + '+ days: queued for removal']
   ];
   for (const [kind, title] of groups) {
     const list = (events || []).filter((e) => e.kind === kind);
@@ -425,7 +451,6 @@ const REPORT_REASONS = {
   wrong: 'Wrong name, category or info',
   other: 'Something else'
 };
-const REPORT_DAILY_CAP = 100;                  // accepted reports per UTC day, all visitors
 const REPORT_IP_MAX = 3;                       // per IP ...
 const REPORT_IP_WINDOW_MS = 10 * 60 * 1000;    // ... per 10 minutes (per worker instance: best effort)
 const REPORT_MAX_BODY = 2000;
@@ -480,7 +505,7 @@ async function handleReport(request, env) {
 
   const dayKey = 'rpt:' + new Date(nowMs).toISOString().slice(0, 10);
   const used = parseInt((await env.MONITOR_KV.get(dayKey)) || '0', 10) || 0;
-  if (used >= REPORT_DAILY_CAP) return reportErr(429, 'too many reports today');
+  if (used >= settings(env).reportCap) return reportErr(429, 'too many reports today');
   await env.MONITOR_KV.put(dayKey, String(used + 1), { expirationTtl: 2 * 24 * 3600 });
 
   const state = await env.MONITOR_KV.get(K.state, 'json');
@@ -521,7 +546,6 @@ async function handleReport(request, env) {
 // ---------------------------------------------------------------------------
 // "Suggest a site" form
 // ---------------------------------------------------------------------------
-const SUGGEST_DAILY_CAP = 50;
 
 /** A normal public web address: http(s), a real-looking domain, no IPs / localhost / odd characters. */
 export function cleanSuggestedUrl(raw) {
@@ -573,7 +597,7 @@ async function handleSuggest(request, env) {
 
   const dayKey = 'sug:' + new Date(nowMs).toISOString().slice(0, 10);
   const used = parseInt((await env.MONITOR_KV.get(dayKey)) || '0', 10) || 0;
-  if (used >= SUGGEST_DAILY_CAP) return reportErr(429, 'too many suggestions today');
+  if (used >= settings(env).suggestCap) return reportErr(429, 'too many suggestions today');
   await env.MONITOR_KV.put(dayKey, String(used + 1), { expirationTtl: 2 * 24 * 3600 });
 
   // The address is shown as plain code, never as a clickable link, so a trick link cannot be tapped by accident.
@@ -619,14 +643,14 @@ async function handleSuggest(request, env) {
  * Oldest first. Returns an array of site objects.
  */
 export function pickExtras(map, siteBySlug, nowMs, limits) {
-  const lim = Object.assign({ recheck: RECHECK_MAX, recovery: RECOVERY_MAX }, limits || {});
+  const lim = Object.assign({ recheck: RECHECK_MAX, recovery: RECOVERY_MAX, confirm: CONFIRM_COUNT }, limits || {});
   const flapping = [], recovery = [];
   for (const slug in map) {
     const site = siteBySlug.get(slug);
     if (!site) continue;
     const e = map[slug];
     const age = nowMs - new Date(e.checkedAt || 0).getTime();
-    if (e.streak > 0 && e.streak < CONFIRM_COUNT) {
+    if (e.streak > 0 && e.streak < lim.confirm) {
       if (age >= RECHECK_GAP_MS) flapping.push({ age, site });
     } else if ((e.status === 'down' || e.status === 'unreachable') && age >= RECOVERY_GAP_MS) {
       recovery.push({ age, site });
@@ -645,6 +669,7 @@ async function scheduleSweep(env, scheduledTime) {
   const budget = { used: 0, max: limit - SUBREQUEST_RESERVE };
   const detectParked = env.DETECT_PARKED !== '0';
   const notifyMoved = env.NOTIFY_MOVED !== '0';
+  const cfg = settings(env);
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
 
@@ -675,7 +700,7 @@ async function scheduleSweep(env, scheduledTime) {
   }
 
   // Build this tick's chunk: re-checks first, then the rolling sweep.
-  const extras = pickExtras(map, siteBySlug, nowMs);
+  const extras = pickExtras(map, siteBySlug, nowMs, { confirm: cfg.confirmCount });
   const sweepN = Math.min(Math.max(chunkSize - extras.length, 0), mySites.length);
   const sweep = [];
   for (let i = 0; i < sweepN; i++) sweep.push(mySites[(cursor + i) % mySites.length]);
@@ -695,7 +720,7 @@ async function scheduleSweep(env, scheduledTime) {
   const probed = chunk.slice(0, results.length);
   if (!probed.length) return;
 
-  const removeAfterMs = REMOVE_AFTER_DAYS * 24 * 60 * 60 * 1000;
+  const removeAfterMs = cfg.removeAfterDays * 24 * 60 * 60 * 1000;
   const pruneBeforeMs = nowMs - REMOVE_PRUNE_DAYS * 24 * 60 * 60 * 1000;
   const events = [];
 
@@ -721,8 +746,8 @@ async function scheduleSweep(env, scheduledTime) {
       deadSince = undefined;
     } else {
       if (streak === 0) { streak = 1; since = nowIso; } else { streak++; }
-      flapping = streak < CONFIRM_COUNT;
-      if (streak >= CONFIRM_COUNT) {
+      flapping = streak < cfg.confirmCount;
+      if (streak >= cfg.confirmCount) {
         newStatus = result.status;
         if (result.status === 'blocked') {
           deadSince = undefined;            // it answered: alive, just refusing us. Never "dead".
@@ -788,7 +813,7 @@ async function scheduleSweep(env, scheduledTime) {
   let digest = null;
   if (scheduledTime) {
     const when = new Date(scheduledTime);
-    if (when.getUTCHours() === DIGEST_UTC_HOUR && when.getUTCMinutes() < 2) {
+    if (when.getUTCHours() === cfg.digestHour && when.getUTCMinutes() < 2) {
       digest = Object.assign({ total: mySites.length }, countStatuses(mySites, map));
     }
   }

@@ -1,0 +1,98 @@
+{
+  "_help": "The text of this page. See EDITING.md for examples. Each card is one { } block; keep a comma between blocks and none after the last.",
+  "title": "Disclaimer",
+  "bio": "Read this before you use the site.",
+  "label": "Disclaimer",
+  "blocks": [
+    {
+      "type": "card",
+      "title": "What this site is",
+      "wide": true,
+      "paragraphs": [
+        "Sakura’s Hub is a personal project. The Directory is a list of links to sites run by other people. I don’t own, host or control any of them."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Third-party sites",
+      "wide": true,
+      "paragraphs": [
+        "Listing a site is not an endorsement. Sites change, go offline or turn harmful without warning. The Monitor shows whether a site responds, not whether it is safe. Visit them at your own risk and keep your browser and an ad blocker up to date."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Adult content",
+      "wide": true,
+      "paragraphs": [
+        "Some entries are for adults. They stay hidden until you turn on 18+ in the Directory. Turn it on only if you are 18 or older, or the age of majority where you live."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Laws where you live",
+      "wide": true,
+      "paragraphs": [
+        "Copyright, streaming and download rules differ by country. You are responsible for following the laws where you live."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "My own tools and scripts",
+      "wide": true,
+      "paragraphs": [
+        "The apps, scripts and tools on the Products page come as they are, with no promise that they work or keep working. Scripts for games can get an account banned. You use them at your own risk."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Privacy",
+      "wide": true,
+      "paragraphs": [
+        "The site has no ads, no analytics and no cookies. Your light or dark theme, favorites, recently visited sites (never adult ones) and a dismissed safety tip are saved in your own browser and nowhere else. The Recently visited list can be cleared with its Clear button.",
+        "Vercel hosts the site and may log standard request data, such as your IP address. A few features load data from other services, and those services see your IP address like any website you visit: GitHub (the Directory list and Script Hub data), Cloudflare (the Monitor), GuerrillaMail (the throwaway inbox in the Suit) and weao.xyz (live executor status)."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Report a link or ask for a removal",
+      "wide": true,
+      "paragraphs": [
+        "Tap the flag on any site’s card in the Directory to report it, or join my Discord server and open a ticket. Tell me which link is dead, unsafe or wrong. If you own a listed site and want it removed, open a ticket (not the flag button) and tell me how to confirm it is yours. Removal requests from verified owners are honoured. I don’t give out an email address."
+      ],
+      "button": {
+        "icon": "🎫",
+        "title": "Open a ticket",
+        "sub": "Join the Discord server",
+        "href": "{discord}"
+      }
+    },
+    {
+      "type": "card",
+      "title": "Donations",
+      "wide": true,
+      "paragraphs": [
+        "Donations are optional. Crypto payments can’t be reversed, so check the address before you send."
+      ]
+    },
+    {
+      "type": "card",
+      "title": "Changes",
+      "wide": true,
+      "paragraphs": [
+        "I may update this page at any time. Last updated: {updated}."
+      ]
+    }
+  ],
+  "back_label": "More",
+  "back": [
+    { "icon": "🔐", "title": "Directory", "sub": "Streaming, reading, gaming and privacy sites", "href": "directory.html" },
+    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+  ],
+  "seo": {
+    "title": "Disclaimer · Sakura’s Hub",
+    "description": "What Sakura’s Hub is, how the Directory works, and how to report a link or ask for a removal.",
+    "og_title": "Disclaimer · Sakura’s Hub",
+    "og_description": "What Sakura’s Hub is, how the Directory works, and how to report a link or ask for a removal."
+  }
+}

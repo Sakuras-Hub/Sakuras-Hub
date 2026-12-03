@@ -1,0 +1,65 @@
+{
+  "_help": "The text of this page. See EDITING.md for examples. Each card is one { } block; keep a comma between blocks and none after the last.",
+  "title": "Support",
+  "bio": "Free, no ads, no keys. Donations keep it running.",
+  "intro": "Donations pay for hosting and my time. None is required. Thank you.",
+  "label": "Donation addresses",
+  "coins": [
+    {
+      "scheme": "bitcoin",
+      "badge": "BTC",
+      "name": "Bitcoin",
+      "about": "Accepted almost everywhere",
+      "address": "bc1q93g27pha9ymekw095m5f3qg0mm2vres3qawfl0",
+      "qr_label": "QR code for the Bitcoin address",
+      "copy": "Copy address"
+    },
+    {
+      "scheme": "litecoin",
+      "badge": "LTC",
+      "name": "Litecoin",
+      "about": "Low fees, quick confirmations",
+      "address": "ltc1qhd93zwejcnz2emx7dqnefxu72wv5h94q4x95ut",
+      "qr_label": "QR code for the Litecoin address",
+      "copy": "Copy address"
+    },
+    {
+      "scheme": "ethereum",
+      "badge": "ETH",
+      "name": "Ethereum",
+      "about": "Send on the Ethereum network",
+      "address": "0x42F32BA4B62486dA79dce7680Fd6e94c46fe3308",
+      "qr_label": "QR code for the Ethereum address",
+      "copy": "Copy address"
+    },
+    {
+      "scheme": "monero",
+      "badge": "XMR",
+      "name": "Monero",
+      "about": "Private by default",
+      "address": "4AzXYVu9MnWgeuygLZc1cShpDXiBX8CJKWvj1wxubo1A8z466wrpUiGDi5utkHhaZgVtg7jnXfEtPB8Xv3e5zf9GGYHGffi",
+      "qr_label": "QR code for the Monero address",
+      "copy": "Copy address"
+    },
+    {
+      "scheme": "solana",
+      "badge": "SOL",
+      "name": "Solana",
+      "about": "Fast and cheap",
+      "address": "HRmXCQ8APU4kEE89X9KPSXLVWd74WZRLqmRAzUEVdrbV",
+      "qr_label": "QR code for the Solana address",
+      "copy": "Copy address"
+    }
+  ],
+  "note": "Send each coin only to its own address. Before you send, check that the first and last few characters of the address match this page. Some malware swaps copied addresses.",
+  "back_label": "Back",
+  "back": [
+    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+  ],
+  "seo": {
+    "title": "Support · Sakura’s Hub",
+    "description": "Free, no ads, no keys. Donations keep it running.",
+    "og_title": "Support · Sakura’s Hub",
+    "og_description": "Free, no ads, no keys. Donations keep it running."
+  }
+}
