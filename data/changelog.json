@@ -213,7 +213,7 @@
     "date": "2026-05-11",
     "changes": [
       "Fixed crashes",
-      "Notification toggle in stats \u0026 misc",
+      "Notification toggle in stats & misc",
       "Black screen mode for long AFK",
       "Shoe buy counter on page load"
     ]

@@ -86,8 +86,17 @@
   ],
   "back_label": "More",
   "back": [
-    { "icon": "🔐", "title": "Directory", "sub": "Streaming, reading, gaming and privacy sites", "href": "directory.html" },
-    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+    {
+      "icon": "🔐",
+      "title": "Directory",
+      "sub": "Streaming, reading, gaming and privacy sites",
+      "href": "directory.html"
+    },
+    {
+      "icon": "←",
+      "title": "Back to the hub",
+      "href": "index.html"
+    }
   ],
   "seo": {
     "title": "Disclaimer · Sakura’s Hub",

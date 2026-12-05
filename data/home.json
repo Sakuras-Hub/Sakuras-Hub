@@ -3,14 +3,42 @@
   "title": "Sakura’s Hub",
   "bio": "Everything I run, in one place.",
   "links": [
-    { "icon": "globe", "title": "Directory", "sub": "Streaming, reading, gaming, and privacy sites", "href": "directory.html" },
-    { "icon": "box", "title": "Products", "sub": "What I’ve made and still update", "href": "products.html" },
-    { "icon": "user", "title": "About Me", "sub": "About me and my work", "href": "about.html" },
-    { "icon": "heart", "title": "Support Me", "sub": "Free, no ads, no keys. Donations keep it running.", "href": "donate.html" }
+    {
+      "icon": "globe",
+      "title": "Directory",
+      "sub": "Streaming, reading, gaming, and privacy sites",
+      "href": "directory.html"
+    },
+    {
+      "icon": "box",
+      "title": "Products",
+      "sub": "What I’ve made and still update",
+      "href": "products.html"
+    },
+    {
+      "icon": "user",
+      "title": "About Me",
+      "sub": "About me and my work",
+      "href": "about.html"
+    },
+    {
+      "icon": "heart",
+      "title": "Support Me",
+      "sub": "Free, no ads, no keys. Donations keep it running.",
+      "href": "donate.html"
+    }
   ],
   "socials": [
-    { "label": "Discord", "href": "{discord}", "icon": "discord" },
-    { "label": "Telegram", "href": "https://t.me/+gpIblOw9nJ05MTRh", "icon": "telegram" }
+    {
+      "label": "Discord",
+      "href": "{discord}",
+      "icon": "discord"
+    },
+    {
+      "label": "Telegram",
+      "href": "https://t.me/+gpIblOw9nJ05MTRh",
+      "icon": "telegram"
+    }
   ],
   "seo": {
     "title": "Sakura’s Hub · Links",

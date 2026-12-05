@@ -1,62 +1,230 @@
 {
   "_help": "Directory category names. \"meta\" = the categories (key, label, emoji). \"map\" = which info.json section belongs to which category key. \"normalize\" = sections treated as another section. See EDITING.md.",
   "meta": {
-    "movies-tv": { "label": "Movies / TV", "emoji": "🎬" },
-    "anime": { "label": "Anime", "emoji": "⛩️" },
-    "hentai": { "label": "Hentai", "emoji": "🔞" },
-    "manga": { "label": "Manga", "emoji": "📖" },
-    "manhwa": { "label": "Manhwa", "emoji": "🇰🇷" },
-    "novel": { "label": "Novel", "emoji": "📚" },
-    "drama": { "label": "Drama", "emoji": "🎭" },
-    "live-tv": { "label": "Live TV / Sports", "emoji": "📡" },
-    "games": { "label": "Free Games", "emoji": "🎮" },
-    "apps": { "label": "Apps", "emoji": "📱" },
-    "gacha": { "label": "Gacha", "emoji": "🎰" },
-    "download": { "label": "Download", "emoji": "⬇️" },
-    "music": { "label": "Music", "emoji": "🎵" },
-    "amv": { "label": "AMV", "emoji": "🎞️" },
-    "cosplay": { "label": "Cosplay", "emoji": "🦸" },
-    "schedule": { "label": "Schedule", "emoji": "📅" },
-    "release-schedule": { "label": "Release Schedule", "emoji": "📅" },
-    "database": { "label": "Database", "emoji": "🗃️" },
-    "tools": { "label": "Tools", "emoji": "🛠️" },
-    "quiz": { "label": "Quiz", "emoji": "🧠" },
-    "trends": { "label": "Trends", "emoji": "📈" },
-    "guides": { "label": "Guides", "emoji": "🗺️" },
-    "western": { "label": "Western", "emoji": "🤠" },
-    "imageboards": { "label": "Imageboards", "emoji": "🖼️" },
-    "vtuber": { "label": "VTuber", "emoji": "🟣" },
-    "forums": { "label": "Forums", "emoji": "💬" },
-    "xxx": { "label": "XXX", "emoji": "🔞" },
-    "sports": { "label": "Sports", "emoji": "⚽" },
-    "news": { "label": "News", "emoji": "📰" },
-    "search": { "label": "Search Engines", "emoji": "🔍" },
-    "software": { "label": "Software", "emoji": "💻" },
-    "other": { "label": "Other", "emoji": "📁" },
-    "AI": { "label": "AI", "emoji": "🤖" },
-    "Adblocking / Privacy": { "label": "Adblocking / Privacy", "emoji": "🔒" },
-    "Educational": { "label": "Educational", "emoji": "🎓" },
-    "Developer Tools": { "label": "Developer Tools", "emoji": "🔧" },
-    "Design Resources": { "label": "Design Resources", "emoji": "🎨" },
-    "Video Editing": { "label": "Video Editing", "emoji": "🎬" },
-    "Health & Fitness": { "label": "Health & Fitness", "emoji": "💪" },
-    "Food & Recipes": { "label": "Food & Recipes", "emoji": "🍳" },
-    "Browser Extensions": { "label": "Browser Extensions", "emoji": "🧩" },
-    "Cloud Storage": { "label": "Cloud Storage", "emoji": "☁️" },
-    "Torrenting": { "label": "Torrenting", "emoji": "🌀" },
-    "Media Centers": { "label": "Media Centers", "emoji": "📺" },
-    "Internet Tools": { "label": "Internet Tools", "emoji": "🌐" },
-    "News": { "label": "News", "emoji": "📰" },
-    "Travel Tools": { "label": "Travel Tools", "emoji": "✈️" },
-    "android": { "label": "Android", "emoji": "📱" },
-    "ios": { "label": "iOS", "emoji": "🍎" },
-    "linux": { "label": "Linux", "emoji": "🐧" },
-    "debrid": { "label": "Debrid Services", "emoji": "⚡" },
-    "usenet": { "label": "Usenet", "emoji": "📰" },
-    "irc": { "label": "IRC", "emoji": "💬" },
-    "automation": { "label": "Automation", "emoji": "🤖" },
-    "seedboxes": { "label": "Seedboxes", "emoji": "🖥️" },
-    "monitoring": { "label": "Monitoring", "emoji": "📊" }
+    "movies-tv": {
+      "label": "Movies / TV",
+      "emoji": "🎬"
+    },
+    "anime": {
+      "label": "Anime",
+      "emoji": "⛩️"
+    },
+    "hentai": {
+      "label": "Hentai",
+      "emoji": "🔞"
+    },
+    "manga": {
+      "label": "Manga",
+      "emoji": "📖"
+    },
+    "manhwa": {
+      "label": "Manhwa",
+      "emoji": "🇰🇷"
+    },
+    "novel": {
+      "label": "Novel",
+      "emoji": "📚"
+    },
+    "drama": {
+      "label": "Drama",
+      "emoji": "🎭"
+    },
+    "live-tv": {
+      "label": "Live TV / Sports",
+      "emoji": "📡"
+    },
+    "games": {
+      "label": "Free Games",
+      "emoji": "🎮"
+    },
+    "apps": {
+      "label": "Apps",
+      "emoji": "📱"
+    },
+    "gacha": {
+      "label": "Gacha",
+      "emoji": "🎰"
+    },
+    "download": {
+      "label": "Download",
+      "emoji": "⬇️"
+    },
+    "music": {
+      "label": "Music",
+      "emoji": "🎵"
+    },
+    "amv": {
+      "label": "AMV",
+      "emoji": "🎞️"
+    },
+    "cosplay": {
+      "label": "Cosplay",
+      "emoji": "🦸"
+    },
+    "schedule": {
+      "label": "Schedule",
+      "emoji": "📅"
+    },
+    "release-schedule": {
+      "label": "Release Schedule",
+      "emoji": "📅"
+    },
+    "database": {
+      "label": "Database",
+      "emoji": "🗃️"
+    },
+    "tools": {
+      "label": "Tools",
+      "emoji": "🛠️"
+    },
+    "quiz": {
+      "label": "Quiz",
+      "emoji": "🧠"
+    },
+    "trends": {
+      "label": "Trends",
+      "emoji": "📈"
+    },
+    "guides": {
+      "label": "Guides",
+      "emoji": "🗺️"
+    },
+    "western": {
+      "label": "Western",
+      "emoji": "🤠"
+    },
+    "imageboards": {
+      "label": "Imageboards",
+      "emoji": "🖼️"
+    },
+    "vtuber": {
+      "label": "VTuber",
+      "emoji": "🟣"
+    },
+    "forums": {
+      "label": "Forums",
+      "emoji": "💬"
+    },
+    "xxx": {
+      "label": "XXX",
+      "emoji": "🔞"
+    },
+    "sports": {
+      "label": "Sports",
+      "emoji": "⚽"
+    },
+    "news": {
+      "label": "News",
+      "emoji": "📰"
+    },
+    "search": {
+      "label": "Search Engines",
+      "emoji": "🔍"
+    },
+    "software": {
+      "label": "Software",
+      "emoji": "💻"
+    },
+    "other": {
+      "label": "Other",
+      "emoji": "📁"
+    },
+    "AI": {
+      "label": "AI",
+      "emoji": "🤖"
+    },
+    "Adblocking / Privacy": {
+      "label": "Adblocking / Privacy",
+      "emoji": "🔒"
+    },
+    "Educational": {
+      "label": "Educational",
+      "emoji": "🎓"
+    },
+    "Developer Tools": {
+      "label": "Developer Tools",
+      "emoji": "🔧"
+    },
+    "Design Resources": {
+      "label": "Design Resources",
+      "emoji": "🎨"
+    },
+    "Video Editing": {
+      "label": "Video Editing",
+      "emoji": "🎬"
+    },
+    "Health & Fitness": {
+      "label": "Health & Fitness",
+      "emoji": "💪"
+    },
+    "Food & Recipes": {
+      "label": "Food & Recipes",
+      "emoji": "🍳"
+    },
+    "Browser Extensions": {
+      "label": "Browser Extensions",
+      "emoji": "🧩"
+    },
+    "Cloud Storage": {
+      "label": "Cloud Storage",
+      "emoji": "☁️"
+    },
+    "Torrenting": {
+      "label": "Torrenting",
+      "emoji": "🌀"
+    },
+    "Media Centers": {
+      "label": "Media Centers",
+      "emoji": "📺"
+    },
+    "Internet Tools": {
+      "label": "Internet Tools",
+      "emoji": "🌐"
+    },
+    "News": {
+      "label": "News",
+      "emoji": "📰"
+    },
+    "Travel Tools": {
+      "label": "Travel Tools",
+      "emoji": "✈️"
+    },
+    "android": {
+      "label": "Android",
+      "emoji": "📱"
+    },
+    "ios": {
+      "label": "iOS",
+      "emoji": "🍎"
+    },
+    "linux": {
+      "label": "Linux",
+      "emoji": "🐧"
+    },
+    "debrid": {
+      "label": "Debrid Services",
+      "emoji": "⚡"
+    },
+    "usenet": {
+      "label": "Usenet",
+      "emoji": "📰"
+    },
+    "irc": {
+      "label": "IRC",
+      "emoji": "💬"
+    },
+    "automation": {
+      "label": "Automation",
+      "emoji": "🤖"
+    },
+    "seedboxes": {
+      "label": "Seedboxes",
+      "emoji": "🖥️"
+    },
+    "monitoring": {
+      "label": "Monitoring",
+      "emoji": "📊"
+    }
   },
   "map": {
     "Games": "games",

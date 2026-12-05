@@ -13,21 +13,60 @@
     "worker": "https://sakura-monitor.fadded-market.workers.dev"
   },
   "nav": [
-    { "label": "Home", "href": "index.html" },
-    { "label": "Directory", "href": "directory.html" },
-    { "label": "Products", "href": "products.html" },
-    { "label": "About", "href": "about.html" },
-    { "label": "FAQ", "href": "faq.html" },
-    { "label": "Support", "href": "donate.html" }
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "Directory",
+      "href": "directory.html"
+    },
+    {
+      "label": "Products",
+      "href": "products.html"
+    },
+    {
+      "label": "About",
+      "href": "about.html"
+    },
+    {
+      "label": "FAQ",
+      "href": "faq.html"
+    },
+    {
+      "label": "Support",
+      "href": "donate.html"
+    }
   ],
   "footer": [
-    { "label": "Hub", "href": "index.html" },
-    { "label": "Directory", "href": "directory.html" },
-    { "label": "Products", "href": "products.html" },
-    { "label": "About", "href": "about.html" },
-    { "label": "FAQ", "href": "faq.html" },
-    { "label": "Support", "href": "donate.html" },
-    { "label": "Disclaimer", "href": "disclaimer.html" }
+    {
+      "label": "Hub",
+      "href": "index.html"
+    },
+    {
+      "label": "Directory",
+      "href": "directory.html"
+    },
+    {
+      "label": "Products",
+      "href": "products.html"
+    },
+    {
+      "label": "About",
+      "href": "about.html"
+    },
+    {
+      "label": "FAQ",
+      "href": "faq.html"
+    },
+    {
+      "label": "Support",
+      "href": "donate.html"
+    },
+    {
+      "label": "Disclaimer",
+      "href": "disclaimer.html"
+    }
   ],
   "seo": {
     "directory": {

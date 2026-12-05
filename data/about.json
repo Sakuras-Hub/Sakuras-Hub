@@ -10,10 +10,22 @@
       "title": "At a glance",
       "wide": true,
       "facts": [
-        { "value": "Solo", "label": "developer" },
-        { "value": "3", "label": "things I build" },
-        { "value": "Open", "label": "for custom work" },
-        { "value": "0", "label": "ads" }
+        {
+          "value": "Solo",
+          "label": "developer"
+        },
+        {
+          "value": "{products}",
+          "label": "apps built"
+        },
+        {
+          "value": "Open",
+          "label": "for custom work"
+        },
+        {
+          "value": "0",
+          "label": "ads"
+        }
       ]
     },
     {
@@ -80,10 +92,29 @@
   ],
   "back_label": "More",
   "back": [
-    { "icon": "chat", "title": "Request custom work", "sub": "Join the Discord and open a ticket", "href": "{discord}" },
-    { "icon": "box", "title": "Products", "sub": "What I’ve made and still update", "href": "products.html" },
-    { "icon": "heart", "title": "Support Me", "sub": "Donations keep it running", "href": "donate.html" },
-    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+    {
+      "icon": "chat",
+      "title": "Request custom work",
+      "sub": "Join the Discord and open a ticket",
+      "href": "{discord}"
+    },
+    {
+      "icon": "box",
+      "title": "Products",
+      "sub": "What I’ve made and still update",
+      "href": "products.html"
+    },
+    {
+      "icon": "heart",
+      "title": "Support Me",
+      "sub": "Donations keep it running",
+      "href": "donate.html"
+    },
+    {
+      "icon": "←",
+      "title": "Back to the hub",
+      "href": "index.html"
+    }
   ],
   "seo": {
     "title": "About · Sakura’s Hub",

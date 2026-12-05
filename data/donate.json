@@ -54,7 +54,11 @@
   "note": "Send each coin only to its own address. Before you send, check that the first and last few characters of the address match this page. Some malware swaps copied addresses.",
   "back_label": "Back",
   "back": [
-    { "icon": "←", "title": "Back to the hub", "href": "index.html" }
+    {
+      "icon": "←",
+      "title": "Back to the hub",
+      "href": "index.html"
+    }
   ],
   "seo": {
     "title": "Support · Sakura’s Hub",

@@ -8,7 +8,12 @@
         "version": "1.0",
         "status": "new",
         "desc": "Save all your Roblox accounts and launch them from one window. Rejoins on its own after a crash or lost connection, shows live CPU, GPU and RAM graphs, runs in the tray and can send Discord alerts.",
-        "tags": ["Roblox", "Multi-account", "Auto-rejoin", "Hardware monitor"],
+        "tags": [
+          "Roblox",
+          "Multi-account",
+          "Auto-rejoin",
+          "Hardware monitor"
+        ],
         "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1/SakruasLauncher.exe",
         "direct": true,
         "action": "Download",
@@ -92,7 +97,12 @@
         "version": "1.0",
         "status": "new",
         "desc": "A friendly Tor client with a Sakura theme. Route just the apps that use its proxy, set the Windows system proxy, or send all traffic through Tor. Includes bridges, an exit-country picker, new-identity and leak tests. Full VPN mode needs admin rights.",
-        "tags": ["Tor", "Privacy", "Bridges", "VPN mode"],
+        "tags": [
+          "Tor",
+          "Privacy",
+          "Bridges",
+          "VPN mode"
+        ],
         "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1.0/SakuraOnion.exe",
         "direct": true,
         "action": "Download",
@@ -165,7 +175,11 @@
         "version": "2.3",
         "status": "new",
         "desc": "The Linux version of Sakura Onion, the friendly Tor client with a Sakura theme. Download the .run installer, make it executable (chmod +x), then run it.",
-        "tags": ["Tor", "Privacy", "Linux"],
+        "tags": [
+          "Tor",
+          "Privacy",
+          "Linux"
+        ],
         "href": "https://github.com/Sakuras-Hub/Products/releases/download/v1.00/Sakura-Onion-2.3.run",
         "direct": true,
         "action": "Download",
