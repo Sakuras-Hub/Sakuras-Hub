@@ -168,7 +168,7 @@ class ScreenTests(Tmp):
             self.assertFalse(by["Site 2"]["avoid"], "old sites are not screened in --new-only mode")
             self.assertFalse(by["Site 4"]["avoid"])
             raw = open(os.path.join(self.d, INFO_REL), encoding="utf-8").read()
-            self.assertEqual(raw, json.dumps(data, indent=2, ensure_ascii=False), "same file format as the updater")
+            self.assertEqual(raw, json.dumps(data, indent=2, ensure_ascii=False) + "\n", "same file format as the updater")
             sent = [e["url"] for req in s.seen for e in req["threatInfo"]["threatEntries"]]
             self.assertEqual(sorted(sent), ["https://bad-new.example/", "https://site4.example/"])
         finally:
@@ -340,7 +340,7 @@ class AddSiteTests(Tmp):
         data = json.loads(raw)
         new = data[-1]
         self.assertEqual((new["url"], new["section"], new["rank"], new["nsfw"], new["avoid"]), ("https://newsite.org", "Anime Streaming", 8, False, False))
-        self.assertEqual(raw, json.dumps(data, indent=2, ensure_ascii=False), "same file format as the updater")
+        self.assertEqual(raw, json.dumps(data, indent=2, ensure_ascii=False) + "\n", "same file format as the updater")
         self.assertEqual(self.add("https://www.NewSite.org/", "Again", "Music").returncode, 1)
         bad = self.add("other.com", "Other", "Nope")
         self.assertEqual(bad.returncode, 1)
@@ -415,7 +415,7 @@ class PruneTests(Tmp):
             left = [x["name"] for x in json.load(open(os.path.join(self.d, INFO_REL), encoding="utf-8"))]
             self.assertEqual(sorted(left), sorted(["ok", "guarded", "ratelimit", "keepme", "fine"]))
             raw = open(os.path.join(self.d, INFO_REL), encoding="utf-8").read()
-            self.assertFalse(raw.endswith("\n"), "same format as the updater (no trailing newline)")
+            self.assertTrue(raw.endswith("\n"), "same format as the updater (one trailing newline)")
             block = open(os.path.join(self.d, "scripts", "dead_sites.txt")).read().split()
             self.assertEqual(sorted(block), sorted([f"{s.base}/err", f"{s.base}/gone"]))
         finally:

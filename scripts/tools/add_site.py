@@ -67,6 +67,7 @@ def main(argv):
     })
     with open(INFO_JSON, "w", encoding="utf-8") as f:
         json.dump(sites, f, indent=2, ensure_ascii=False)      # same format as the updater
+        f.write("\n")
     print(f"Added {name} to {match} (rank {rank}). Now {len(sites)} sites. Commit and push.")
     return 0
 

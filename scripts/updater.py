@@ -951,6 +951,7 @@ def dead_link_check():
     report_path = "dead_sites_report.json"
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
+        f.write("\n")
     print(f"\n  Report saved to {report_path}")
 
     if dead_sites:
@@ -959,6 +960,7 @@ def dead_link_check():
         filtered_path = "info-filtered.json"
         with open(filtered_path, "w", encoding="utf-8") as f:
             json.dump(filtered, f, indent=2, ensure_ascii=False)
+            f.write("\n")
         print(f"  Filtered info.json (dead sites removed) saved to {filtered_path}")
         print(f"  Would remove {dead_count} site(s)")
     else:
@@ -1071,6 +1073,7 @@ def generate_status_page():
     }
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(status_data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
     print(f"  Status data saved: {json_path}")
     print(f"  {ok_count} UP, {dead_count} DOWN, {blocked_count} BLOCKED, {skip_count} SKIPPED")
 
@@ -1298,12 +1301,14 @@ def main():
 
         with open(MERGE_PATH, "w", encoding="utf-8") as f:
             json.dump(sakuras_data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
         print(f"\n  Merged {len(ranked)} new entries into {MERGE_PATH}")
         print(f"  Total entries now: {len(sakuras_data)}")
     else:
         output_file = "missing_sites_from_tbcpl.json"
         with open(output_file, "w", encoding="utf-8") as f:
             json.dump(ranked, f, indent=2, ensure_ascii=False)
+            f.write("\n")
         print(f"\n  Saved {len(ranked)} entries to {output_file}")
 
     print(f"\n  {'=' * 60}")

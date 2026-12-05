@@ -1,5 +1,6 @@
 // Loads directory.html in jsdom with the real site list and exercises the extras:
-// fuzzy search, Ctrl+K palette, recently visited, shareable links, safety tip, report button.
+// fuzzy search, Ctrl+K palette, recently visited, shareable links, safety tip, report button,
+// and the Monitor view (hero link + #monitor deep link).
 // Needs:  npm install --no-save jsdom@24
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -75,6 +76,19 @@ if (process.argv[2] === 'report') {
   d.querySelector('.rp-box').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
   await wait(1200);
   console.log(JSON.stringify({ sent, closed: d.querySelector('.rp').hidden, opened: w.__opened || null, msg: d.getElementById('rpMsg').textContent }));
+  process.exit(0);
+}
+
+if (process.argv[2] === 'monitor') {
+  const { dom, errors } = load(process.argv[3]);
+  await ready(dom.window); await wait(200);
+  const w = dom.window, d = w.document;
+  const link = d.querySelector('.hero-links a[data-view="monitor"]');
+  const initialView = d.querySelector('.view.show') && d.querySelector('.view.show').id;
+  if (link) link.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  await wait(400);
+  const shown = d.querySelector('.view.show') && d.querySelector('.view.show').id;
+  console.log(JSON.stringify({ link: link && link.getAttribute('href'), initialView, shown, hash: w.location.hash, body: !!(d.querySelector('#monitorRoot .monitor-view')), errors }));
   process.exit(0);
 }
 
@@ -165,4 +179,15 @@ for (const [q, check, label] of [
   let o = {}; try { o = JSON.parse(p.stdout.trim().split('\n').pop()); } catch (e) {}
   ok(check(o), label);
 }
+
+// Monitor view: reachable from the hero links and by #monitor deep link
+function monitorRun(url) {
+  const p = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'monitor', url], { encoding: 'utf8' });
+  try { return JSON.parse(p.stdout.trim().split('\n').pop()); } catch (e) { return { errors: ['child failed: ' + (p.stderr || '').slice(-200)] }; }
+}
+let mo = monitorRun('https://example.test/directory');
+ok(mo.link === '#monitor' && mo.initialView === 'view-directory', 'hero links expose the Monitor view');
+ok(mo.shown === 'view-monitor' && mo.hash === '#monitor' && mo.body && mo.errors.length === 0, 'clicking Monitor switches the view and renders it');
+mo = monitorRun('https://example.test/directory#monitor');
+ok(mo.initialView === 'view-monitor' && mo.errors.length === 0, '#monitor deep link opens the Monitor view');
 console.log(failed ? `\n${failed} FAILED` : '\nall passed'); process.exit(failed ? 1 : 0);

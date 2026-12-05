@@ -28,6 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE_JSON = os.path.join(ROOT, "data/site.json")
 CATEGORIES_JSON = os.path.join(ROOT, "data/categories.json")
+PRODUCTS_JSON = os.path.join(ROOT, "data/products.json")
 DATA_DIR = os.path.join(ROOT, "data")
 CONTENT_PAGES = ["home", "about", "faq", "disclaimer", "donate"]
 ICONS_JSON = os.path.join(ROOT, "data", "site-icons.json")
@@ -84,7 +85,7 @@ def validate(site, icons):
         E("links › repo: must look like owner/name, for example Sakuras-Hub/Sakuras-Hub")
     if not re.fullmatch(r"[A-Za-z0-9_./-]+", str(L.get("branch", ""))):
         E("links › branch: is required (usually main)")
-    tokens = {"updated"} | {k for k in L}
+    tokens = {"updated"} | {k for k in L} | set(site.get("product_counts", {}))
 
     def check_text(where, text):
         if not isinstance(text, str):
@@ -160,9 +161,11 @@ def validate(site, icons):
                     check_text(cw, t)
                 for t in c.get("list", []):
                     check_text(cw, t)
-                for f in c.get("facts", []):
+                for k, f in enumerate(c.get("facts", []), 1):
                     if not isinstance(f, dict) or not str(f.get("value", "")).strip() or not str(f.get("label", "")).strip():
                         E(f"{cw}: each fact needs a value and a label")
+                        continue
+                    check_text(f"{cw} › fact #{k}", str(f["value"]))
                 if c.get("button"):
                     check_link(f"{cw} › button", c["button"])
                 if c.get("id") and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", str(c["id"])):
@@ -208,6 +211,42 @@ def load_json(path, what):
                  "Usual causes: a missing comma, an extra comma after the last item, or a missing quote.")
 
 
+def product_tokens():
+    """Count the apps in data/products.json for {products} placeholders in page text."""
+    try:
+        with open(PRODUCTS_JSON, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    apps = data.get("apps") if isinstance(data, dict) else None
+    if not isinstance(apps, dict):
+        return {}
+    out = {}
+    total = 0
+    for platform in ("windows", "linux", "android", "mac"):
+        items = [a for a in (apps.get(platform) or [])
+                 if isinstance(a, dict) and str(a.get("name", "")).strip()]
+        out["products_" + platform] = len(items)
+        total += len(items)
+    out["products"] = total
+    return out
+
+
+def fill_tokens(node, tokens):
+    """Replace {products} and friends inside page text with the counts from products.json."""
+    if not tokens:
+        return node
+    if isinstance(node, str):
+        for key, value in tokens.items():
+            node = node.replace("{" + key + "}", str(value))
+        return node
+    if isinstance(node, list):
+        return [fill_tokens(x, tokens) for x in node]
+    if isinstance(node, dict):
+        return {k: fill_tokens(v, tokens) for k, v in node.items()}
+    return node
+
+
 def load_site():
     """Put the small files together into one structure (the rest of this file works on that)."""
     site = load_json(SITE_JSON, "data/site.json")
@@ -226,6 +265,8 @@ def load_site():
     if isinstance(cats, dict):
         cats.pop("_help", None)
     site["categories"] = cats
+    site["product_counts"] = product_tokens()
+    site["pages"] = {name: fill_tokens(pg, site["product_counts"]) for name, pg in pages.items()}
     return site
 
 

@@ -115,7 +115,8 @@ def main():
 
     if pruned:
         with open(INFO_JSON, "w", encoding="utf-8") as fh:
-            json.dump(kept, fh, indent=2, ensure_ascii=False)   # same format as the updater (no trailing newline)
+            json.dump(kept, fh, indent=2, ensure_ascii=False)   # same format as the updater
+            fh.write("\n")
     with open(BLOCKLIST, "w", encoding="utf-8") as fh:
         fh.write("\n".join(block) + ("\n" if block else ""))
 

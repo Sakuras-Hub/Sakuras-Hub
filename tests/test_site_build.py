@@ -64,6 +64,10 @@ class RealFiles(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "tools", "build_site.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_json_files_are_easy_to_read(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "tools", "format_json.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
     def test_no_setting_is_typed_into_a_page(self):
         site = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
         home = json.load(open(os.path.join(ROOT, "data", "home.json"), encoding="utf-8"))
@@ -287,6 +291,30 @@ class EditingGuide(Sandbox):
         self.assertEqual(set(entry), set(shape))
         sections = {x["section"] for x in real}
         self.assertIn(entry["section"], sections)
+
+
+class ProductCounts(Sandbox):
+    """{products} placeholders follow data/products.json instead of being typed by hand."""
+
+    def test_about_count_follows_products_json(self):
+        total = sum(len(v) for v in self.read("data/products.json")["apps"].values())
+        self.edit("data/products.json", lambda p: p["apps"]["windows"].append({"name": "Sakura Notes"}))
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"<b>{total + 1}</b><span>apps built", self.page("about"))
+
+    def test_platform_placeholder(self):
+        linux = len(self.read("data/products.json")["apps"]["linux"])
+        self.edit("data/about.json", lambda a: a["blocks"][0]["facts"][1].update(value="{products_linux}"))
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"<b>{linux}</b><span>apps built", self.page("about"))
+
+    def test_unknown_placeholder_is_an_error(self):
+        self.edit("data/about.json", lambda a: a["blocks"][0]["facts"][1].update(value="{product}"))
+        r = self.build()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("{product} is not a known setting", r.stdout)
 
 
 class SensitiveChanges(unittest.TestCase):
