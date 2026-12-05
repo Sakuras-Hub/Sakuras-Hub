@@ -5,5 +5,12 @@
   <link rel="self" type="application/atom+xml" href="https://sakuras-hub.github.io/Sakuras-Hub/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sakuras-hub.github.io/Sakuras-Hub/directory"/>
   <id>https://sakuras-hub.github.io/Sakuras-Hub/feed.xml</id>
-  <updated>2026-01-01T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
+  <entry>
+    <title>W2W.lol</title>
+    <link rel="alternate" href="https://w2w.lol/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/w2w.lol</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>New in Database/Tracker. Open the directory for search and live status.</summary>
+  </entry>
 </feed>

@@ -38,6 +38,17 @@ What happens next:
 
 Lines that start with `"_help"` are notes to you. Leave them alone.
 
+## Keeping the JSON readable
+Every JSON file uses the same shape: two spaces of indentation, one item per line, real characters instead of `\u` codes, and one newline at the end. GitHub and any editor show it the same way, and diffs stay small.
+
+You do not have to format anything by hand. If a file gets squashed onto one line, run this from the repo folder and commit the result:
+
+```
+python3 scripts/tools/format_json.py
+```
+
+`python3 scripts/tools/format_json.py --check` only reports which files are off. The project's tests run the same check, so a badly formatted file is caught before it is merged.
+
 ## Text formatting you can use inside any paragraph
 - A link to a page of your site: `[the disclaimer](disclaimer.html)`
 - A link to another website: `[the wiki](https://example.org/wiki)`
@@ -176,6 +187,14 @@ In `data/products.json`, inside the right platform (`"windows"`, `"linux"`, `"an
 - `status` can be `new`, `beta`, `soon`, or left out.
 - `features` is the collapsed "All features" list. It is optional. One line of text per item.
 - Only `name` is required.
+
+### Keep the app count correct on other pages
+Page text can use these placeholders. The builder fills them in from `data/products.json` every time it rebuilds, so they never go stale:
+
+- `{products}`: how many apps are on the Products page, all platforms together
+- `{products_windows}`, `{products_linux}`, `{products_android}`, `{products_mac}`: apps for one platform
+
+For example, the "At a glance" facts in `data/about.json` use `{ "value": "{products}", "label": "apps built" }`. Add or remove an app, commit, and the rebuilt About page shows the new number.
 
 ### Add something to "coming soon"
 In `data/products.json`, inside `"upcoming"`:
