@@ -9,12 +9,12 @@
  *
  * To force every visitor onto fresh files after a big change, bump VERSION below.
  */
-const VERSION = 'v8';
+const VERSION = 'v28';
 const STATIC = 'sakura-static-' + VERSION;
 const PAGES = 'sakura-pages-' + VERSION;
 const NAV_TIMEOUT_MS = 4000;
 const MAX_PAGES = 40;
-const PRECACHE = ['offline.html', 'assets/site-nav.css', 'assets/site-theme.js', 'assets/site-nav.js', 'assets/fonts/inter-latin.woff2', 'assets/icon-96.png', 'assets/icon-192.png'];
+const PRECACHE = ['offline.html', 'assets/site-nav.css', 'assets/site-responsive.css', 'assets/site-theme.js', 'assets/site-nav.js', 'assets/sakura-path.js', 'assets/site-tv.js', 'assets/fonts/inter-latin.woff2', 'assets/icon-96.png', 'assets/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

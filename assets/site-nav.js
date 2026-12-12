@@ -95,6 +95,23 @@
     }
   });
 
+  /* ---------- sakura path background (own file, loaded next to this one) ---------- */
+  (function () {
+    var me = document.querySelector("script[data-site-nav]");
+    var src = me && me.getAttribute("src");
+    if (!src || document.querySelector("script[data-sakura-path]")) return;
+    var el = document.createElement("script");
+    el.src = src.replace(/site-nav\.js(\?.*)?$/, "sakura-path.js$1");
+    el.setAttribute("data-sakura-path", "");
+    el.defer = true;
+    var isHomePage = /\/(index(\.html)?)?$/.test(location.pathname);
+    var start = function () { if (!document.head.contains(el)) document.head.appendChild(el); };
+    if (isHomePage) { start(); return; }
+    /* other pages: let the content draw first, then start the animated background when the browser is idle */
+    var later = function () { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 400); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+  })();
+
   /* Keep the theme button correct when the bootstrap already stored a choice. */
   paintThemeButton(document.getElementById("themeBtn"));
 

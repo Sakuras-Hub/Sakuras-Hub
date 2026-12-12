@@ -187,9 +187,8 @@ var sakuraExtras = (function(){
     if (!list.length || query) { recentsEl.hidden = true; recentsEl.innerHTML = ''; return; }
     var h = '<span class="rc-title">Recently visited</span><div class="rc-list">';
     list.forEach(function(r){
-      var fav = getFaviconUrl(r.u);
       h += '<a class="rc-chip" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer" data-u="' + esc(r.u) + '">' +
-        (fav ? '<img src="' + esc(fav) + '" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
+        favHtml(r.u, 'fav-xs') +
         '<span>' + esc(r.n) + '</span></a>';
     });
     h += '</div><button type="button" class="rc-clear" id="rcClear">Clear</button>';
@@ -310,7 +309,7 @@ var sakuraExtras = (function(){
         var s = it.s, dot = '';
         if (kpOnline && Object.keys(kpOnline).length) dot = '<i class="kp-dot' + (kpOnline[urlKey(s.url)] ? ' on' : '') + '" title="' + (kpOnline[urlKey(s.url)] ? 'Up' : 'Not confirmed up') + '"></i>';
         h += '<li role="option" id="kp-o' + i + '" data-i="' + i + '" class="kp-item">' +
-          (getFaviconUrl(s.url) ? '<img src="' + esc(getFaviconUrl(s.url)) + '" alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '<span class="kp-ico">🔗</span>') +
+          favHtml(s.url, 'fav-s') +
           '<span class="kp-main"><b>' + esc(s.name) + '</b><small>' + esc(hostOf(s.url)) + '</small></span>' +
           (isAvoidSite(s) ? '<span class="kp-badge warn">Risky</span>' : '') +
           (it.tag ? '<span class="kp-badge">' + it.tag + '</span>' : '') + dot + '</li>';
@@ -696,5 +695,25 @@ var sakuraExtras = (function(){
     openReport: openReport,
     openSuggest: openSuggest
   };
+})();
+
+/* Share this view: copies the current link (filters are kept in the address by the code above) */
+(function () {
+  function init() {
+    var fb = document.getElementById('filterBar');
+    if (!fb || document.getElementById('shareViewBtn')) return;
+    var b = document.createElement('button');
+    b.id = 'shareViewBtn'; b.type = 'button'; b.className = 'rc-clear'; b.textContent = 'Share view';
+    b.setAttribute('aria-label', 'Share this view: copy a link to the current search and filters');
+    b.addEventListener('click', function () {
+      var url = location.href;
+      var done = function (m) { try { toast(m); } catch (e) {} };
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done('Could not copy. Copy the address bar instead.'); });
+      else done('Copy the address bar to share this view.');
+    });
+    fb.appendChild(b);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 /* EXTRAS:END */

@@ -216,3 +216,7 @@ These are not in a file. In the Cloudflare dashboard open your worker, then Sett
 - **Site text / settings:** nothing changes, and Discord says which file. Open the **Actions** tab, click the red run, and read the lines starting with `ERROR`. They name the file and the item, for example `data/faq.json › block #4 'Can I use this on my phone?': needs a title`.
 - **Products:** the page skips a broken app instead of breaking, and Discord tells you what is wrong.
 - A message like `not valid JSON ... line 12, column 5` almost always means a missing comma at the end of line 11, a comma after the last item, or a missing quote.
+
+
+## Guides (the Directory's Guides tab)
+Each guide is one small file in the `guides/` folder. Edit it, add one or delete one, then commit; the Directory rebuilds by itself. The full how-to, with an example, is in `guides/README.md`.

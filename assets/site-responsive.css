@@ -1,0 +1,404 @@
+/* Sakura’s Hub — shared device layer.
+   Loaded after site-nav.css on every page. Keeps one page working on
+   small phones, tablets, desktop, ultrawide and TV-sized screens, and
+   adds safe defaults for touch, iOS input zoom, remote/gamepad focus and print. */
+
+/* ---- baseline guards -------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Anchor jumps and remote focus land below the sticky bar, not under it. */
+  scroll-padding-top: 84px;
+}
+
+/* A visible keyboard/remote focus ring everywhere, even on pages that never
+   defined one. :where keeps the specificity at 0 so each page's own rules win. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent, #ff5faf);
+  outline-offset: 2px;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Long words/URLs must never push a phone layout sideways. */
+.site-nav-brand .brand-text,
+.preset-name,
+.preset-tag,
+.preset-meta > span,
+.helpful-entry-title,
+.guide-card p {
+  overflow-wrap: anywhere;
+}
+
+/* ---- touch devices ---------------------------------------------------- */
+@media (pointer: coarse) {
+  /* Comfortable tap targets for the controls people actually hit. */
+  .site-nav .site-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .site-nav .theme-btn.site-nav-theme {
+    width: 38px;
+    height: 38px;
+  }
+
+  .preset-act {
+    width: 34px;
+    height: 34px;
+    opacity: 1;
+  }
+
+  .preset-actions {
+    gap: 6px;
+    right: 7px;
+    bottom: 7px;
+  }
+
+  .hero-links a,
+  .hero-links button,
+  .fl-toggle,
+  .fl-sort,
+  .fl-dd-item {
+    min-height: 44px;
+  }
+
+  /* Hover-only affordances stay visible without a pointer. */
+  .preset-arrow {
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .link:hover,
+  .preset-card:hover,
+  .helpful-entry:hover,
+  .guide-card:hover {
+    transform: none;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px.
+   Keep fields at 16px on phones so tapping search never jumps the layout. */
+@media (max-width: 820px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ---- very small phones (<=360px) -------------------------------------- */
+@media (max-width: 360px) {
+  .site-nav-inner {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .site-nav .brand.site-nav-brand {
+    font-size: 0.8rem;
+  }
+
+  .stat {
+    padding: 9px 6px;
+  }
+
+  .hero-links {
+    gap: 6px;
+  }
+
+  .hero-links a,
+  .hero-links button {
+    padding: 9px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+/* ---- short landscape phones ------------------------------------------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: 22px;
+    padding-bottom: 16px;
+  }
+
+  .stats {
+    margin-bottom: 14px;
+  }
+
+  .modal-overlay,
+  .guide-overlay {
+    align-items: flex-start;
+  }
+
+  .guide-panel {
+    max-height: 94vh;
+  }
+}
+
+/* ---- tablets: give the grid a little more breathing room -------------- */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* =======================================================================
+   Big monitors: use the extra room, but do not enlarge anything.
+   Sizes stay 1:1 on purpose. The operating system and browser already
+   handle high-DPI scaling, so a 4K monitor at 150% or 200% must not be
+   scaled a second time. Wide screens only get a wider layout.
+   ======================================================================= */
+@media (min-width: 1600px) {
+  :root {
+    --maxw: 1400px;
+    --pad: 32px;
+  }
+
+  .site-nav-inner {
+    max-width: 1300px;
+  }
+
+  .page {
+    max-width: 780px;
+  }
+
+  .container,
+  .hero,
+  .home-section,
+  .app-section,
+  footer {
+    max-width: 1400px;
+  }
+
+  main,
+  header.top {
+    max-width: 1120px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  }
+
+  .guide-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  .helpful-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .app-grid,
+  .feat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+@media (min-width: 2300px) {
+  :root {
+    --maxw: 1500px;
+    --pad: 40px;
+  }
+
+  .site-nav-inner {
+    max-width: 1450px;
+  }
+
+  .page {
+    max-width: 880px;
+  }
+
+  .container,
+  .hero,
+  .home-section,
+  .app-section,
+  footer {
+    max-width: 1500px;
+  }
+
+  main,
+  header.top {
+    max-width: 1250px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+}
+
+@media (min-width: 3100px) {
+  :root {
+    --maxw: 1600px;
+    --pad: 48px;
+  }
+
+  .site-nav-inner {
+    max-width: 1700px;
+  }
+
+  .page {
+    max-width: 1000px;
+  }
+
+  .container,
+  .hero,
+  .home-section,
+  .app-section,
+  footer {
+    max-width: 1600px;
+  }
+
+  main,
+  header.top {
+    max-width: 1400px;
+  }
+}
+
+/* Ultrawide (21:9 and wider): keep the width instead of a tall thin column. */
+@media (min-width: 3100px) and (min-aspect-ratio: 21/9) {
+  .page {
+    max-width: 1200px;
+  }
+
+  .container,
+  .hero,
+  .home-section,
+  .app-section,
+  footer {
+    max-width: 2200px;
+  }
+}
+
+/* =======================================================================
+   10-foot UI: only a real TV / remote gets bigger sizes. This is chosen
+   from the input device (TV browser, gamepad, or ?tv=1), never from width
+   alone, so a 4K desktop monitor with a mouse stays exactly the size the
+   rest of the web uses.
+   ======================================================================= */
+html.tv-ui {
+  zoom: 1.15;
+}
+
+@media (min-width: 1280px) {
+  html.tv-ui {
+    zoom: 1.3;
+  }
+}
+
+@media (min-width: 1600px) {
+  html.tv-ui {
+    zoom: 1.4;
+  }
+}
+
+@media (min-width: 2300px) {
+  html.tv-ui {
+    zoom: 1.55;
+  }
+}
+
+/* ---- TV / remote focus ------------------------------------------------- */
+html.tv-ui :focus {
+  outline: 3px solid var(--accent, #ff5faf);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+html.tv-ui .tv-focus {
+  outline: 3px solid var(--accent, #ff5faf);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 95, 175, 0.24);
+  border-radius: inherit;
+  scroll-margin: 12vh;
+}
+
+html.tv-ui.to-top,
+html.tv-ui .to-top {
+  width: 52px;
+  height: 52px;
+}
+
+/* Skip link for keyboard/remote users (hidden until focused). */
+.sakura-skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--surface2, #1e1830);
+  color: var(--text, #e8eaf6);
+  border: 1px solid var(--accent, #ff5faf);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.16s ease;
+}
+
+.sakura-skip-link:focus {
+  top: 12px;
+}
+
+/* ---- accessibility preferences --------------------------------------- */
+@media (prefers-contrast: more) {
+  :root {
+    --border: rgba(158, 148, 192, 0.5);
+  }
+
+  .site-nav,
+  .preset-card,
+  .app,
+  .guide-card,
+  .helpful-entry,
+  footer {
+    border-color: rgba(158, 148, 192, 0.5);
+  }
+}
+
+@media (forced-colors: active) {
+  .site-nav-links a[aria-current="page"],
+  .preset-card,
+  .app,
+  .guide-card,
+  .helpful-entry {
+    border: 1px solid ButtonBorder;
+  }
+
+  .preset-dot {
+    forced-color-adjust: none;
+  }
+}
+
+/* ---- print ------------------------------------------------------------ */
+@media print {
+  .site-nav,
+  nav.top,
+  .to-top,
+  .theme-btn,
+  .petal-canvas,
+  .pills,
+  .hero-links,
+  .socials {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .page,
+  .container,
+  .hero,
+  main {
+    max-width: 100% !important;
+  }
+}

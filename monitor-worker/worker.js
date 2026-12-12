@@ -13,7 +13,7 @@
  *   3. Fills the rest of the chunk with the rolling sweep (about 10 hours for a
  *      full pass of ~6,000 sites).
  *
- * Verdicts: up | blocked (401/403/451/challenge) | down | unreachable.
+ * Verdicts: up | blocked (401/403/429/451/challenge) | down | unreachable.
  *   - Confirmation needs CONFIRM_COUNT failures in a row (no flapping alerts).
  *   - A page that is a tiny "this domain is for sale" parking page counts as down.
  *   - A site that redirects to a different domain (confirmed on 2 checks in a
@@ -37,7 +37,7 @@
  *     of 50 (default budget 46 plus one Discord post).
  *
  * Discord feed (optional): set the DISCORD_WEBHOOK_URL secret.
- *   Posts: went down, back online, moved, dead for 21+ days, daily digest.
+ *   Posts: went down, blocking our checks, back online, moved, dead for 21+ days, a daily digest, and on Sundays a weekly summary (how many went down / came back / moved / queued for removal).
  *   New / removed / risky-flagged sites are posted by the GitHub Actions.
  *   Adult sites are only counted unless NOTIFY_SHOW_NSFW=1.
  *
@@ -125,6 +125,7 @@ export function settings(env) {
     confirmCount: n(e.CONFIRM_COUNT, CONFIRM_COUNT, 1, 10),
     removeAfterDays: n(e.REMOVE_AFTER_DAYS, REMOVE_AFTER_DAYS, 1, 365),
     digestHour: n(e.DIGEST_UTC_HOUR, DIGEST_UTC_HOUR, 0, 23),
+    weeklyDay: n(e.WEEKLY_UTC_DAY, WEEKLY_UTC_DAY, 0, 6),
     reportCap: n(e.REPORT_DAILY_CAP, DEFAULT_REPORT_CAP, 1, 1000),
     suggestCap: n(e.SUGGEST_DAILY_CAP, DEFAULT_SUGGEST_CAP, 1, 1000)
   };
@@ -158,7 +159,7 @@ function inMyShard(slug, shardCount, shardIndex) {
 /** Classify an HTTP status into the 4-state model. */
 export function classifyStatus(status, headers) {
   if (status >= 200 && status <= 399) return 'up';
-  if (status === 401 || status === 403 || status === 451) return 'blocked';
+  if (status === 401 || status === 403 || status === 429 || status === 451) return 'blocked';
   if (headers && headers.get && headers.get('cf-mitigated')) return 'blocked';
   return 'down';
 }
@@ -328,8 +329,9 @@ async function ensureSiteList(env, state, budget, nowMs) {
 // Discord feed
 // ---------------------------------------------------------------------------
 const DISCORD_TIMEOUT_MS = 4000;
+const WEEKLY_UTC_DAY = 0;                      // weekly summary day (0 = Sunday), posted at the digest hour
 const DIGEST_UTC_HOUR = 12;                    // default hour (UTC) for the daily status digest
-const NOTIFY_COLORS = { down: 0xff5f6d, up: 0x3ecf8e, moved: 0xf0b429, removed: 0x9e94c0, digest: 0xb98cff };
+const NOTIFY_COLORS = { down: 0xff5f6d, up: 0x3ecf8e, moved: 0xf0b429, removed: 0x9e94c0, blocked: 0x5aa9e6, digest: 0xb98cff };
 const MD_ESCAPE = new Set(['\\', '*', '_', '`', '~', '|']);
 const MD_LOOKALIKE = { '[': '‹', ']': '›', '(': '﹙', ')': '﹚', '<': '‹', '>': '›' };
 
@@ -368,6 +370,7 @@ export function buildDiscordPayload(events, digest, env, nowMs) {
   const embeds = [];
   const groups = [
     ['down', '🔻 Went down (confirmed)'],
+    ['blocked', '🛡️ Blocking our checker (may still work for visitors)'],
     ['up', '💚 Back online'],
     ['moved', '↪️ Moved to a new address'],
     ['removed', '🪦 Dead for ' + settings(env).removeAfterDays + '+ days: queued for removal']
@@ -384,6 +387,8 @@ export function buildDiscordPayload(events, digest, env, nowMs) {
       if (kind === 'down') {
         if (e.parked) line += ' · parked domain';
         else line += ' · ' + (e.code ? 'HTTP ' + e.code : mdSafe(e.status === 'unreachable' ? 'unreachable' : (e.detail || 'down'), 40));
+      } else if (kind === 'blocked' && e.code) {
+        line += ' · HTTP ' + e.code;
       } else if (kind === 'up' && e.since) {
         const d = agoText(e.since, nowMs);
         if (d) line += ' · was down ' + d;
@@ -402,12 +407,19 @@ export function buildDiscordPayload(events, digest, env, nowMs) {
   }
   if (digest) {
     const n = (x) => Number(x || 0).toLocaleString('en-US');
+    const wk = digest.week;
+    let desc =
+      '**' + n(digest.up) + '** up · **' + n(digest.down) + '** down · **' + n(digest.blocked) + '** blocked · **' +
+      n(digest.unreachable) + '** unreachable' + (digest.pending ? ' · ' + n(digest.pending) + ' not checked yet' : '') +
+      '\n' + n(digest.total) + ' sites monitored';
+    if (wk) {
+      desc += '\n\n**The past ' + (wk.days || 7) + ' days**\n' +
+        '🔻 **' + n(wk.down) + '** went down · 💚 **' + n(wk.up) + '** came back online\n' +
+        '↪️ **' + n(wk.moved) + '** moved · 🪦 **' + n(wk.removed) + '** queued for removal';
+    }
     embeds.push({
-      title: '📊 Daily status',
-      description:
-        '**' + n(digest.up) + '** up · **' + n(digest.down) + '** down · **' + n(digest.blocked) + '** blocked · **' +
-        n(digest.unreachable) + '** unreachable' + (digest.pending ? ' · ' + n(digest.pending) + ' not checked yet' : '') +
-        '\n' + n(digest.total) + ' sites monitored',
+      title: wk ? '📅 Weekly status' : '📊 Daily status',
+      description: desc,
       color: NOTIFY_COLORS.digest
     });
   }
@@ -501,11 +513,11 @@ async function handleReport(request, env) {
   if (!site) return reportErr(400, 'unknown site');
 
   const ip = request.headers.get('CF-Connecting-IP') || '';
-  if (ipRateLimited(ip, nowMs)) return reportErr(429, 'slow down');
+  if (ipRateLimited(ip, nowMs)) return reportErr(429, 'Too many in a row. Please try again in 10 minutes.');
 
   const dayKey = 'rpt:' + new Date(nowMs).toISOString().slice(0, 10);
   const used = parseInt((await env.MONITOR_KV.get(dayKey)) || '0', 10) || 0;
-  if (used >= settings(env).reportCap) return reportErr(429, 'too many reports today');
+  if (used >= settings(env).reportCap) return reportErr(429, 'We have reached today\'s report limit. Please try again tomorrow.');
   await env.MONITOR_KV.put(dayKey, String(used + 1), { expirationTtl: 2 * 24 * 3600 });
 
   const state = await env.MONITOR_KV.get(K.state, 'json');
@@ -536,9 +548,9 @@ async function handleReport(request, env) {
       signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS)
     });
     if (res.body && res.body.cancel) res.body.cancel().catch(() => {});
-    if (!res.ok) return reportErr(502, 'could not deliver');
+    if (!res.ok) return reportErr(502, 'Could not send that. Please try again shortly.');
   } catch (e) {
-    return reportErr(502, 'could not deliver');
+    return reportErr(502, 'Could not send that. Please try again shortly.');
   }
   return reportOk();
 }
@@ -593,11 +605,11 @@ async function handleSuggest(request, env) {
   if (list.some((x) => x.slug === slug || x.slug.replace(/^www\./, '') === bare)) return reportOk({ exists: true });
 
   const ip = request.headers.get('CF-Connecting-IP') || '';
-  if (ipRateLimited(ip, nowMs, 'sug')) return reportErr(429, 'slow down');
+  if (ipRateLimited(ip, nowMs, 'sug')) return reportErr(429, 'Too many in a row. Please try again in 10 minutes.');
 
   const dayKey = 'sug:' + new Date(nowMs).toISOString().slice(0, 10);
   const used = parseInt((await env.MONITOR_KV.get(dayKey)) || '0', 10) || 0;
-  if (used >= settings(env).suggestCap) return reportErr(429, 'too many suggestions today');
+  if (used >= settings(env).suggestCap) return reportErr(429, 'We have reached today\'s suggestion limit. Please try again tomorrow.');
   await env.MONITOR_KV.put(dayKey, String(used + 1), { expirationTtl: 2 * 24 * 3600 });
 
   // The address is shown as plain code, never as a clickable link, so a trick link cannot be tapped by accident.
@@ -625,9 +637,9 @@ async function handleSuggest(request, env) {
       signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS)
     });
     if (res.body && res.body.cancel) res.body.cancel().catch(() => {});
-    if (!res.ok) return reportErr(502, 'could not deliver');
+    if (!res.ok) return reportErr(502, 'Could not send that. Please try again shortly.');
   } catch (e) {
-    return reportErr(502, 'could not deliver');
+    return reportErr(502, 'Could not send that. Please try again shortly.');
   }
   return reportOk();
 }
@@ -689,7 +701,7 @@ async function scheduleSweep(env, scheduledTime) {
   const siteBySlug = new Map(mySites.map((s) => [s.slug, s]));
 
   const map = state.map || {};
-  const removed = state.removed || [];
+  let removed = state.removed || [];
   const cursor = typeof state.cursor === 'number' ? state.cursor : 0;
 
   // Orphan cleanup: drop results for sites that left info.json.
@@ -745,6 +757,9 @@ async function scheduleSweep(env, scheduledTime) {
       since = undefined;
       deadSince = undefined;
     } else {
+      // Blocked and failed are counted separately, so one odd result cannot confirm the other.
+      const last = String((prev && prev.h) || '').slice(-1);
+      if (last && last !== '0' && (last === '1') !== (result.status === 'blocked')) streak = 0;
       if (streak === 0) { streak = 1; since = nowIso; } else { streak++; }
       flapping = streak < cfg.confirmCount;
       if (streak >= cfg.confirmCount) {
@@ -766,15 +781,23 @@ async function scheduleSweep(env, scheduledTime) {
       mv = undefined;
     }
 
-    // Announce only confirmed changes. A site never seen up (prevStatus 'pending') stays silent.
-    if (prevStatus === 'up' && (newStatus === 'down' || newStatus === 'unreachable')) {
+    // Announce only confirmed changes. A site never checked before (prevStatus 'pending') stays silent.
+    const wasDead = prevStatus === 'down' || prevStatus === 'unreachable';
+    const isDead = newStatus === 'down' || newStatus === 'unreachable';
+    if ((prevStatus === 'up' || prevStatus === 'blocked') && isDead) {
       events.push({ kind: 'down', site, status: newStatus, code: result.code, detail: result.detail, parked: !!result.parked, since });
-    } else if ((prevStatus === 'down' || prevStatus === 'unreachable') && newStatus === 'up') {
+    } else if ((prevStatus === 'up' || wasDead) && newStatus === 'blocked') {
+      events.push({ kind: 'blocked', site, code: result.code });
+    } else if (wasDead && newStatus === 'up') {
       events.push({ kind: 'up', site, since: prevDeadSince || prevSince });
     }
 
+    // A site that answers again no longer belongs in removed[].
+    if (result.status === 'up') removed = removed.filter((r) => r.slug !== slug);
+
     // Dead long enough: queue for removal.
-    if (deadSince && nowMs - new Date(deadSince).getTime() >= removeAfterMs) {
+    if (deadSince && result.status !== 'up' && result.status !== 'blocked' && nowMs - new Date(deadSince).getTime() >= removeAfterMs) {
+      removed = removed.filter((r) => r.slug !== slug);   // never list a site twice
       removed.push({
         slug, name: site.name, url: site.url, section: site.section,
         deadSince, removedAt: nowIso, lastStatus: newStatus, lastMs: result.ms, lastCode: result.code
@@ -785,6 +808,9 @@ async function scheduleSweep(env, scheduledTime) {
     }
 
     const roll = rollMeanMs(prev && prev.avgMs, prev && prev.msN, result.ms);
+    let lastUp;
+    if (result.status !== 'up' && prev) lastUp = String(prev.h || '').endsWith('0') ? prev.checkedAt : prev.lastUp;
+
     map[slug] = {
       status: newStatus,
       ms: result.ms,
@@ -798,7 +824,8 @@ async function scheduleSweep(env, scheduledTime) {
       ...(since && { since }),
       ...(flapping && { flapping: true }),
       ...(deadSince && { deadSince }),
-      ...(mv && { mv })
+      ...(mv && { mv }),
+      ...(lastUp && { lastUp })
     };
   });
 
@@ -807,16 +834,28 @@ async function scheduleSweep(env, scheduledTime) {
   state.updated = nowIso;
   state.cursor = (cursor + sweepProbed) % mySites.length;
   state.map = map;
-  await writeState(env, state);
 
-  // Discord feed (after the state is safely written).
+  // Running tally of confirmed changes for the weekly summary (adult sites are counted too, never named).
+  const wk = state.wk && state.wk.start ? state.wk : { start: nowIso, down: 0, up: 0, moved: 0, removed: 0 };
+  for (const e of events) if (typeof wk[e.kind] === 'number') wk[e.kind]++;
+  state.wk = wk;
+
+  // Daily digest at the digest hour; on the weekly day it becomes the weekly summary and the tally restarts.
   let digest = null;
   if (scheduledTime) {
     const when = new Date(scheduledTime);
     if (when.getUTCHours() === cfg.digestHour && when.getUTCMinutes() < 2) {
       digest = Object.assign({ total: mySites.length }, countStatuses(mySites, map));
+      const spanMs = nowMs - new Date(wk.start).getTime();
+      if (when.getUTCDay() === cfg.weeklyDay && spanMs >= 5 * 24 * 60 * 60 * 1000) {
+        digest.week = { down: wk.down, up: wk.up, moved: wk.moved, removed: wk.removed, days: Math.max(1, Math.round(spanMs / 86400000)) };
+        state.wk = { start: nowIso, down: 0, up: 0, moved: 0, removed: 0 };
+      }
     }
   }
+  await writeState(env, state);
+
+  // Discord feed (after the state is safely written).
   if (events.length || digest) await notifyDiscord(env, events, digest);
 }
 
@@ -889,6 +928,14 @@ function ageInfo(state, nowMs) {
   return { ageMin: Math.round(ms / 60000), stale: ms > STALE_MS };
 }
 
+const STATUS_LABEL = {
+  up: 'Online',
+  blocked: 'Blocked: refuses our checker, may still work for you',
+  down: 'Down',
+  unreachable: 'Unreachable',
+  pending: 'Not checked yet'
+};
+
 async function handleStatus(env) {
   const { state, shardCount, shardIndex, mySites } = await loadAll(env);
   const map = (state && state.map) || {};
@@ -896,8 +943,10 @@ async function handleStatus(env) {
 
   const sites = mySites.map((s) => {
     const entry = map[s.slug];
-    if (!entry) return Object.assign({}, s, { status: 'pending', ms: null, code: null, detail: 'waiting for sweep' });
+    if (!entry) return Object.assign({}, s, { status: 'pending', label: STATUS_LABEL.pending, ms: null, code: null, detail: 'waiting for sweep' });
     return Object.assign({}, s, entry, {
+      label: STATUS_LABEL[entry.status] || entry.status,
+      lastUp: String(entry.h || '').endsWith('0') ? entry.checkedAt : entry.lastUp || null,
       uptime: uptimeOf(entry),
       avgMs: entry.avgMs != null ? entry.avgMs : entry.ms,
       history: entry.h || null
@@ -967,21 +1016,30 @@ export default {
   },
 
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (request.method === 'GET' && url.pathname === '/status') {
-      return edgeCached(request, ctx, STATUS_CACHE_S, () => handleStatus(env));
+    try {
+      return await route(request, env, ctx);
+    } catch (e) {
+      console.error(e);
+      return json({ ok: false, error: 'Something went wrong. Please try again.' }, 500);
     }
-    if (request.method === 'POST' && url.pathname === '/report') return handleReport(request, env);
-    if (request.method === 'POST' && url.pathname === '/suggest') return handleSuggest(request, env);
-    if (request.method === 'GET' && url.pathname === '/summary') return handleSummary(env);
-    if (request.method === 'GET' && url.pathname === '/health') return handleHealth(env);
-    if (request.method === 'GET' && url.pathname === '/') {
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><title>Sakura monitor</title><h1>Sakura monitor worker</h1><p>OK. <code>/status</code> site results, <code>/summary</code> counts, <code>/health</code> monitor health, <code>POST /report</code> visitor reports, <code>POST /suggest</code> site suggestions.</p>',
-        { status: 200, headers: Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, CORS) }
-      );
-    }
-    return json({ error: 'not found' }, 404);
   }
 };
+
+async function route(request, env, ctx) {
+  const url = new URL(request.url);
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method === 'GET' && url.pathname === '/status') {
+    return edgeCached(request, ctx, STATUS_CACHE_S, () => handleStatus(env));
+  }
+  if (request.method === 'POST' && url.pathname === '/report') return handleReport(request, env);
+  if (request.method === 'POST' && url.pathname === '/suggest') return handleSuggest(request, env);
+  if (request.method === 'GET' && url.pathname === '/summary') return edgeCached(request, ctx, 120, () => handleSummary(env));
+  if (request.method === 'GET' && url.pathname === '/health') return handleHealth(env);
+  if (request.method === 'GET' && url.pathname === '/') {
+    return new Response(
+      '<!doctype html><meta charset="utf-8"><title>Sakura monitor</title><h1>Sakura monitor worker</h1><p>OK. <code>/status</code> site results, <code>/summary</code> counts, <code>/health</code> monitor health, <code>POST /report</code> visitor reports, <code>POST /suggest</code> site suggestions.</p>',
+      { status: 200, headers: Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, CORS) }
+    );
+  }
+  return json({ error: 'not found' }, 404);
+}

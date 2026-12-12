@@ -13,6 +13,9 @@ concurrency:
   group: update-links
   cancel-in-progress: false
 
+env:
+  INFO_JSON: data/info.json
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -25,17 +28,69 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Remember the list as it was before
+        run: cp "$INFO_JSON" "$RUNNER_TEMP/info_before.json"
+
       - name: Merge new sites from source databases
         run: python scripts/updater.py --merge
 
-      - name: Commit and push if changed
+      # Optional: needs the SAFE_BROWSING_API_KEY secret. Flags dangerous NEW sites as "avoid".
+      - name: Screen new sites for malware and phishing
+        env:
+          SAFE_BROWSING_API_KEY: ${{ secrets.SAFE_BROWSING_API_KEY }}
+        run: python scripts/tools/screen_sites.py --new-only --before "$RUNNER_TEMP/info_before.json"
+
+      - name: Update the new-sites feed
+        run: python scripts/tools/build-feed.py --before "$RUNNER_TEMP/info_before.json" --after "$INFO_JSON"
+
+      # Packs each new site's icon into the website (assets/favicons). Bounded, so a slow day cannot stall the job.
+      - name: Add icons for the new sites
+        continue-on-error: true
         run: |
-          if git diff --quiet -- 'need for the website to work/info.json'; then
+          pip install --quiet pillow
+          python scripts/tools/build_favicons.py --limit 400 --budget 600
+
+      - name: Rebuild the section pages
+        run: python scripts/tools/build-sections.py
+
+      - name: Commit and push if changed
+        id: commit
+        run: |
+          git add -A -- "$INFO_JSON" sections sitemap.xml feed.xml data/recent-additions.json assets/favicons
+          if git diff --cached --quiet; then
             echo "no changes"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- 'need for the website to work/info.json'
             git commit -m 'chore: auto-grab new sites from databases'
             git push origin HEAD:main
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+
+      # Tell the Discord channel what changed. Needs the DISCORD_WEBHOOK_URL
+      # repository secret; without it this step just prints a note and moves on.
+      - name: Post the changes to Discord
+        if: steps.commit.outputs.committed == 'true'
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          python scripts/tools/discord_notify.py \
+            --before "$RUNNER_TEMP/info_before.json" \
+            --after "$INFO_JSON" \
+            --source "Daily update" \
+            --commit-url "${{ github.server_url }}/${{ github.repository }}/commit/${{ steps.commit.outputs.sha }}"
+
+      - name: Tell Discord if this job failed
+        if: failure()
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_ALERTS: ${{ secrets.DISCORD_WEBHOOK_URL_ALERTS }}
+        run: |
+          python scripts/tools/discord_notify.py \
+            --text "The daily site update failed. Nothing was changed." \
+            --link "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

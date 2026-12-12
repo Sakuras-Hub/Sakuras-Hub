@@ -1,0 +1,41 @@
+name: Back up site data
+
+# A dated, compressed copy of data/info.json (the list the whole site is built from) once a week,
+# newest 8 kept. If an automatic update ever damages the list, restore the latest good copy.
+
+on:
+  schedule:
+    - cron: '30 4 * * 1'     # Mondays 04:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-data
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/tools/backup_data.py
+      - name: Commit and push if changed
+        run: |
+          git add -A -- data/backups
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: weekly data backup'
+            git pull --rebase -X theirs origin main || true
+            git push origin HEAD:main
+          fi

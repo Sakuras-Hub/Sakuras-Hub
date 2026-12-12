@@ -39,6 +39,12 @@ ul.sites{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 ul.sites li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;min-width:0}
 ul.sites a{font-weight:600;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ul.sites a:hover{text-decoration:underline}
+.fi{float:left;width:26px;height:26px;margin:1px 10px 0 0;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;background-color:var(--surface);background-repeat:no-repeat;border:1px solid var(--border);overflow:hidden}
+.fi.pl{background-color:hsl(var(--h,300) 36% 32%);border-color:transparent}
+.fi.pl{position:relative}
+.fi.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;opacity:0;transition:opacity .15s}
+.fi.pl.lv{background-color:var(--surface);color:transparent;border-color:var(--border)}
+.fi.pl.lv img{opacity:1}
 ul.sites .host{display:block;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ul.cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 ul.cats li a{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--text);font-weight:600}
@@ -48,6 +54,7 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Trends sites", "description": "7 trends sites, picked by hand and checked for uptime. Open the live directory to search, save favorites and see which sites are up.", "url": "https://sakuras-hub.github.io/Sakuras-Hub/sections/trends", "isPartOf": {"@type": "WebSite", "name": "Sakura’s Hub", "url": "https://sakuras-hub.github.io/Sakuras-Hub/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sakura’s Hub", "item": "https://sakuras-hub.github.io/Sakuras-Hub/"}, {"@type": "ListItem", "position": 2, "name": "Sections", "item": "https://sakuras-hub.github.io/Sakuras-Hub/sections/"}, {"@type": "ListItem", "position": 3, "name": "Trends", "item": "https://sakuras-hub.github.io/Sakuras-Hub/sections/trends"}]}]}</script>
 <script src="../assets/site-theme.js" data-site-theme></script>
 <link rel="stylesheet" href="../assets/site-nav.css" data-site-nav>
+<link rel="stylesheet" href="../assets/site-responsive.css" data-site-responsive>
 </head>
 <body>
 <!-- site-nav:start -->
@@ -60,18 +67,19 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
 </header>
 <!-- site-nav:end -->
 <script src="../assets/site-nav.js" data-site-nav defer></script>
+<script src="../assets/site-tv.js" data-site-tv defer></script>
 <main>
 <h1>📈 Trends sites</h1>
 <p class="sub">7 sites, hand-picked and checked for uptime. The live directory adds search, favorites and up/down status.</p>
 <a class="cta" href="../directory?cat=trends">Open Trends in the live directory</a>
 <ul class="sites">
-<li><a href="https://anime-stats.net/anime/current-anime/charts" target="_blank" rel="nofollow noopener noreferrer">Anime Stats</a><span class="host">anime-stats.net</span></li>
-<li><a href="https://animekarmalist.com/" target="_blank" rel="nofollow noopener noreferrer">AnimeKarmaList</a><span class="host">animekarmalist.com</span></li>
-<li><a href="https://anitrendz.com/" target="_blank" rel="nofollow noopener noreferrer">Anime Trending</a><span class="host">anitrendz.com</span></li>
-<li><a href="https://animecorner.me/" target="_blank" rel="nofollow noopener noreferrer">AnimeCorner</a><span class="host">animecorner.me</span></li>
-<li><a href="https://manga.tumeo.space/" target="_blank" rel="nofollow noopener noreferrer">Manga Plus Top 40</a><span class="host">manga.tumeo.space</span></li>
-<li><a href="https://mangacodex.com/monthly_analysis.php" target="_blank" rel="nofollow noopener noreferrer">MangaCodex</a><span class="host">mangacodex.com</span></li>
-<li><a href="https://www.jajanken.net/en/" target="_blank" rel="nofollow noopener noreferrer">Jajanken</a><span class="host">jajanken.net</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:126">A<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fanime-stats.net" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/anime-stats.net.ico'}"></i><a href="https://anime-stats.net/anime/current-anime/charts" target="_blank" rel="nofollow noopener noreferrer">Anime Stats</a><span class="host">anime-stats.net</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:92">A<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fanimekarmalist.com" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/animekarmalist.com.ico'}"></i><a href="https://animekarmalist.com/" target="_blank" rel="nofollow noopener noreferrer">AnimeKarmaList</a><span class="host">animekarmalist.com</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:237">A<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fanitrendz.com" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/anitrendz.com.ico'}"></i><a href="https://anitrendz.com/" target="_blank" rel="nofollow noopener noreferrer">Anime Trending</a><span class="host">anitrendz.com</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:204">A<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fanimecorner.me" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/animecorner.me.ico'}"></i><a href="https://animecorner.me/" target="_blank" rel="nofollow noopener noreferrer">AnimeCorner</a><span class="host">animecorner.me</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:253">M<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fmanga.tumeo.space" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/manga.tumeo.space.ico'}"></i><a href="https://manga.tumeo.space/" target="_blank" rel="nofollow noopener noreferrer">Manga Plus Top 40</a><span class="host">manga.tumeo.space</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:249">M<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fmangacodex.com" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/mangacodex.com.ico'}"></i><a href="https://mangacodex.com/monthly_analysis.php" target="_blank" rel="nofollow noopener noreferrer">MangaCodex</a><span class="host">mangacodex.com</span></li>
+<li><i class="fi pl" aria-hidden="true" style="--h:74">J<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2Fjajanken.net" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add('lv')" onerror="if(this.dataset.n){this.remove()}else{this.dataset.n=1;this.src='https://icons.duckduckgo.com/ip3/jajanken.net.ico'}"></i><a href="https://www.jajanken.net/en/" target="_blank" rel="nofollow noopener noreferrer">Jajanken</a><span class="host">jajanken.net</span></li>
 </ul>
 </main>
 <footer>

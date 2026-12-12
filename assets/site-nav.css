@@ -284,3 +284,47 @@ body nav.top {
     transition: none;
   }
 }
+
+/* ---- Sakura path background ---------------------------------------------------- */
+.sp-wrap { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #06060d; opacity: .5; }
+.sp-wrap.sp-home { opacity: 1; }
+.sp-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sp-wrap::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(6, 6, 13, .7) 100%); }
+.sp-wrap.sp-home::after { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(6, 6, 13, .55) 100%), linear-gradient(to top, rgba(6, 6, 13, .55), transparent 30%); }
+html[data-bg="classic"] .sp-wrap { display: none; }
+html[data-bg="path"] .petal-canvas { display: none; }
+html[data-theme="light"] .sp-wrap { background: #f1ecf6; }
+html[data-theme="light"] .sp-wrap::after { background: radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(241, 236, 246, .7) 100%); }
+html[data-theme="light"] .sp-wrap.sp-home::after { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(241, 236, 246, .55) 100%), linear-gradient(to top, rgba(241, 236, 246, .6), transparent 30%); }
+.site-nav .site-nav-bg { margin-right: 2px; }
+
+/* Page changes fade through the page's own dark colour: no bright flash. */
+html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  background: #06060d; opacity: 0; transition: opacity .9s ease; }
+html[data-theme="light"]::after { background: #f1ecf6; }
+html[data-arrive]::after { opacity: 1; transition: none; }
+html[data-leave]::after { opacity: 1; transition: opacity .8s cubic-bezier(.4, 0, .6, 1); }
+@media (prefers-reduced-motion: reduce) { html::after { display: none; } }
+
+/* Home with the sakura path: title on top, page buttons along the bottom, the field in between. */
+body.sp-home-on .page { max-width: 900px; min-height: calc(100vh - 58px); min-height: calc(100dvh - 58px); padding-top: 14px; justify-content: flex-start; }
+body.sp-home-on .page > img { width: 64px !important; height: 64px !important; margin: 0 auto 8px !important; }
+body.sp-home-on .links { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+body.sp-home-on .links .link { min-height: 52px; padding: 8px 12px; }
+body.sp-home-on .links .link .sub, body.sp-home-on .links .link .ar, body.sp-home-on .links .link .ic { display: none; }
+body.sp-home-on .socials { margin-top: 16px; }
+@media (max-width: 640px) { body.sp-home-on .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home: tooltip when pointing at a path, and a pointer cursor to show it is clickable. */
+html.sp-pointer, html.sp-pointer body, html.sp-pointer .page { cursor: pointer; }
+.sp-tip { position: fixed; z-index: 60; pointer-events: none; display: flex; flex-direction: column; gap: 2px; max-width: 260px;
+  padding: 9px 13px; border-radius: 12px; background: rgba(14, 10, 26, .92); color: #f3eaf1; border: 1px solid var(--tc, #f4a6c8);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tc, #f4a6c8) 40%, transparent); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+html[data-theme="light"] .sp-tip { background: rgba(255, 252, 255, .94); color: #171226; }
+html[data-theme="light"] .sp-tip span { color: #57506d; }
+.sp-tip.on { opacity: 1; transform: none; }
+.sp-tip strong { font-size: 15px; }
+.sp-tip span { font-size: 12.5px; color: #b9a9bb; line-height: 1.35; }
+body.sp-home-on .links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 760px) { body.sp-home-on .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

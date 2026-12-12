@@ -208,4 +208,24 @@ console.log('16. settings you can change without code');
   const D=setup([mk(1)],{env:{DIGEST_UTC_HOUR:'5'}}); await D.tick(); D.posts.length=0; await worker.scheduled({scheduledTime:Date.UTC(2026,10,20,5,0)},D.env); ok(D.posts.some(p=>p.embeds.some(e=>/Daily status/.test(e.title))),'DIGEST_UTC_HOUR=5 moves the daily status to 05:00 UTC');
 }
 
+console.log('17. weekly summary: how many went down / came back');
+{ clock=T0; const W=setup([mk(1),mk(2),mk(3)]); await W.tick(); await W.tick();
+  W.beh[H(1)]='dead'; for(let i=0;i<14;i++) await W.tick();
+  ok(W.posts.some(p=>p.embeds.some(e=>/Went down/.test(e.title))),'a confirmed outage is posted straight away');
+  W.beh[H(1)]='up'; await W.tick(61*MIN); for(let i=0;i<3;i++) await W.tick();
+  ok(W.posts.some(p=>p.embeds.some(e=>/Back online/.test(e.title))),'a recovery is posted straight away');
+  const wk=W.state().wk; ok(wk&&wk.down===1&&wk.up===1,'the week keeps a running tally (1 down, 1 back) -> '+JSON.stringify(wk&&{d:wk.down,u:wk.up}));
+  W.posts.length=0; clock=Date.UTC(2026,10,18,12,0); await W.tick(0,clock);   // a Wednesday
+  ok(W.posts.some(p=>p.embeds.some(e=>/Daily status/.test(e.title)))&&!W.posts.some(p=>p.embeds.some(e=>/Weekly status/.test(e.title))),'weekdays get the daily status, not the weekly one');
+  W.posts.length=0; clock=Date.UTC(2026,10,22,12,0); await W.tick(0,clock);   // the Sunday
+  const wkPost=W.posts.flatMap(p=>p.embeds).find(e=>/Weekly status/.test(e.title));
+  ok(!!wkPost,'Sunday 12:00 UTC posts the weekly status');
+  ok(wkPost&&/\*\*1\*\* went down/.test(wkPost.description)&&/\*\*1\*\* came back online/.test(wkPost.description),'it says how many went down and came back: '+(wkPost&&wkPost.description.split('\n').filter(l=>/went down/.test(l)).join(' ')));
+  ok(W.state().wk.down===0&&W.state().wk.up===0,'the tally starts again after the weekly post');
+  const u=buildDiscordPayload([],{total:3,up:3,down:0,blocked:0,unreachable:0,pending:0,week:{down:2,up:1,moved:0,removed:0,days:7}},{},Date.now());
+  ok(/past 7 days/.test(u.embeds[0].description),'payload names the period');
+  clock=T0; const W2=setup([mk(1)],{env:{WEEKLY_UTC_DAY:'3'}}); await W2.tick(); await W2.tick(); W2.posts.length=0; clock=Date.UTC(2026,10,25,12,0); await W2.tick(0,clock);
+  ok(W2.posts.flatMap(p=>p.embeds).some(e=>/Weekly status/.test(e.title)),'WEEKLY_UTC_DAY=3 moves the weekly status to Wednesday');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

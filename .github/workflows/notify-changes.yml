@@ -1,0 +1,50 @@
+name: Announce manual list changes
+
+# Runs when YOU edit the site list by hand (a normal push that touches info.json).
+# The daily and weekly jobs announce their own changes, and pushes made by those
+# jobs do not trigger this workflow, so nothing is posted twice.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/info.json'
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Get the list as it was before this push
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -e
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git fetch --no-tags --depth=1 origin "$BEFORE" 2>/dev/null; then
+            git show "$BEFORE:data/info.json" > "$RUNNER_TEMP/info_before.json" || echo '[]' > "$RUNNER_TEMP/info_before.json"
+          else
+            echo '[]' > "$RUNNER_TEMP/info_before.json"
+          fi
+
+      - name: Post the changes to Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          python scripts/tools/discord_notify.py \
+            --before "$RUNNER_TEMP/info_before.json" \
+            --after "data/info.json" \
+            --source "Manual edit by ${{ github.actor }}" \
+            --commit-url "${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"

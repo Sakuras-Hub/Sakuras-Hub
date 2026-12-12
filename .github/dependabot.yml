@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions used by the workflows up to date (opens a pull request
+# when a newer version of an action is released).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

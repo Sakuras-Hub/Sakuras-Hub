@@ -1,0 +1,16 @@
+name: Website bug
+description: Something on the site is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened?, description: Page, what you did, what you expected}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: Browser and device}
+  - type: checkboxes
+    id: kb
+    attributes:
+      label: Accessibility
+      options: [{label: This is a keyboard or screen reader problem}]

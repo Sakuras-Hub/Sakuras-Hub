@@ -39,6 +39,18 @@ Repo > Actions > pick each workflow > **Run workflow**: Update links, Prune dead
 Check the Discord posts look right and the **Tests** workflow has a green tick.
 Open the live site on your phone and on a computer with the browser console open. If you see "Content Security Policy" warnings, a host is missing from `vercel.json`. If there are none, rename the header `Content-Security-Policy-Report-Only` to `Content-Security-Policy` (see SITE-GUIDE.md).
 
+## 5b. Build the site icons (once)
+Easiest: double-click **`DOWNLOAD-ICONS.bat`** on your Windows computer (Mac/Linux: `./download-icons.sh`). It needs Python 3.
+Or on GitHub: Repo > Actions > **Build site icons** > Run workflow.
+For each site it tries the site's own pages, then public icon services, and packs the result into `assets/favicons/`
+(a few small image sheets), so visitors see real icons from your own domain. First run: 20-60 minutes. You can stop and run it
+again; it continues where it stopped.
+**The icon bot:** after that, the "Build site icons" workflow runs by itself every Wednesday and Sunday and retries sites that had no icon,
+and the daily "Update links" job adds icons for brand-new sites. Nothing more to do.
+Until a site has a built-in icon, the Directory loads it live from Google, then DuckDuckGo (or shows a coloured letter).
+To stop using them, set `FAV_LIVE = false` in `directory.html` and `scripts/tools/build-sections.py`, and change the Privacy card
+in `data/disclaimer.json` to match. To stop the downloader using icon services, add `--no-services` to its command.
+
 ## 6. One-time cleanup (on your own computer)
 Older monitors could wrongly blacklist live sites that sit behind bot protection:
 

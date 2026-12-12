@@ -13,7 +13,6 @@
   <a href="https://discord.gg/f4X4jSRpHC"><img src="https://img.shields.io/badge/discord-151225?style=flat-square&logo=discord&logoColor=ff00ff&color=ff00ff" /></a>
   <a href="#"><img src="https://img.shields.io/github/stars/Sakuras-Hub?style=flat-square&logo=star&logoColor=white&labelColor=151225&color=ff00ff" /></a>
   <a href="#"><img src="https://img.shields.io/github/languages/count/Sakuras-Hub/Sakuras-Hub?style=flat-square&logo=code&logoColor=white&labelColor=151225&color=ff88ff" /></a>
-  <a href="#"><img src="https://api.visitorbadge.io/api/visitors?path=Sakuras-Hub&label=visits&countColor=%23ff00ff&labelStyle=upper" /></a>
 </p>
 
 <br/>

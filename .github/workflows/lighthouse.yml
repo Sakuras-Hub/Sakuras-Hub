@@ -1,0 +1,57 @@
+name: Weekly site check (Lighthouse)
+
+# Opens your live site in a real Chrome browser once a week and measures speed,
+# accessibility, best practices and SEO. A summary goes to Discord (alerts channel).
+# Needs the repository variable SITE_URL (your final website address). Without it this does nothing.
+
+on:
+  schedule:
+    - cron: '30 5 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    if: ${{ vars.SITE_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Lighthouse on the main pages
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          base="${SITE_URL%/}"
+          i=0
+          for path in "" "/directory" "/about" "/sections/anime"; do
+            i=$((i+1))
+            npx --yes lighthouse@12 "$base$path" \
+              --quiet --output=json --output-path="lh-$i.json" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox" || echo "lighthouse failed for $path"
+          done
+
+      - name: Keep the full reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lh-*.json
+          if-no-files-found: ignore
+
+      - name: Post the summary to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_ALERTS: ${{ secrets.DISCORD_WEBHOOK_URL_ALERTS }}
+        run: python scripts/tools/lighthouse_report.py lh-*.json

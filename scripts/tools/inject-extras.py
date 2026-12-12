@@ -69,12 +69,14 @@ html = must_replace(
     "    if (q && sortMode !== 'az') sakuraExtras.sortByRelevance(matched, q);\n    if (sortMode === 'az') matched.sort(",
     "relevance sort",
 )
-html = must_replace(
-    html,
-    "  el.grid.innerHTML = html;\n}\n\nfunction applySearch(){",
-    "  el.grid.innerHTML = html;\n  sakuraExtras.afterRender();\n}\n\nfunction applySearch(){",
-    "after render hook",
-)
+# The grid now draws in chunks and already calls afterRender itself (see renderGrid), so skip this patch then.
+if "var finished = fill(80);" not in html:
+    html = must_replace(
+        html,
+        "  el.grid.innerHTML = html;\n}\n\nfunction applySearch(){",
+        "  el.grid.innerHTML = html;\n  sakuraExtras.afterRender();\n}\n\nfunction applySearch(){",
+        "after render hook",
+    )
 html = must_replace(
     html,
     "  buildCountryMenu();\n  renderTabs();\n  renderGrid();\n}",

@@ -94,21 +94,25 @@ def install(path, prefix, current):
 
     # 2. Head assets. CSS comes last so it wins over the old inline nav rules.
     css_tag = f'<link rel="stylesheet" href="{prefix}assets/site-nav.css" data-site-nav>'
+    responsive_tag = f'<link rel="stylesheet" href="{prefix}assets/site-responsive.css" data-site-responsive>'
     theme_tag = f'<script src="{prefix}assets/site-theme.js" data-site-theme></script>'
     js_tag = f'<script src="{prefix}assets/site-nav.js" data-site-nav defer></script>'
+    tv_tag = f'<script src="{prefix}assets/site-tv.js" data-site-tv defer></script>'
     html = re.sub(r'^[ \t]*<link[^>]+data-site-nav[^>]*>\n?', "", html, flags=re.M)
+    html = re.sub(r'^[ \t]*<link[^>]+data-site-responsive[^>]*>\n?', "", html, flags=re.M)
     html = re.sub(r'^[ \t]*<script[^>]+data-site-theme[^>]*>\s*</script>\n?', "", html, flags=re.M)
     html = re.sub(r'^[ \t]*<script[^>]+data-site-nav[^>]*>\s*</script>\n?', "", html, flags=re.M)
+    html = re.sub(r'^[ \t]*<script[^>]+data-site-tv[^>]*>\s*</script>\n?', "", html, flags=re.M)
     html = re.sub(
         r"^[ \t]*</head>",
-        theme_tag + "\n" + css_tag + "\n</head>",
+        theme_tag + "\n" + css_tag + "\n" + responsive_tag + "\n</head>",
         html,
         count=1,
         flags=re.M,
     )
     html = re.sub(
         r"^[ \t]*</body>",
-        js_tag + "\n</body>",
+        js_tag + "\n" + tv_tag + "\n</body>",
         html,
         count=1,
         flags=re.M,

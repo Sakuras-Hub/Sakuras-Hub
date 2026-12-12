@@ -1,0 +1,5 @@
+Contact: https://discord.gg/8xVxy8Hc6v
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://sakuras-hub.github.io/Sakuras-Hub/.well-known/security.txt
+Policy: https://sakuras-hub.github.io/Sakuras-Hub/disclaimer

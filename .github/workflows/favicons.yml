@@ -1,0 +1,73 @@
+name: Build site icons
+
+# The icon bot. Downloads each listed site's icon once and packs it into the website (assets/favicons),
+# so visitors never contact a listed site or an icon service to see an icon.
+# For each site it tries the site's own pages first, then public icon services, and keeps the best result.
+# Run it by hand the first time (Actions > Build site icons > Run workflow); after that it runs by itself
+# twice a week (Wednesday and Sunday), retries sites that had no icon, and the daily "Update links" job
+# handles brand-new sites.
+
+on:
+  schedule:
+    # Wednesday and Sunday, 03:00 UTC
+    - cron: '0 3 * * 0,3'
+  workflow_dispatch:
+    inputs:
+      retry_failed:
+        description: 'Also retry sites that had no icon last time'
+        type: boolean
+        default: false
+      refresh_all:
+        description: 'Throw everything away and download every icon again (slow)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: favicons
+  cancel-in-progress: false
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install --quiet pillow
+
+      - name: Download and pack the icons
+        env:
+          RETRY: ${{ inputs.retry_failed }}
+          REFRESH: ${{ inputs.refresh_all }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          ARGS="--budget 3600"
+          # scheduled runs always retry sites that had no icon, so gaps fill in over time
+          if [ "$RETRY" = "true" ] || [ "$EVENT" = "schedule" ]; then ARGS="$ARGS --retry-failed"; fi
+          if [ "$REFRESH" = "true" ]; then ARGS="$ARGS --refresh"; fi
+          python scripts/tools/build_favicons.py $ARGS
+
+      - name: Rebuild the section pages (they show the icons too)
+        run: python scripts/tools/build-sections.py
+
+      - name: Commit and push if changed
+        run: |
+          git add -A -- assets/favicons sections
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: update site icons'
+            git pull --rebase -X theirs origin main || true
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,42 @@
+name: Check data/products.json
+
+# Runs when data/products.json changes (so a typo is caught before visitors see it) and every
+# Monday (so a deleted release or a broken download link is noticed).
+
+on:
+  push:
+    paths:
+      - 'data/products.json'
+      - 'scripts/tools/check_products.py'
+  schedule:
+    - cron: '45 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check the rules and open every link
+        run: python scripts/tools/check_products.py --check-links
+
+      - name: Tell Discord if something is wrong
+        if: failure()
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_ALERTS: ${{ secrets.DISCORD_WEBHOOK_URL_ALERTS }}
+        run: |
+          python scripts/tools/discord_notify.py \
+            --text "data/products.json has a problem (a mistake in the file, or a download link that no longer works). Open the run to see which." \
+            --link "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

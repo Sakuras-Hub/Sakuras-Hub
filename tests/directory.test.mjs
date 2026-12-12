@@ -32,12 +32,14 @@ function load(url, fetchImpl) {
   return { dom, errors };
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// The directory draws big lists in chunks (first screen at once, the rest in idle time): wait until the card count stops growing.
+async function settle(w) { let last = -1, same = 0; for (let i = 0; i < 300 && same < 6; i++) { const n = w.document.querySelectorAll('#grid a.preset-card').length; same = n === last ? same + 1 : 0; last = n; await wait(50); } }
 async function ready(w, tries = 400) { for (let i = 0; i < tries; i++) { if (w.document.querySelectorAll('#grid a.preset-card').length > 100) return; await wait(50); } }
 let failed = 0; const ok = (c, m) => { console.log(c ? '  ✓' : '  ✗ FAIL:', m); if (!c) failed++; };
 
 // Deep-link mode: run in a child process to keep memory low
 if (process.argv[2] === 'deep') {
-  const { dom, errors } = load(process.argv[3]); await ready(dom.window, 60); await wait(300);
+  const { dom, errors } = load(process.argv[3]); await ready(dom.window, 60); await settle(dom.window);
   const d = dom.window.document;
   console.log(JSON.stringify({ trigger: d.getElementById('catTrigger').textContent, search: d.getElementById('searchInput').value, cards: d.querySelectorAll('#grid a.preset-card').length, errors }));
   process.exit(0);
@@ -50,7 +52,7 @@ if (process.argv[2] === 'suggest') {
     if (String(u).endsWith('/suggest')) { sent.push(JSON.parse(opt.body)); return Promise.resolve({ status, json: () => Promise.resolve({ ok: status === 200, exists }) }); }
     return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
   });
-  await ready(dom.window); await wait(200);
+  await ready(dom.window); await settle(dom.window);
   const w = dom.window, d = w.document;
   d.getElementById('sgBtn').click();
   const badFirst = process.argv[5] === 'bad';
@@ -69,7 +71,7 @@ if (process.argv[2] === 'report') {
     if (String(u).endsWith('/report')) { sent.push(JSON.parse(opt.body)); return Promise.resolve({ status, json: () => Promise.resolve({ ok: status === 200 }) }); }
     return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
   });
-  await ready(dom.window); await wait(200);
+  await ready(dom.window); await settle(dom.window);
   const w = dom.window, d = w.document;
   d.querySelector('#grid .preset-act[data-act="report"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
   d.getElementById('rpReason').value = 'scam'; d.getElementById('rpNote').value = 'looks fake';
@@ -81,7 +83,7 @@ if (process.argv[2] === 'report') {
 
 if (process.argv[2] === 'monitor') {
   const { dom, errors } = load(process.argv[3]);
-  await ready(dom.window); await wait(200);
+  await ready(dom.window); await settle(dom.window);
   const w = dom.window, d = w.document;
   const link = d.querySelector('.hero-links a[data-view="monitor"]');
   const initialView = d.querySelector('.view.show') && d.querySelector('.view.show').id;
@@ -93,7 +95,7 @@ if (process.argv[2] === 'monitor') {
 }
 
 if (process.argv[2] === 'main') {
-const { dom, errors } = load('https://example.test/directory'); await ready(dom.window); await wait(200);
+const { dom, errors } = load('https://example.test/directory'); await ready(dom.window); await settle(dom.window);
 const w = dom.window, d = w.document;
 const cards = () => d.querySelectorAll('#grid a.preset-card').length;
 const total = cards();

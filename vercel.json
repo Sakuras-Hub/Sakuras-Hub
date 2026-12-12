@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/assets/site-(nav.css|nav.js|theme.js)",
+      "source": "/assets/(site-nav.css|site-nav.js|site-theme.js|sakura-path.js)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -48,6 +48,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/favicons/(.*)\\.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/favicons/map.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },

@@ -1,0 +1,81 @@
+name: Rebuild pages from the JSON files
+
+# Runs when you change anything in data/ (text, links, donation addresses, menus,
+# categories) so the pages are rebuilt by themselves. You never have to run anything.
+
+on:
+  push:
+    paths:
+      - 'data/**'
+      - 'guides/**'
+      - 'scripts/tools/build-guides.py'
+      - 'scripts/tools/build_site.py'
+      - 'scripts/tools/build-sections.py'
+      - 'scripts/tools/install-nav.py'
+      - 'assets/site-nav.css'
+      - 'assets/site-nav.js'
+      - 'assets/site-theme.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check the JSON files and rebuild the pages
+        run: |
+          python scripts/tools/build_site.py
+          python scripts/tools/build-sections.py
+          python scripts/tools/build-guides.py
+          python scripts/tools/install-nav.py
+          python scripts/tools/build-feed.py
+
+      # A swapped wallet address is the classic way to steal donations, so any change is announced.
+      - name: Warn on Discord if a donation address or key link changed
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_ALERTS: ${{ secrets.DISCORD_WEBHOOK_URL_ALERTS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/before/data"
+          git show HEAD^:data/site.json > "$RUNNER_TEMP/before/data/site.json" 2>/dev/null || true
+          git show HEAD^:data/donate.json > "$RUNNER_TEMP/before/data/donate.json" 2>/dev/null || true
+          python scripts/tools/site_changes.py --before-dir "$RUNNER_TEMP/before" --after-dir .
+
+      - name: Commit the rebuilt pages
+        run: |
+          git add -A -- '*.html' errors sections assets/site-nav.css assets/site-nav.js assets/site-theme.js data/recent-additions.json sitemap.xml robots.txt feed.xml
+          if git diff --cached --quiet; then
+            echo "pages already up to date"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: rebuild pages from the JSON files'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Tell Discord if this failed
+        if: failure()
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_ALERTS: ${{ secrets.DISCORD_WEBHOOK_URL_ALERTS }}
+        run: |
+          python scripts/tools/discord_notify.py \
+            --text "Your change to the site JSON files was NOT applied: a file has a mistake. Open the run to see which file and line." \
+            --link "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

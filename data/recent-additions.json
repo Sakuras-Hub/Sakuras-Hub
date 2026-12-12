@@ -1,8 +1,602 @@
 [
   {
-    "url": "https://w2w.lol/",
-    "name": "W2W.lol",
+    "url": "https://abdownloadmanager.com/",
+    "name": "AB Download Manager",
+    "section": "Adblocking / Privacy",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://affine.pro",
+    "name": "AFFiNE",
+    "section": "Adblocking / Privacy",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://amical.ai/",
+    "name": "Amical",
+    "section": "Adblocking / Privacy",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://sunshine.lizardbyte.dev/",
+    "name": "Sunshine + Moonlight",
+    "section": "Adblocking / Privacy",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anipm.pk/",
+    "name": "ani.pm",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anikototv.bz/",
+    "name": "Anikoto",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://animedrive.in/",
+    "name": "AnimeDrive",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.animeunity.co/",
+    "name": "animeunity",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://animezid.org/",
+    "name": "animezid",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anisnatch.cz/",
+    "name": "AniSnatch",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aniwave.ms/",
+    "name": "AniWave",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.backwhentv.com/tv/",
+    "name": "BackWhenTV",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://comix.li/",
+    "name": "Comix",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://jkanime.net/",
+    "name": "jkanime",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kagane.moe/",
+    "name": "Kagane",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kartoons.to/",
+    "name": "Kartoonsme",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://koianime.lol/",
+    "name": "KOIanime",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kotoplay.to/",
+    "name": "KotoPlay",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://mightyavengers.net/",
+    "name": "Mighty Avengers",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.rareanimes.foo/",
+    "name": "RARE TOONS INDIA",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://reanime.cz/",
+    "name": "Re:ANIME",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://reanime.cz/home",
+    "name": "Re:ANIME",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://uncannyxmen.net/",
+    "name": "Uncanny X-Men",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://voiranime.cx/",
+    "name": "VoirAnime",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anihq.cc/",
+    "name": "AniHQ",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anixo.live/",
+    "name": "AniXo",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://hinatatv.site/",
+    "name": "HinataTV",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://anime.way2movies.vip/",
+    "name": "Way2Movies Anime",
+    "section": "Anime Streaming",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://danstore.kavangi.co.ke/",
+    "name": "DanStore",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://prowlarr.com/",
+    "name": "Prowlarr",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://smarttubeapp.github.io/",
+    "name": "SmartTube",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://down-master-speed.xyz/",
+    "name": "YouCine",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aiostreams.org/",
+    "name": "AIOStreams",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://clipbox.mov/",
+    "name": "ClipsBoX",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://github.com/Dhairya3391/kari",
+    "name": "Kari",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kinohd.app/",
+    "name": "KinoHD",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://skystream.site/",
+    "name": "SkyStream",
+    "section": "Apps",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://dramahq.tv/",
+    "name": "DramaHQ",
+    "section": "Asian Drama",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kissasian.com.gr/",
+    "name": "KissAsian",
+    "section": "Asian Drama",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://myasiantv.com.bz/",
+    "name": "MyAsianTV",
+    "section": "Asian Drama",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://og.trakt.tv/",
+    "name": "Trakt",
     "section": "Database/Tracker",
-    "date": "2026-12-04"
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://movieclip.co.uk/",
+    "name": "Movieclip",
+    "section": "Database/Tracker",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://taizen.moe/",
+    "name": "Taizen",
+    "section": "Database/Tracker",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://hdhub4u.fr/",
+    "name": "HDHub4u",
+    "section": "Download",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://psarips.is/",
+    "name": "PSArips",
+    "section": "Download",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://d3.downloadhub.tw/",
+    "name": "DownloadHub",
+    "section": "Download",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://autheris.app",
+    "name": "Autheris",
+    "section": "Essentials",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://app.umbra.cash",
+    "name": "Umbra",
+    "section": "Finance",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://ahdaf-kooora.net/",
+    "name": "Ahdaf-Kooora",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aurasports.biz/",
+    "name": "AuraSports",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.bintv.app",
+    "name": "BINTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://cinevid.sbs/channels",
+    "name": "Cinevid",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://cinevid.sbs/events",
+    "name": "Cinevid",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://crichd.es/",
+    "name": "CricHD",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://thedaddy.li/",
+    "name": "DaddyLive TV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://flive.st/",
+    "name": "F1 Live",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.freef1.online/",
+    "name": "FreeF1",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://freestreams-live1k.pk/",
+    "name": "FSL",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://futbollibrehoy.org/",
+    "name": "FutbolLibre",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://gurux.sportsguru.st/",
+    "name": "GuruXsports",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://kool.ws/",
+    "name": "kool.to",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://mmareplayall.com/",
+    "name": "MMA Replay All",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://replay.nontonx.com/",
+    "name": "NontonGP",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://reedstreams.pk/",
+    "name": "Reedstreams",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.rerace.lol/sports/",
+    "name": "Rerace",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.rerace.lol/",
+    "name": "Rerace",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://sportontv.stream/",
+    "name": "SportOnTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://sports4u.st/",
+    "name": "sports4u",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://strmcrnr.st/",
+    "name": "StreamCorner",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://streamsports99.is",
+    "name": "StreamSports99",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://vipleague.li/",
+    "name": "VIP Box Sports",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://tbeezy.github.io/ynotvdoc/",
+    "name": "ynoTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://app.hashtagiptv.com/",
+    "name": "#IPTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://falconstreams.st/",
+    "name": "FalconStreams",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.fctv33go.quest/",
+    "name": "FCTV33",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://full90.org/",
+    "name": "Full90",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://matchora.st/channels",
+    "name": "Matchora",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://matchora.st/",
+    "name": "Matchora",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://offside.st/",
+    "name": "offside(st)",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://scorezonetv.cv/",
+    "name": "ScoreZone TV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://achymanga.online",
+    "name": "AchyManga",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aerotoon.vercel.app",
+    "name": "AeroToon",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.aesirscans.site",
+    "name": "AesirScans",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aftertoon.com",
+    "name": "AfterToon",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://ailurascans.com",
+    "name": "Ailura Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://akaitomangas.com",
+    "name": "Akaito Mangás",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://animebbg.net",
+    "name": "AnimeBbg",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://aquamanga.io",
+    "name": "Aqua Manga",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://arventoons.com",
+    "name": "Arven Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://astratoons.com",
+    "name": "Astratoons",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.banglamanga.com",
+    "name": "Bangla Manga",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://baozinho.com",
+    "name": "Baozinho",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://bato1.co.uk",
+    "name": "Bbato",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://blitztoons.com",
+    "name": "Blitz Toons",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://blossom-scans.fr",
+    "name": "Blossom Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.bookwalker.com.tw",
+    "name": "BookWalker Taiwan",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://www.clanmanhwa.com",
+    "name": "ClanManhwa",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://cloudinsect.com",
+    "name": "CloudInsect",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://comicaso.co",
+    "name": "Comicaso",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
+  },
+  {
+    "url": "https://comics-tracker.net",
+    "name": "Comics Tracker",
+    "section": "Manga Reading",
+    "date": "2026-12-12"
   }
 ]

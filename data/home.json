@@ -22,6 +22,12 @@
       "href": "about.html"
     },
     {
+      "icon": "chat",
+      "title": "FAQ",
+      "sub": "Quick answers to common questions",
+      "href": "faq.html"
+    },
+    {
       "icon": "heart",
       "title": "Support Me",
       "sub": "Free, no ads, no keys. Donations keep it running.",

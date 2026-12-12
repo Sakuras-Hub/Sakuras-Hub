@@ -1,0 +1,57 @@
+name: Tests
+
+# Runs the automatic tests on every push and pull request, so a future edit
+# cannot quietly break the search, the monitor worker or the update tools.
+
+on:
+  push:
+    paths-ignore:
+      - 'data/site.json'
+      - 'data/categories.json'
+      - 'data/**'
+      - 'data/products.json'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Monitor worker tests
+        run: |
+          node tests/worker.test.mjs
+          node tests/worker.large.test.mjs
+
+      - name: Service worker tests
+        run: node tests/sw.test.mjs
+
+      - name: Directory page tests
+        run: |
+          npm install --no-save --no-audit --no-fund jsdom@24 axe-core@4.10
+          node tests/directory.test.mjs
+          node tests/products.test.mjs
+
+      - name: Accessibility scan (axe-core) of every page
+        run: node tests/a11y.test.mjs
+
+      - name: Pages match the JSON files (nothing edited by hand inside the generated parts)
+        run: python scripts/tools/build_site.py --check
+
+      - name: Tool tests (updater helpers, Discord, screening, feed, sections, cleanup, icons)
+        run: |
+          pip install --quiet pillow
+          python -W ignore -m unittest discover tests -v

@@ -194,3 +194,9 @@ In the Cloudflare dashboard open your worker › Settings › Variables and add 
 | `INFO_URL` | the list the monitor reads (must be https) | your repo's `data/info.json` |
 | `ALLOWED_ORIGINS` | websites allowed to send reports and suggestions | any |
 | `NOTIFY_SHOW_NSFW`, `DETECT_PARKED`, `NOTIFY_MOVED` | see the top of worker.js | |
+
+## What it posts to Discord
+- **Right away:** each site that is confirmed down (3 failed checks in a row), each that comes back, each that moved to a new address, and each queued for removal after 21+ days dead.
+- **Daily, 12:00 UTC:** how many sites are up / down / blocked / unreachable.
+- **Weekly, Sunday 12:00 UTC:** the same, plus how many went down, came back online, moved and were queued for removal over the past week.
+Change the times with the worker variables `DIGEST_UTC_HOUR` (0-23) and `WEEKLY_UTC_DAY` (0 = Sunday ... 6 = Saturday). Adult sites are only counted, never named, unless `NOTIFY_SHOW_NSFW` is set.

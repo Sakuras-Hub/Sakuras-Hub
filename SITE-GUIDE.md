@@ -148,6 +148,9 @@ Adult sites are only counted, never named (add `--show-nsfw` in the workflow, or
 ## Section pages (for search engines)
 `python scripts/tools/build-sections.py` writes `sections/*.html` (plain HTML lists, no adult or flagged sites) and adds them to `sitemap.xml`. The daily and weekly jobs run it for you. After you change the site address run `set-site-address.py` and then `build-sections.py`.
 
+## Every screen: phone, desktop, TV
+`assets/site-responsive.css` and `assets/site-tv.js` are loaded on every page (alongside `site-nav.css`/`site-nav.js`) and must not be removed. The CSS guards against sideways scroll, keeps tap targets and form fields phone-friendly, and scales type and layout at 1600px, 2300px and 3100px so the site reads well on 1080p, 1440p and 4K TVs and ultrawide monitors. The JS adds a skip link and spatial navigation (arrow keys / D-pad / gamepad) that engages on TV browsers, with a gamepad, or with `?tv=1`; on an ordinary desktop the arrow keys still scroll normally. `install-nav.py` and `build-sections.py` add both files automatically, so a rebuild keeps them. Change these two files instead of adding per-page overrides.
+
 ## Other tools
 The share images (`assets/og-*.png`, `preview.png`) are full-colour PNGs with the logo on top; don't run them through a palette optimiser, it makes the logo blotchy. `scripts/tools/discord_notify.py` is the Discord poster (try it with `--dry-run`). Fuse.js is Apache-2.0 licensed (`assets/vendor/fuse.LICENSE.txt`).
 

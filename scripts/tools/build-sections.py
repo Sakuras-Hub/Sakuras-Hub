@@ -116,6 +116,36 @@ def safe_url(url):
     return url if p.scheme in ("http", "https") and p.netloc else ""
 
 
+# ---- site icons: packed into the website by build_favicons.py (assets/favicons/map.json).
+# No icon yet? A coloured letter tile is drawn instead, so every row has one.
+FAV_LIVE = True   # False = only built-in icons + letter tiles (no icon service contacted); also update data/disclaimer.json
+try:
+    with open("assets/favicons/map.json", encoding="utf-8") as _f:
+        FAV = json.load(_f)
+except (OSError, ValueError):
+    FAV = None
+
+
+def fav_icon(url):
+    host = host_of(url).lower()
+    slot = FAV["h"].get(host) if FAV else None
+    if slot is not None:
+        c, per = FAV["c"], FAV["per"]
+        rows, sheet, k = per // c, slot // per, slot % per
+        v = f'?v={FAV["sv"][sheet]}' if FAV.get("sv") and sheet < len(FAV["sv"]) else ""
+        return (f'<i class="fi" aria-hidden="true" style="background-image:url(../assets/favicons/s{sheet}.webp{v});'
+                f'background-size:{c * 100}% {rows * 100}%;background-position:{k % c * 100 / (c - 1):.3f}% {k // c * 100 / (rows - 1):.3f}%"></i>')
+    hue = 7
+    for ch in host:
+        hue = (hue * 31 + ord(ch)) % 360
+    # no built-in icon yet: the letter shows, and the icon is loaded live on top of it when the service has one
+    live = (f'<img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;size=64&amp;url=https%3A%2F%2F{esc(host)}" '
+            'alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+            'onload="this.naturalWidth&lt;8?this.onerror():this.parentNode.classList.add(\'lv\')" '
+            f'onerror="if(this.dataset.n){{this.remove()}}else{{this.dataset.n=1;this.src=\'https://icons.duckduckgo.com/ip3/{esc(host)}.ico\'}}">') if (FAV_LIVE and host) else ""
+    return f'<i class="fi pl" aria-hidden="true" style="--h:{hue}">{esc((host[:1] or "?").upper())}{live}</i>'
+
+
 # ---------------------------------------------------------------- templates
 CSS = """
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format('woff2')}
@@ -135,6 +165,12 @@ ul.sites{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 ul.sites li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;min-width:0}
 ul.sites a{font-weight:600;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ul.sites a:hover{text-decoration:underline}
+.fi{float:left;width:26px;height:26px;margin:1px 10px 0 0;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;background-color:var(--surface);background-repeat:no-repeat;border:1px solid var(--border);overflow:hidden}
+.fi.pl{background-color:hsl(var(--h,300) 36% 32%);border-color:transparent}
+.fi.pl{position:relative}
+.fi.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;opacity:0;transition:opacity .15s}
+.fi.pl.lv{background-color:var(--surface);color:transparent;border-color:var(--border)}
+.fi.pl.lv img{opacity:1}
 ul.sites .host{display:block;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ul.cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 ul.cats li a{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--text);font-weight:600}
@@ -171,12 +207,14 @@ def head(title, desc, canonical, jsonld):
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 <script src="../assets/site-theme.js" data-site-theme></script>
 <link rel="stylesheet" href="../assets/site-nav.css" data-site-nav>
+<link rel="stylesheet" href="../assets/site-responsive.css" data-site-responsive>
 </head>
 <body>
 <!-- site-nav:start -->
 {universal_nav()}
 <!-- site-nav:end -->
 <script src="../assets/site-nav.js" data-site-nav defer></script>
+<script src="../assets/site-tv.js" data-site-tv defer></script>
 """
 
 
@@ -212,7 +250,7 @@ def page_for(slug, g):
         u = safe_url(s["url"])
         if not u:
             continue
-        lis.append(f'<li><a href="{esc(u)}" target="_blank" rel="nofollow noopener noreferrer">{esc(s.get("name") or host_of(u))}</a>'
+        lis.append(f'<li>{fav_icon(u)}<a href="{esc(u)}" target="_blank" rel="nofollow noopener noreferrer">{esc(s.get("name") or host_of(u))}</a>'
                    f'<span class="host">{esc(host_of(u))}</span></li>')
     body = (f'<main>\n<h1>{esc(g["emoji"])} {esc(g["label"])} sites</h1>\n'
             f'<p class="sub">{n:,} sites, hand-picked and checked for uptime. The live directory adds search, favorites and up/down status.</p>\n'
