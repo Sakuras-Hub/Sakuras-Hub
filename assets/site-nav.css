@@ -328,3 +328,64 @@ html[data-theme="light"] .sp-tip span { color: #57506d; }
 .sp-tip span { font-size: 12.5px; color: #b9a9bb; line-height: 1.35; }
 body.sp-home-on .links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 760px) { body.sp-home-on .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Readability over the sakura path ------------------------------ */
+html:root:not([data-theme="light"]) { --muted: #c9c2e0; }
+html:root[data-theme="light"] { --muted: #4d4368; }
+html:not([data-theme="light"]) body :is(p, .welcome-sub, footer) {
+  text-shadow: 0 1px 3px rgba(6, 6, 13, 0.95), 0 0 14px rgba(6, 6, 13, 0.85);
+}
+/* headings are often gradient-filled, so they need a filter shadow, not a text shadow */
+html:not([data-theme="light"]) body :is(h1, h2) { filter: drop-shadow(0 2px 8px rgba(6, 6, 13, 0.95)); }
+
+/* ---------- Phone menu (only when site-nav.js has added the button) ------- */
+.site-nav .nav-menu-btn { display: none; }
+@media (max-width: 760px) {
+  .site-nav.has-menu .site-nav-inner { position: relative; }
+  .site-nav.has-menu .nav-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; order: 3;
+    min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border, rgba(158, 148, 192, 0.3));
+    background: var(--surface2, rgba(30, 24, 48, 0.8));
+    color: var(--text, #e8eaf6); font: 700 0.85rem Inter, system-ui, sans-serif;
+  }
+  .site-nav.has-menu .brand { margin-right: auto; }
+  .site-nav.has-menu .site-nav-links {
+    display: none; position: absolute; top: 100%; left: 8px; right: 8px; margin: 0;
+    flex-direction: column; align-items: stretch; gap: 4px; padding: 8px;
+    max-height: 70vh; overflow-y: auto; border-radius: 16px;
+    border: 1px solid var(--border, rgba(158, 148, 192, 0.3));
+    background: var(--bg, #0d0a18); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .site-nav.has-menu.menu-open .site-nav-links { display: flex; }
+  .site-nav.has-menu .site-nav-links a { padding: 13px 16px; font-size: 0.95rem; }
+  .site-nav.has-menu .site-nav-context { order: 2; }
+}
+
+/* ---------- Directory filters --------------------------------------------- */
+.filter-bar .more-menu { position: relative; }
+.filter-bar .more-menu > summary { list-style: none; cursor: pointer; }
+.filter-bar .more-menu > summary::-webkit-details-marker { display: none; }
+.filter-bar .more-list {
+  position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; display: grid; gap: 6px;
+  min-width: 150px; padding: 8px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--bg, #0d0a18); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 640px) {
+  .filter-bar .fl-select-wrap.nav-dd { flex: 1 1 calc(50% - 8px); min-width: 140px; max-width: none; width: auto; }
+  .filter-bar .nav-dd .fl-custom-dd, .filter-bar .nav-dd .fl-trigger { width: 100%; }
+  .filter-bar .nav-dd .fl-trigger { min-height: 40px; font-size: 0.82rem; }
+  .filter-bar .more-list { right: auto; left: 0; }
+}
+
+/* Dim the middle of the path, where the text sits; the sides and gates stay bright. */
+.sp-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 58% 75% at 50% 42%, rgba(6, 6, 13, 0.62), rgba(6, 6, 13, 0) 100%); }
+html[data-theme="light"] .sp-wrap::after {
+  background: radial-gradient(ellipse 58% 75% at 50% 42%, rgba(247, 245, 251, 0.6), rgba(247, 245, 251, 0) 100%); }
+
+/* No picture icon in the top bar or above the home title: the name is enough.
+   The browser tab still uses its own icon. */
+.site-nav .brand.site-nav-brand img,
+main img[src="assets/icon-192.png"],
+body img[src="assets/icon-192.png"][fetchpriority="high"] { display: none !important; }

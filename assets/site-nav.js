@@ -123,3 +123,53 @@
     } catch (e) {}
   }
 })();
+
+/* Phone menu button, and a "More" menu for the less-used Directory buttons. */
+(function () {
+  "use strict";
+  var nav = document.querySelector(".site-nav");
+  var links = nav && nav.querySelector(".site-nav-links");
+  if (links) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-menu-btn";
+    btn.textContent = "☰ Menu";
+    btn.setAttribute("aria-expanded", "false");
+    links.parentNode.appendChild(btn);
+    nav.classList.add("has-menu");
+    var setOpen = function (open) {
+      nav.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("menu-open")); });
+    document.addEventListener("click", function (e) {
+      if (!btn.contains(e.target)) setOpen(false);
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("menu-open")) { setOpen(false); btn.focus(); }
+    });
+  }
+
+  function addMore() {
+    var bar = document.getElementById("filterBar");
+    if (!bar || bar.querySelector(".more-menu")) return;
+    var items = ["favExport", "favImport", "shareViewBtn"]
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    if (!items.length) return;
+    var more = document.createElement("details");
+    more.className = "more-menu";
+    var summary = document.createElement("summary");
+    summary.className = "fl-toggle";
+    summary.textContent = "More ▾";
+    var list = document.createElement("div");
+    list.className = "more-list";
+    items.forEach(function (item) { list.appendChild(item); });
+    more.appendChild(summary);
+    more.appendChild(list);
+    bar.insertBefore(more, document.getElementById("sortSelect"));
+    document.addEventListener("click", function (e) { if (!more.contains(e.target)) more.open = false; });
+  }
+  if (document.readyState === "complete") addMore();
+  else window.addEventListener("load", addMore);
+})();
