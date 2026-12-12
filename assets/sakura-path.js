@@ -21,17 +21,18 @@
   /* ---------------- per-page colours ---------------- */
   // g: gate, l: lantern glow, h: horizon haze, m: moon tint
   var THEMES = {
-    index:      { g: [255, 45, 160],   l: [255, 150, 205],  h: [190, 80, 160], label: "Home" },
-    directory:  { g: [255, 45, 160],   l: [255, 150, 205],  h: [190, 80, 160], label: "Directory" },
-    products:   { g: [255, 45, 160],  l: [255, 150, 205],  h: [190, 80, 160], label: "Products" },
-    about:      { g: [255, 45, 160],  l: [255, 150, 205], h: [190, 80, 160], label: "About" },
-    faq:        { g: [255, 45, 160],  l: [255, 150, 205], h: [190, 80, 160], label: "FAQ" },
-    donate:     { g: [255, 45, 160],  l: [255, 150, 205], h: [190, 80, 160], label: "Support" },
-    disclaimer: { g: [255, 45, 160], l: [255, 150, 205], h: [190, 80, 160], label: "Disclaimer" }
+    index:      { g: [196, 38, 40],   l: [255, 150, 60],  h: [150, 70, 130], label: "Home" },
+    directory:  { g: [206, 44, 48],   l: [255, 140, 50],  h: [160, 66, 110], label: "Directory" },
+    products:   { g: [222, 164, 44],  l: [255, 200, 90],  h: [160, 110, 70], label: "Products" },
+    about:      { g: [150, 96, 226],  l: [200, 160, 255], h: [112, 74, 160], label: "About" },
+    faq:        { g: [40, 176, 176],  l: [120, 240, 230], h: [60, 120, 140], label: "FAQ" },
+    donate:     { g: [236, 92, 144],  l: [255, 160, 190], h: [170, 66, 120], label: "Support" },
+    disclaimer: { g: [168, 174, 192], l: [220, 226, 245], h: [110, 100, 140], label: "Disclaimer" }
   };
   var HOME_PATHS = ["directory", "products", "about", "faq", "donate", "disclaimer"];
   var SECTION_COLORS = [
-    [255, 45, 160]
+    [206, 44, 48], [222, 164, 44], [150, 96, 226], [40, 176, 176],
+    [236, 92, 144], [96, 160, 236], [120, 200, 96], [232, 120, 60]
   ];
 
   function hashStr(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
