@@ -9,7 +9,7 @@
  *
  * To force every visitor onto fresh files after a big change, bump VERSION below.
  */
-const VERSION = 'v28';
+const VERSION = 'v30';
 const STATIC = 'sakura-static-' + VERSION;
 const PAGES = 'sakura-pages-' + VERSION;
 const NAV_TIMEOUT_MS = 4000;
