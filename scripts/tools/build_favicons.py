@@ -309,7 +309,7 @@ def write_state(state, tiles):
     state["h"] = dict(sorted(state["h"].items()))
     state["f"] = dict(sorted(state["f"].items()))
     with open(MAP_PATH, "w", encoding="utf-8") as f:
-        json.dump(state, f, separators=(",", ":"), ensure_ascii=False)
+        json.dump(state, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
