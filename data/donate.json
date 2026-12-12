@@ -2,7 +2,13 @@
   "_help": "The text of this page. See EDITING.md for examples. Each card is one { } block; keep a comma between blocks and none after the last.",
   "title": "Support",
   "bio": "Free, no ads, no keys. Donations keep it running.",
- "intro": "Donations are what keep this alive, covering hosting and my time. If you like my products and would like to see what else I can do, please consider donating. Donors get a role in the Discord, access to beta versions, early access to products before they're published, and the chance to share insight and feedback on them. Donating is never required. Thank you!",
+  "intro": "Donations cover hosting and my time. If you like my products and want to see what else I can do, please consider donating. It's never required.",
+  "perks": [
+    "A donor role in the Discord",
+    "Access to beta versions",
+    "Early access to new products",
+    "A say through feedback and ideas"
+  ],
   "label": "Donation addresses",
   "coins": [
     {

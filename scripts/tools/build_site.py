@@ -138,6 +138,8 @@ def validate(site, icons):
         for k in ("bio", "intro", "note"):
             if k in pg:
                 check_text(f"{w} › {k}", pg[k])
+        for i, t in enumerate(pg.get("perks", []), 1):
+            check_text(f"{w} › perks #{i}", t)
         for i, b in enumerate(pg.get("links", []), 1):
             check_link(f"{w} › links #{i}", b)
         for i, b in enumerate(pg.get("back", []), 1):
@@ -384,6 +386,9 @@ class Builder:
         out = f'<h1 class="name">{esc(pg["title"])}</h1>\n      <p class="bio">{self.rich(pg["bio"])}</p>'
         if pg.get("intro"):
             out += f'\n      <p class="intro">{self.rich(pg["intro"])}</p>'
+        if pg.get("perks"):
+            items = "".join(f"\n        <li>{self.rich(t)}</li>" for t in pg["perks"])
+            out += f'\n      <ul class="perks" aria-label="Donor perks">{items}\n      </ul>'
         return out
 
     def coin(self, c):

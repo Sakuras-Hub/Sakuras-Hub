@@ -502,11 +502,38 @@
       /* ---------- donate page ---------- */
       .intro {
         margin-top: 14px;
-        max-width: 38ch;
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.55;
+        max-width: 46ch;
+        padding: 16px 20px;
+        border-radius: 18px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        color: var(--text);
+        font-size: 0.95rem;
+        line-height: 1.65;
         text-wrap: balance;
+      }
+      .perks {
+        list-style: none;
+        width: 100%;
+        max-width: 520px;
+        margin: 12px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .perks li {
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--card-bg);
+        border: 1px solid rgba(var(--accent-rgb), 0.3);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        color: var(--text);
+        font-size: 0.85rem;
+        font-weight: 600;
       }
       .coins {
         width: 100%;
@@ -654,9 +681,6 @@
         .coin {
           flex: 0 1 calc((100% - 32px) / 3);
         }
-        .intro {
-          max-width: 52ch;
-        }
         .note {
           max-width: 60ch;
         }
@@ -750,7 +774,13 @@
       <!-- @gen:content  generated from the JSON files (see EDITING.md); do not edit here -->
       <h1 class="name">Support</h1>
       <p class="bio">Free, no ads, no keys. Donations keep it running.</p>
-      <p class="intro">Donations are what keep this alive, covering hosting and my time. If you like my products and would like to see what else I can do, please consider donating. Donors get a role in the Discord, access to beta versions, early access to products before they're published, and the chance to share insight and feedback on them. Donating is never required. Thank you!</p>
+      <p class="intro">Donations cover hosting and my time. If you like my products and want to see what else I can do, please consider donating. It's never required.</p>
+      <ul class="perks" aria-label="Donor perks">
+        <li>A donor role in the Discord</li>
+        <li>Access to beta versions</li>
+        <li>Early access to new products</li>
+        <li>A say through feedback and ideas</li>
+      </ul>
       <section class="coins" aria-label="Donation addresses">
         <article class="coin" data-scheme="bitcoin">
           <div class="coin-head">
