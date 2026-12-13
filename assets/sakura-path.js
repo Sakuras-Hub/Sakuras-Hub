@@ -561,7 +561,9 @@
         if (isG) {
           if (home) SCL = solo ? 1.3 : lerp(.6, .95, smooth(it.lit));
           FK = home ? (C.day ? .05 : .1) : (C.day ? .5 : 1);
-          gate(it.z, al, t, it.T, home ? Math.max(it.lit, .9) : it.lit);
+          if (walking && home && walking.i === it.i) al *= smooth((it.z - 1.1) / 2.6);
+          if (al > 0) gate(it.z, al, t, it.T, home ? Math.max(it.lit, .9) : it.lit);
+
           if (home) { var g0 = P(-3.1, -2.45, it.z), g1 = P(3.1, 1.25, it.z); HITG[it.i] = [g0[0], g0[1], g1[0], g1[1]]; }
           FK = 1;
         } else if (it.f === "l") tree(it.i, it.s, it.z, al, t, { lane: true });
@@ -569,21 +571,62 @@
         OX = 0; SCL = 1;
       }
 
-      // falling cherry blossoms: many small detailed flowers and petals spread through the whole scene (pre-rendered sprites)
+      // falling cherry blossoms: small detailed flowers and petals through the whole scene (pre-rendered sprites).
+      // They fade in at the top, fade out near the ground, fade with distance and up close, and thin out toward the background.
       var FS = blossomSprites();
       for (var pass = 0; pass < 2; pass++) {
         var near = pass === 1;
         for (var r = 0; r < petals.length; r++) {
           var pt = petals[r];
           if (!near) { pt.y += pt.v * dts; pt.x += Math.sin(t * .8 + pt.ph) * .003 * dts; if (pt.y > 1.2) pt.y = -3.8; }
+          if (r > 170) continue;
           var zz2 = mod(pt.z - cam, 26) + .5; if ((zz2 < 5) !== near) continue;
+          var dens = 1 - .8 * smooth((zz2 - 4) / 16);                                   // far blossoms: fewer
+          var al2 = clamp((dens - hash(r, 500)) / .2, 0, 1); if (al2 <= 0) continue;
+          al2 *= smooth((pt.y + 3.8) / .7) * smooth((1.2 - pt.y) / .9)                  // fade in at the top, out at the ground
+               * smooth((26.5 - zz2) / 7) * smooth((zz2 - .5) / 2.2);                   // fade with distance and when passing the camera
+          if (al2 < .02) continue;
           var pl2 = P(pt.x, pt.y, zz2);
-          var d = clamp(.3 * S / zz2, 3.6, 10);                       // blossom width in cells: small, like the old petals
+          var d = clamp(.3 * S / zz2, 3.4, 9);
           var spr = FS[r % FS.length];
-          octx.globalAlpha = clamp((30 - zz2) / 10, 0, 1) * .95;
+          octx.globalAlpha = al2 * .95;
           octx.save(); octx.translate(pl2[0], pl2[1]); octx.rotate(pt.ph + t * (.3 + (r % 5) * .12) * (r % 2 ? 1 : -1));
           octx.scale(1, .6 + .4 * Math.abs(Math.cos(t * .9 + pt.ph * 3)));
           octx.drawImage(spr, -d / 2, -d / 2, d, d);
+          octx.restore();
+        }
+      }
+      octx.globalAlpha = 1;
+
+      // blossom bushes in the bottom corners (foreground): a leafy mound covered in the same detailed flowers
+      var bushR = Math.min(VH * .36, cols * .3) * (isHome ? 1 : .72);
+      for (var side = 0; side < 2; side++) {
+        var bx0 = side ? cols * 1.0 : 0, by0 = VH * 1.06, sgn = side ? -1 : 1;
+        var sway = Math.sin(t * .5 + side * 2) * .35;
+        // mound: stacked soft ellipses, darker low, lighter on top
+        for (var m = 0; m < 7; m++) {
+          var mx = bx0 + sgn * (m % 4 - .6) * bushR * .34, my = by0 - (m % 3) * bushR * .16, mrad = bushR * (.62 - (m % 3) * .1);
+          var gm = octx.createRadialGradient(mx, my - mrad * .25, mrad * .1, mx, my, mrad);
+          gm.addColorStop(0, "rgb(" + C.canopy.map(function (v) { return v * (C.day ? .86 : 1.7) | 0; }) + ")");
+          gm.addColorStop(.75, "rgb(" + C.canopy.map(function (v) { return v * (C.day ? .64 : 1.05) | 0; }) + ")");
+          gm.addColorStop(1, "rgba(" + C.canopy.map(function (v) { return v * .5 | 0; }) + ",0)");
+          octx.globalAlpha = 1; octx.fillStyle = gm;
+          octx.beginPath(); octx.ellipse(mx, my, mrad * 1.05, mrad * .85, 0, 0, PI2); octx.fill();
+        }
+        // flowers + buds, back (high) to front (low)
+        var pts = [];
+        for (var q2 = 0; q2 < 120; q2++) {
+          var ang = hash(q2 + side * 100, 601) * Math.PI, rad = Math.sqrt(hash(q2 + side * 100, 602)) * bushR * 1.02;
+          pts.push({ x: bx0 + sgn * Math.cos(ang) * rad * 1.05 + (side ? 1 : -1) * 0, y: by0 - Math.sin(ang) * rad * .85, k: q2 });
+        }
+        pts.sort(function (u, v2) { return u.y - v2.y; });
+        for (var q3 = 0; q3 < pts.length; q3++) {
+          var f = pts[q3], bud = hash(f.k + side * 100, 603) < .3;
+          var dd = (bud ? 3 : 5.2) + hash(f.k + side * 100, 604) * (bud ? 1.6 : 3.6);
+          var sw2 = sway * (1 - (by0 - f.y) / (bushR * 1.4)) * .6;
+          octx.globalAlpha = 1;
+          octx.save(); octx.translate(f.x + sw2, f.y); octx.rotate(hash(f.k, 605) * PI2);
+          octx.drawImage(FS[(f.k + side) % FS.length], -dd / 2, -dd / 2, dd, dd);
           octx.restore();
         }
       }
@@ -805,7 +848,7 @@
     var idx = isHome ? HOME_PATHS.indexOf(key) : -1;
     var dur = isHome && idx >= 0 ? 3000 : isHome ? 1100 : 1000;
     walking = { i: idx, key: key, href: href, t0: performance.now(), dur: dur };
-    var fadeAt = isHome && idx >= 0 ? dur * .66 : dur * .4;
+    var fadeAt = isHome && idx >= 0 ? dur * .58 : dur * .4;
     setTimeout(function () { root.setAttribute("data-leave", ""); }, fadeAt);
     setTimeout(function () { go(href); }, dur + 40);
     if (engine) engine.resetHover();
