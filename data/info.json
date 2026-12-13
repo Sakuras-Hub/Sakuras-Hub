@@ -57621,6 +57621,71 @@
     "countries": []
   },
   {
+    "rank": 1891,
+    "name": "Koakuma",
+    "url": "https://koakuma.moe",
+    "slug": "koakuma",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
+    "rank": 1892,
+    "name": "Lagoon Scans",
+    "url": "https://lagoonscans.net",
+    "slug": "lagoonscans2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1893,
+    "name": "LumosKomik",
+    "url": "https://01.lumosgg.top",
+    "slug": "lumoskomik2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1894,
+    "name": "Manga Starz",
+    "url": "https://starzmanga.org",
+    "slug": "mangastarz2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1895,
+    "name": "مانجا ليك",
+    "url": "https://mangaleknet.com",
+    "slug": "site-a0f59ccf10",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -70750,6 +70815,49 @@
     "name": "hdhub4u",
     "url": "https://new18.hdhub4u.cl/",
     "slug": "hdhub4u2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 529,
+    "name": "Chillnight",
+    "url": "https://chillnight.cc/",
+    "slug": "chillnight",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 530,
+    "name": "DramaCafe",
+    "url": "https://ddramacafe-tv.rest/",
+    "slug": "dramacafe2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 531,
+    "name": "MovieRulz",
+    "url": "https://www.5movierulz.mortgage/",
+    "slug": "movierulz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
     "pricing": "free*",
