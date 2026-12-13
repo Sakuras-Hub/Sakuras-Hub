@@ -451,15 +451,7 @@
       // more along the trunk, and low hedges beside each branch
       var bushMax = LITE ? 16 : 34;
       function addBush(x, z, seed, R) { if (BUSHES.length < bushMax && roadDist(x, z) > CLEAR * .62) BUSHES.push({ x: x, z: z, i: 900 + seed * 7, R: R }); }
-      for (var bz2 = 0; bz2 < 5; bz2++) for (var bs = -1; bs <= 1; bs += 2) addBush(bs * (2.05 + hash(bz2 * 2 + (bs > 0), 701) * .5), 2.9 + bz2 * 2.5 + (bs > 0 ? .8 : 0), bz2 * 2 + (bs > 0), .8 + hash(bz2 + bs, 702) * .25);
-      for (var r3 = 0; r3 < 6; r3++) {
-        var cx3 = Math.sin(ANG[r3]), cz3 = Math.cos(ANG[r3]);
-        for (var m3 = 0; m3 < 2; m3++) for (var sd4 = -1; sd4 <= 1; sd4 += 2) {
-          if (hash(r3 * 9 + m3 * 2 + (sd4 > 0), 711) < .35) continue;
-          var d3 = 3.6 + m3 * 3.2 + hash(r3 + m3 * 8, 712) * 1.2, o3 = CLEAR * .8 + hash(r3 * 5 + m3, 713) * .5;
-          addBush(cx3 * d3 - cz3 * sd4 * o3, F + cz3 * d3 + cx3 * sd4 * o3, 40 + r3 * 6 + m3 * 2 + (sd4 > 0), .75 + hash(r3 + m3, 714) * .3);
-        }
-      }
+      for (var bz2 = 0; bz2 < 2; bz2++) for (var bs = -1; bs <= 1; bs += 2) addBush(bs * (3.1 + hash(bz2 * 2 + (bs > 0), 701) * .5), 2.4 + bz2 * 1.5 + (bs > 0 ? .5 : 0), bz2 * 2 + (bs > 0), .7 + hash(bz2 + bs, 702) * .15);
     }
 
     function bush(i, X, z, a, t, R) {
@@ -566,7 +558,13 @@
           octx.globalAlpha = clamp((22 - z) / 10, 0, 1); octx.beginPath(); octx.moveTo(a0[0], a0[1]); octx.lineTo(a1[0], a0[1]); octx.moveTo(b[0], b[1]); octx.lineTo(c[0], c[1]); octx.stroke();
         }
         octx.globalAlpha = 1;
-        for (var i4 = 0; i4 < 9; i4++) for (var s4 = -1; s4 <= 1; s4 += 2) items.push({ z: mod(i4 * 5.6 + (s4 > 0 ? 2.5 : 0) - cam, 50) + .55, f: "b", vx: s4 * (2.1 + hash(i4 * 2 + (s4 > 0), 721) * .7), i: 950 + i4 * 2 + (s4 > 0), R: .8 + hash(i4 + s4, 722) * .25 });
+        var gzs = [0, 1, 2].map(function (kk) { return mod(kk * 14 - cam, 42) + .55; });
+        for (var i4 = 0; i4 < 9; i4++) for (var s4 = -1; s4 <= 1; s4 += 2) {
+          var bzv = mod(i4 * 5.6 + (s4 > 0 ? 2.5 : 0) - cam, 50) + .55;
+          var bfade = 1; gzs.forEach(function (gz) { bfade = Math.min(bfade, smooth((Math.abs(bzv - gz) - 3.5) / 3)); });   // fade out near any gate so none is ever covered
+          if (bfade < .02) continue;
+          items.push({ z: bzv, fade: bfade, f: "b", vx: s4 * (2.1 + hash(i4 * 2 + (s4 > 0), 721) * .7), i: 950 + i4 * 2 + (s4 > 0), R: .8 + hash(i4 + s4, 722) * .25 });
+        }
         for (var k3 = 0; k3 < 3; k3++) items.push({ z: mod(k3 * 14 - cam, 42) + .55, f: "g", vx: 0, T: th, lit: .35 });
         for (var i3 = 0; i3 < 16; i3++) for (var s3 = -1; s3 <= 1; s3 += 2) items.push({ z: mod(i3 * 3 - cam + (s3 > 0 ? 1.4 : 0), 48) + .45, f: "l", vx: 0, i: i3 * 2 + (s3 > 0), s: s3 });
       }
@@ -607,7 +605,7 @@
 
           if (home) { var g0 = P(-3.1, -2.45, it.z), g1 = P(3.1, 1.25, it.z); HITG[it.i] = [g0[0], g0[1], g1[0], g1[1]]; }
           FK = 1;
-        } else if (it.f === "b") bush(it.i, 0, it.z, al * clamp((it.z - .9) / 1.4, 0, 1), t, it.R);
+        } else if (it.f === "b") bush(it.i, 0, it.z, al * clamp((it.z - .9) / 1.4, 0, 1) * (it.fade == null ? 1 : it.fade), t, it.R);
         else if (it.f === "l") tree(it.i, it.s, it.z, al, t, { lane: true });
         else tree(it.i, it.s, it.z, al, t, { x0: 0 });
         OX = 0; SCL = 1;
