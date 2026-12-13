@@ -46,16 +46,18 @@
   var NIGHT = {
     day: false, paper: [6, 6, 13], fog: [50, 24, 70],
     sky: ["#05050c", "#1a0b2b"], ground: ["#5a2c66", "#34194a", "#0d0716"], stone: [128, 98, 164], lane: ["#54406e", "#2a1d3e"], seam: "rgba(8,4,18,.6)",
-    pinks: [[255, 196, 220], [247, 150, 190], [236, 118, 170], [255, 222, 235], [214, 98, 152]],
-    blooms: [[255, 228, 240], [255, 190, 220], [250, 150, 195], [255, 246, 250], [235, 120, 175]],
+    pinks: [[255, 183, 197], [255, 158, 196], [255, 95, 175], [255, 209, 220], [214, 80, 150]],
+    blooms: [[170, 134, 144], [164, 120, 136], [160, 104, 132], [176, 150, 160], [160, 62, 112]],
+    petalSite: [[255, 209, 220], [255, 183, 197], [255, 158, 196], [255, 95, 175]], eyeSite: [185, 140, 255],
     bloomShade: [28, 6, 28], bloomEye: [52, 10, 40], canopy: [92, 34, 92], trunk: [48, 20, 36], twig: [34, 14, 28],
     falling: ["#ffd0e2", "#fff0f6"]
   };
   var DAY = {
     day: true, paper: [241, 236, 246], fog: [226, 214, 238],
     sky: ["#a9c2ee", "#d9d0f0"], ground: ["#c3a6cf", "#dccbe2", "#f1ecf6"], stone: [146, 116, 172], lane: ["#bba3cd", "#977eb2"], seam: "rgba(84,56,112,.55)",
-    pinks: [[244, 146, 188], [232, 104, 158], [212, 72, 136], [250, 180, 210], [188, 60, 120]],
-    blooms: [[255, 186, 216], [244, 134, 182], [226, 92, 152], [255, 214, 232], [204, 68, 132]],
+    pinks: [[240, 140, 182], [224, 80, 143], [208, 31, 122], [250, 180, 210], [168, 17, 95]],
+    blooms: [[255, 186, 216], [240, 120, 170], [224, 80, 143], [255, 214, 232], [208, 31, 122]],
+    petalSite: [[255, 170, 205], [240, 120, 170], [224, 80, 143], [208, 31, 122]], eyeSite: [155, 63, 208],
     bloomShade: [190, 84, 136], bloomEye: [146, 32, 92], canopy: [192, 84, 142], trunk: [96, 56, 70], twig: [110, 70, 90],
     falling: ["#e0679c", "#cc3f80"]
   };
@@ -128,6 +130,51 @@
       var k = Math.pow(clamp(z * FK / 30, 0, 1), .85);
       return "rgb(" + (c[0] + (C.fog[0] - c[0]) * k | 0) + "," + (c[1] + (C.fog[1] - c[1]) * k | 0) + "," + (c[2] + (C.fog[2] - c[2]) * k | 0) + ")";
     };
+
+    /* --- detailed blossom sprites for the falling blossoms (rebuilt when the theme changes) --- */
+    var BLOSSOMS = null, BLOSSOMS_DAY = null;
+    function blossomSprites() {
+      if (BLOSSOMS && BLOSSOMS_DAY === C.day) return BLOSSOMS;
+      var DK = C.day ? 1 : .62;   // the night glyph shader brightens x1.7; pre-dim so the site pinks survive instead of clipping to white
+      var rgb = function (c, k) { return "rgb(" + (c[0] * k * DK | 0) + "," + (c[1] * k * DK | 0) + "," + (c[2] * k * DK | 0) + ")"; };
+      var PS = C.petalSite, out = [], N = 96;
+      for (var v = 0; v < 8; v++) {
+        var cv2 = doc.createElement("canvas"); cv2.width = cv2.height = N;
+        var g = cv2.getContext("2d"); g.translate(N / 2, N / 2); g.rotate(v * .37);
+        var flower = v % 4 !== 3, R = N * (flower ? .47 : .3);
+        var base = PS[v % PS.length], tipc = PS[(v + 2) % PS.length];
+        var n = flower ? 5 : 1, len = R, wide = len * (flower ? .62 : .5);
+        if (!flower) g.translate(0, len * .5);
+        for (var k = 0; k < n; k++) {
+          g.beginPath(); g.moveTo(0, 0);
+          g.bezierCurveTo(-wide * 1.05, -len * .22, -wide * 1.1, -len * .8, -wide * .3, -len);
+          g.lineTo(0, -len * .84); g.lineTo(wide * .3, -len);
+          g.bezierCurveTo(wide * 1.1, -len * .8, wide * 1.05, -len * .22, 0, 0);
+          var gr = g.createRadialGradient(0, -len * .05, 0, 0, -len * .55, len * .75);
+          gr.addColorStop(0, rgb(base, .5)); gr.addColorStop(.3, rgb(base, 1)); gr.addColorStop(1, rgb(tipc, 1));
+          g.fillStyle = gr; g.fill();
+          g.lineWidth = 1.4; g.strokeStyle = rgb(base, C.day ? .6 : .75); g.stroke();
+          g.lineWidth = 1.1; g.strokeStyle = rgb(base, .5); g.globalAlpha = .65;
+          g.beginPath(); g.moveTo(0, -len * .1); g.lineTo(0, -len * .72);
+          g.moveTo(0, -len * .15); g.quadraticCurveTo(-wide * .45, -len * .4, -wide * .5, -len * .7);
+          g.moveTo(0, -len * .15); g.quadraticCurveTo(wide * .45, -len * .4, wide * .5, -len * .7); g.stroke();
+          g.globalAlpha = 1;
+          if (flower) g.rotate(PI2 / 5);
+        }
+        if (flower) {
+          g.fillStyle = rgb(base, .4); g.beginPath(); g.arc(0, 0, R * .2, 0, PI2); g.fill();
+          g.strokeStyle = g.fillStyle = rgb(C.eyeSite, 1); g.lineWidth = 1.3;
+          for (var q = 0; q < 9; q++) {
+            var an = q / 9 * PI2 + .2, sr = R * (.32 + hash(q + v, 406) * .14);
+            g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(an) * sr, Math.sin(an) * sr); g.stroke();
+            g.beginPath(); g.arc(Math.cos(an) * sr, Math.sin(an) * sr, R * .06, 0, PI2); g.fill();
+          }
+        }
+        out.push(cv2);
+      }
+      BLOSSOMS = out; BLOSSOMS_DAY = C.day;
+      return out;
+    }
     var P = function (X, Y, z) { return [cx + (OX + X * SCL - camX) * S / z, cy + (1.2 + (Y - 1.2) * SCL - camY) * S / z]; };
 
     var petals = Array.from({ length: 260 }, function (_, i) { return { x: (hash(i, 1) - .5) * 14, y: -3.8 + hash(i, 2) * 5, z: hash(i, 3) * 26, ph: hash(i, 4) * 6.28, v: .004 + hash(i, 8) * .006 }; });
@@ -522,18 +569,23 @@
         OX = 0; SCL = 1;
       }
 
-      // falling petals
+      // falling cherry blossoms: many small detailed flowers and petals spread through the whole scene (pre-rendered sprites)
+      var FS = blossomSprites();
       for (var pass = 0; pass < 2; pass++) {
         var near = pass === 1;
-        octx.beginPath(); octx.strokeStyle = C.falling[near ? 1 : 0]; octx.lineWidth = near ? 1.6 : .8; octx.globalAlpha = .95;
         for (var r = 0; r < petals.length; r++) {
           var pt = petals[r];
           if (!near) { pt.y += pt.v * dts; pt.x += Math.sin(t * .8 + pt.ph) * .003 * dts; if (pt.y > 1.2) pt.y = -3.8; }
           var zz2 = mod(pt.z - cam, 26) + .5; if ((zz2 < 5) !== near) continue;
-          var pl2 = P(pt.x, pt.y, zz2), l = Math.max(.9, .1 * S / zz2);
-          octx.moveTo(pl2[0], pl2[1]); octx.lineTo(pl2[0] - l * .5, pl2[1] - l);
+          var pl2 = P(pt.x, pt.y, zz2);
+          var d = clamp(.3 * S / zz2, 3.6, 10);                       // blossom width in cells: small, like the old petals
+          var spr = FS[r % FS.length];
+          octx.globalAlpha = clamp((30 - zz2) / 10, 0, 1) * .95;
+          octx.save(); octx.translate(pl2[0], pl2[1]); octx.rotate(pt.ph + t * (.3 + (r % 5) * .12) * (r % 2 ? 1 : -1));
+          octx.scale(1, .6 + .4 * Math.abs(Math.cos(t * .9 + pt.ph * 3)));
+          octx.drawImage(spr, -d / 2, -d / 2, d, d);
+          octx.restore();
         }
-        octx.stroke();
       }
       octx.globalAlpha = 1;
     }
