@@ -384,8 +384,9 @@
 
     var HITR = [], HITG = [];            // on-screen shapes of each road and gate (cell units), for pointer hits
     var FIELD = [];                      // free-standing blossom trees on the home field
+    var BUSHES = [];                     // blossom bushes standing in the home field (world space, like the trees)
     function buildField() {
-      FIELD = [];
+      FIELD = []; BUSHES = [];
       var edge = Math.max(Math.abs(ANG[0]), Math.abs(ANG[5]), solo ? .2 : 0);
       // free-standing trees well off to the sides of the roads
       for (var n = 0, tries = 0; n < 8 && tries < 600; tries++) {
@@ -446,6 +447,41 @@
           }
         }
       }
+      // blossom bushes: a pair framing the start of the trunk road (bottom corners at first, then they slide past as you walk),
+      // more along the trunk, and low hedges beside each branch
+      var bushMax = LITE ? 16 : 34;
+      function addBush(x, z, seed, R) { if (BUSHES.length < bushMax && roadDist(x, z) > CLEAR * .62) BUSHES.push({ x: x, z: z, i: 900 + seed * 7, R: R }); }
+      for (var bz2 = 0; bz2 < 5; bz2++) for (var bs = -1; bs <= 1; bs += 2) addBush(bs * (2.05 + hash(bz2 * 2 + (bs > 0), 701) * .5), 2.9 + bz2 * 2.5 + (bs > 0 ? .8 : 0), bz2 * 2 + (bs > 0), .8 + hash(bz2 + bs, 702) * .25);
+      for (var r3 = 0; r3 < 6; r3++) {
+        var cx3 = Math.sin(ANG[r3]), cz3 = Math.cos(ANG[r3]);
+        for (var m3 = 0; m3 < 2; m3++) for (var sd4 = -1; sd4 <= 1; sd4 += 2) {
+          if (hash(r3 * 9 + m3 * 2 + (sd4 > 0), 711) < .35) continue;
+          var d3 = 3.6 + m3 * 3.2 + hash(r3 + m3 * 8, 712) * 1.2, o3 = CLEAR * .8 + hash(r3 * 5 + m3, 713) * .5;
+          addBush(cx3 * d3 - cz3 * sd4 * o3, F + cz3 * d3 + cx3 * sd4 * o3, 40 + r3 * 6 + m3 * 2 + (sd4 > 0), .75 + hash(r3 + m3, 714) * .3);
+        }
+      }
+    }
+
+    function bush(i, X, z, a, t, R) {
+      var gy = 1.2, c0 = P(X, gy - R * .28, z), rx = R * 1.25 * S / z, ry = R * .8 * S / z;
+      var dk = C.day ? .84 : 1.0, lt = C.day ? 1.08 : 1.7;
+      var gm = octx.createRadialGradient(c0[0], c0[1] - ry * .35, ry * .1, c0[0], c0[1], Math.max(rx, ry));
+      var mc = C.day ? C.blooms[2] : C.canopy;
+      gm.addColorStop(0, mix(mc.map(function (v) { return v * (C.day ? 1.0 : lt); }), z));
+      gm.addColorStop(.8, mix(mc.map(function (v) { return v * (C.day ? .9 : 1.05); }), z));
+      gm.addColorStop(1, mix(mc.map(function (v) { return v * (C.day ? .75 : .6); }), z));
+      octx.globalAlpha = a; octx.fillStyle = gm;
+      octx.beginPath(); octx.ellipse(c0[0], c0[1], rx, ry, 0, Math.PI, PI2); octx.ellipse(c0[0], c0[1], rx, ry * .18, 0, 0, Math.PI); octx.closePath(); octx.fill();
+      var FSP = blossomSprites(), n = z > 22 ? 14 : z > 12 ? 30 : 56;
+      octx.globalAlpha = a * (1 - .45 * clamp(z / 30, 0, 1));
+      for (var k = 0; k < n; k++) {
+        var ang = hash(i + k, 801) * Math.PI, rad = Math.sqrt(hash(i + k, 802)) * R;
+        var fp = P(X + Math.cos(ang) * rad * 1.15 + Math.sin(t * .5 + i) * .02, gy - R * .22 - Math.sin(ang) * rad * .78, z);
+        var bud = hash(i + k, 803) < .25, dd = clamp((bud ? .2 : .4) * (.8 + hash(i + k, 804) * .6) * S / z, 1.6, 9);
+        octx.save(); octx.translate(fp[0], fp[1]); octx.rotate(hash(i + k, 805) * PI2);
+        octx.drawImage(FSP[(i + k) % FSP.length], -dd / 2, -dd / 2, dd, dd); octx.restore();
+      }
+      octx.globalAlpha = 1;
     }
 
     function scene(t, now) {
@@ -514,6 +550,10 @@
           var fl = FIELD[j], vf = V(fl.x, fl.z);
           items.push({ z: vf[1], f: "t", vx: vf[0], i: fl.i, s: fl.s, x0: 0 });
         }
+        for (var jb = 0; jb < BUSHES.length; jb++) {
+          var bb = BUSHES[jb], vb = V(bb.x, bb.z);
+          items.push({ z: vb[1], f: "b", vx: vb[0], i: bb.i, R: bb.R });
+        }
       } else {
         var pw = 1.4;
         g = octx.createLinearGradient(0, cy, 0, VH);
@@ -526,6 +566,7 @@
           octx.globalAlpha = clamp((22 - z) / 10, 0, 1); octx.beginPath(); octx.moveTo(a0[0], a0[1]); octx.lineTo(a1[0], a0[1]); octx.moveTo(b[0], b[1]); octx.lineTo(c[0], c[1]); octx.stroke();
         }
         octx.globalAlpha = 1;
+        for (var i4 = 0; i4 < 9; i4++) for (var s4 = -1; s4 <= 1; s4 += 2) items.push({ z: mod(i4 * 5.6 + (s4 > 0 ? 2.5 : 0) - cam, 50) + .55, f: "b", vx: s4 * (2.1 + hash(i4 * 2 + (s4 > 0), 721) * .7), i: 950 + i4 * 2 + (s4 > 0), R: .8 + hash(i4 + s4, 722) * .25 });
         for (var k3 = 0; k3 < 3; k3++) items.push({ z: mod(k3 * 14 - cam, 42) + .55, f: "g", vx: 0, T: th, lit: .35 });
         for (var i3 = 0; i3 < 16; i3++) for (var s3 = -1; s3 <= 1; s3 += 2) items.push({ z: mod(i3 * 3 - cam + (s3 > 0 ? 1.4 : 0), 48) + .45, f: "l", vx: 0, i: i3 * 2 + (s3 > 0), s: s3 });
       }
@@ -566,7 +607,8 @@
 
           if (home) { var g0 = P(-3.1, -2.45, it.z), g1 = P(3.1, 1.25, it.z); HITG[it.i] = [g0[0], g0[1], g1[0], g1[1]]; }
           FK = 1;
-        } else if (it.f === "l") tree(it.i, it.s, it.z, al, t, { lane: true });
+        } else if (it.f === "b") bush(it.i, 0, it.z, al * clamp((it.z - .9) / 1.4, 0, 1), t, it.R);
+        else if (it.f === "l") tree(it.i, it.s, it.z, al, t, { lane: true });
         else tree(it.i, it.s, it.z, al, t, { x0: 0 });
         OX = 0; SCL = 1;
       }
@@ -598,38 +640,6 @@
       }
       octx.globalAlpha = 1;
 
-      // blossom bushes in the bottom corners (foreground): a leafy mound covered in the same detailed flowers
-      var bushR = Math.min(VH * .36, cols * .3) * (isHome ? 1 : .72);
-      for (var side = 0; side < 2; side++) {
-        var bx0 = side ? cols * 1.0 : 0, by0 = VH * 1.06, sgn = side ? -1 : 1;
-        var sway = Math.sin(t * .5 + side * 2) * .35;
-        // mound: stacked soft ellipses, darker low, lighter on top
-        for (var m = 0; m < 7; m++) {
-          var mx = bx0 + sgn * (m % 4 - .6) * bushR * .34, my = by0 - (m % 3) * bushR * .16, mrad = bushR * (.62 - (m % 3) * .1);
-          var gm = octx.createRadialGradient(mx, my - mrad * .25, mrad * .1, mx, my, mrad);
-          gm.addColorStop(0, "rgb(" + C.canopy.map(function (v) { return v * (C.day ? .86 : 1.7) | 0; }) + ")");
-          gm.addColorStop(.75, "rgb(" + C.canopy.map(function (v) { return v * (C.day ? .64 : 1.05) | 0; }) + ")");
-          gm.addColorStop(1, "rgba(" + C.canopy.map(function (v) { return v * .5 | 0; }) + ",0)");
-          octx.globalAlpha = 1; octx.fillStyle = gm;
-          octx.beginPath(); octx.ellipse(mx, my, mrad * 1.05, mrad * .85, 0, 0, PI2); octx.fill();
-        }
-        // flowers + buds, back (high) to front (low)
-        var pts = [];
-        for (var q2 = 0; q2 < 120; q2++) {
-          var ang = hash(q2 + side * 100, 601) * Math.PI, rad = Math.sqrt(hash(q2 + side * 100, 602)) * bushR * 1.02;
-          pts.push({ x: bx0 + sgn * Math.cos(ang) * rad * 1.05 + (side ? 1 : -1) * 0, y: by0 - Math.sin(ang) * rad * .85, k: q2 });
-        }
-        pts.sort(function (u, v2) { return u.y - v2.y; });
-        for (var q3 = 0; q3 < pts.length; q3++) {
-          var f = pts[q3], bud = hash(f.k + side * 100, 603) < .3;
-          var dd = (bud ? 3 : 5.2) + hash(f.k + side * 100, 604) * (bud ? 1.6 : 3.6);
-          var sw2 = sway * (1 - (by0 - f.y) / (bushR * 1.4)) * .6;
-          octx.globalAlpha = 1;
-          octx.save(); octx.translate(f.x + sw2, f.y); octx.rotate(hash(f.k, 605) * PI2);
-          octx.drawImage(FS[(f.k + side) % FS.length], -dd / 2, -dd / 2, dd, dd);
-          octx.restore();
-        }
-      }
       octx.globalAlpha = 1;
     }
 
