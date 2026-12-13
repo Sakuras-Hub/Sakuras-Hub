@@ -114,7 +114,7 @@
 
     var RAMP = " .,:;+*oxO%#&";
     var C = isDark() ? NIGHT : DAY;
-    var CELL_PX = 3.8, MAX_CELLS = 140000;
+    var CELL_PX = 4, MAX_CELLS = 180000;
     var W, H, dpr, cw, ch, cols, rows, VH, S, cx, cy, noise, SS = 1;
     var quality = 1, running = false, GL = null;
     var OX = 0, SCL = 1, camX = 0, camY = 0;
@@ -189,9 +189,10 @@
     function resize() {
       W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr;
-      cw = clamp(W / 320, 3, CELL_PX) * quality; ch = cw * 1.85;
+      cw = clamp(W / 320, 3, CELL_PX) * quality;
+      cw = Math.round(cw * dpr) / dpr; ch = Math.round(cw * 1.85 * dpr) / dpr;   // whole screen pixels keep characters crisp
       cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
-      while (cols * rows > MAX_CELLS) { cw *= 1.08; ch = cw * 1.85; cols = Math.ceil(W / cw); rows = Math.ceil(H / ch); }
+      while (cols * rows > MAX_CELLS) { cw += 1 / dpr; ch = Math.round(cw * 1.85 * dpr) / dpr; cols = Math.ceil(W / cw); rows = Math.ceil(H / ch); }
       SS = GL ? 2 : 1; off.width = cols * SS; off.height = rows * SS;
       VH = rows * ch / cw;
       var portrait = W / H < .8;
@@ -506,9 +507,9 @@
         if (al <= 0) continue;
         OX = it.vx; SCL = 1;
         if (isG) {
-          if (home) SCL = lerp(.42, .9, smooth(it.lit));
-          FK = home ? (C.day ? .1 : .4) : (C.day ? .5 : 1);
-          gate(it.z, al, t, it.T, home ? Math.max(it.lit, .3) : it.lit);
+          if (home) SCL = lerp(.6, .95, smooth(it.lit));
+          FK = home ? (C.day ? .05 : .1) : (C.day ? .5 : 1);
+          gate(it.z, al, t, it.T, home ? Math.max(it.lit, .9) : it.lit);
           if (home) { var g0 = P(-3.1, -2.45, it.z), g1 = P(3.1, 1.25, it.z); HITG[it.i] = [g0[0], g0[1], g1[0], g1[1]]; }
           FK = 1;
         } else if (it.f === "l") tree(it.i, it.s, it.z, al, t, { lane: true });
@@ -545,8 +546,8 @@
         " if(cell.x>=uCells.x||cell.y>=uCells.y){gl_FragColor=vec4(bg,1.);return;}\n" +
         " vec3 c=texture2D(uSrc,(cell+.5)/uCells).rgb*255.; float nz=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);\n" +
         " float lum=.3*c.r+.59*c.g+.11*c.b; float l=mix(lum,max(0.,236.-lum),uDay)*(.9+.2*nz); if(l<12.){gl_FragColor=vec4(mix(bg,c/255.,.76*uDay),1.);return;}\n" +
-        " float idx=min(uN-1.,2.+floor(pow(l/256.,.7)*(uN-2.))); vec3 col=mix(min(c*1.4+vec3(8.,4.,8.),255.),c*.74,uDay)/255.; bg=mix(bg,c/255.,.76*uDay);\n" +
-        " vec2 f=clamp(fract(p),vec2(.03,.02),vec2(.97,.98)); float a=texture2D(uAtlas,vec2((idx+f.x)/uN,f.y)).a; gl_FragColor=vec4(mix(bg,col,a),1.); }");
+        " float idx=min(uN-1.,2.+floor(pow(l/256.,.7)*(uN-2.))); vec3 col=mix(min(c*1.7+vec3(10.,6.,10.),255.),c*.74,uDay)/255.; bg=mix(bg,c/255.,.76*uDay);\n" +
+        " vec2 f=clamp(fract(p),vec2(.03,.02),vec2(.97,.98)); float a=texture2D(uAtlas,vec2((idx+f.x)/uN,f.y)).a; a=smoothstep(.15,.7,a); gl_FragColor=vec4(mix(bg,col,a),1.); }");
       var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);

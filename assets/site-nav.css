@@ -380,7 +380,7 @@ html:not([data-theme="light"]) body :is(h1, h2) { filter: drop-shadow(0 2px 8px 
 
 /* Dim the middle of the path, where the text sits; the sides and gates stay bright. */
 .sp-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 58% 75% at 50% 42%, rgba(6, 6, 13, 0.62), rgba(6, 6, 13, 0) 100%); }
+  background: radial-gradient(ellipse 58% 75% at 50% 42%, rgba(6, 6, 13, 0.4), rgba(6, 6, 13, 0) 100%); }
 html[data-theme="light"] .sp-wrap::after {
   background: radial-gradient(ellipse 58% 75% at 50% 42%, rgba(247, 245, 251, 0.6), rgba(247, 245, 251, 0) 100%); }
 
