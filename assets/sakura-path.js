@@ -856,9 +856,11 @@
     var idx = isHome ? HOME_PATHS.indexOf(key) : -1;
     var dur = isHome && idx >= 0 ? 3000 : isHome ? 1100 : 1000;
     walking = { i: idx, key: key, href: href, t0: performance.now(), dur: dur };
-    var fadeAt = isHome && idx >= 0 ? dur * .58 : dur * .4;
+    var fadeAt = isHome && idx >= 0 ? dur * .66 : dur * .4;   // as in the original: keep the blank moment between pages short
     setTimeout(function () { root.setAttribute("data-leave", ""); }, fadeAt);
     setTimeout(function () { go(href); }, dur + 40);
+    // safety net: if the next page never opens (blocked, offline, slow), never leave the visitor on a blank screen
+    setTimeout(function () { root.removeAttribute("data-leave"); root.removeAttribute("data-arrive"); walking = null; if (engine) engine.resetHover(); }, dur + 4500);
     if (engine) engine.resetHover();
     if (idx >= 0 && engine) engine.hover(idx, true);
   }
