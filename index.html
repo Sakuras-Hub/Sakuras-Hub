@@ -565,6 +565,7 @@
         opacity: 0.85;
         pointer-events: none;
       }
+      @media (max-width: 699px) { .page::before { height: 210px; } }   /* keep the dark glow off the gate */
       .page .name { font-size: clamp(2.3rem, 8vw, 3.2rem); }
       .page .bio { margin-top: 4px; font-size: 1.1rem; font-weight: 500; }
       .pills { margin-top: 20px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }

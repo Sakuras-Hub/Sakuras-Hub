@@ -186,8 +186,9 @@
     /* --- layout --- */
     var F = 3.8, BL = 13;                 // fork distance, branch length (home)
     var ANG = [0, 0, 0, 0, 0, 0];
+    var solo = false;                     // phones get one straight path with one gate
     function resize() {
-      W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 2);
+      W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 3);   // 3x phone screens stay sharp
       cv.width = W * dpr; cv.height = H * dpr;
       cw = clamp(W / 320, 3, CELL_PX) * quality;
       cw = Math.round(cw * dpr) / dpr; ch = Math.round(cw * 1.85 * dpr) / dpr;   // whole screen pixels keep characters crisp
@@ -199,7 +200,11 @@
       S = portrait ? cols * 1.75 : Math.min(VH * .85, cols * 1.35);
       cx = cols / 2; cy = VH * (isHome ? .46 : portrait ? .5 : .52);
       var k = clamp(Math.atan(.56 * cols / S), .12, .85);   // how far the outer paths swing out (bigger = more spread)
-      ANG = [-1, -.64, -.22, .22, .64, 1].map(function (f) { return f * k; });
+      var wasSolo = solo;
+      solo = isHome && (W < 700 || (H < 500 && W < 1000));
+      ANG = [-1, -.64, -.22, .22, .64, 1].map(function (f) { return solo ? 0 : f * k; });
+      HITR.length = 0; HITG.length = 0;
+      if (FIELD.length && solo !== wasSolo) buildField();   // phone rotated or window resized
       noise = new Float32Array(cols * rows).map(function (_, i) { return hash(i, 77); });
       if (GL) { GL.size(); GL.atlas(); }
     }
@@ -334,7 +339,7 @@
     var FIELD = [];                      // free-standing blossom trees on the home field
     function buildField() {
       FIELD = [];
-      var edge = Math.max(Math.abs(ANG[0]), Math.abs(ANG[5]));
+      var edge = Math.max(Math.abs(ANG[0]), Math.abs(ANG[5]), solo ? .2 : 0);
       // free-standing trees well off to the sides of the roads
       for (var n = 0, tries = 0; n < 8 && tries < 600; tries++) {
         var d = 8 + hash(tries, 301) * 16, side = hash(tries, 304) < .5 ? -1 : 1;
@@ -443,14 +448,14 @@
       var items = [];
       if (home) {
         // roads: trunk from the viewer to the fork, then one branch per page
-        var sel = walking && walking.i >= 0 ? walking.i : -1;
+        var sel = walking && walking.i >= 0 ? (solo ? 0 : walking.i) : -1;
         for (var i = 0; i < 6; i++) hv[i] += (hvT[i] - hv[i]) * (1 - Math.pow(.82, dts));
         ribbon(0, -3, 0, F, 2.2, C.stone, 1);
         // plaza at the fork
         var pl = [];
         for (var k = 0; k < 20; k++) { var an = k / 20 * PI2, v = V(Math.cos(an) * 1.35, F + Math.sin(an) * 1.35); pl.push(P(v[0], 1.2, Math.max(.3, v[1]))); }
         poly(pl, C.stone, Math.max(.5, V(0, F)[1]) * .5, 1);
-        for (var i2 = 0; i2 < 6; i2++) {
+        for (var i2 = 0; i2 < (solo ? 1 : 6); i2++) {
           var T = themeFor(HOME_PATHS[i2]), dx = Math.sin(ANG[i2]), dz = Math.cos(ANG[i2]);
           var lit = Math.max(hv[i2], sel === i2 ? 1 : 0);
           var col = lerpA(C.stone, T.g, .12 + .5 * lit).map(function (c) { return Math.min(255, c + 34 * lit); });
@@ -498,7 +503,7 @@
       octx.globalAlpha = 1;
 
       // far -> near
-      items.sort(function (a, b) { return b.z - a.z; });
+      items.sort(function (a, b) { return (solo && a.f === "g") - (solo && b.f === "g") || b.z - a.z; });   // phones: no tree may cover the one gate
       for (var n = 0; n < items.length; n++) {
         var it = items[n];
         if (it.z < .55) continue;
@@ -507,7 +512,7 @@
         if (al <= 0) continue;
         OX = it.vx; SCL = 1;
         if (isG) {
-          if (home) SCL = lerp(.6, .95, smooth(it.lit));
+          if (home) SCL = solo ? 1.3 : lerp(.6, .95, smooth(it.lit));
           FK = home ? (C.day ? .05 : .1) : (C.day ? .5 : 1);
           gate(it.z, al, t, it.T, home ? Math.max(it.lit, .9) : it.lit);
           if (home) { var g0 = P(-3.1, -2.45, it.z), g1 = P(3.1, 1.25, it.z); HITG[it.i] = [g0[0], g0[1], g1[0], g1[1]]; }

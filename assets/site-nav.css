@@ -286,7 +286,7 @@ body nav.top {
 }
 
 /* ---- Sakura path background ---------------------------------------------------- */
-.sp-wrap { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #06060d; opacity: .5; }
+.sp-wrap { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #06060d; opacity: 1; }
 .sp-wrap.sp-home { opacity: 1; }
 .sp-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sp-wrap::after { content: ""; position: absolute; inset: 0;
@@ -389,3 +389,7 @@ html[data-theme="light"] .sp-wrap::after {
 .site-nav .brand.site-nav-brand img,
 main img[src="assets/icon-192.png"],
 body img[src="assets/icon-192.png"][fetchpriority="high"] { display: none !important; }
+
+/* Inner pages show the background at full strength, so darken the middle a little more to keep text readable. */
+.sp-wrap:not(.sp-home)::after { background: radial-gradient(ellipse 62% 90% at 50% 40%, rgba(6, 6, 13, 0.62), rgba(6, 6, 13, 0) 100%); }
+html[data-theme="light"] .sp-wrap:not(.sp-home)::after { background: radial-gradient(ellipse 62% 90% at 50% 40%, rgba(247, 245, 251, 0.7), rgba(247, 245, 251, 0) 100%); }
