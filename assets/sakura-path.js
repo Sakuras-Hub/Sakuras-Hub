@@ -479,7 +479,7 @@
     function scene(t, now) {
       var home = isHome;
       var cam = trav;
-      camY += (Math.sin(cam * 4.2) * (walking ? .022 : .004) + Math.sin(now / 1000 * .45) * .02 - camY) * .2;
+      camY += ((walking ? Math.sin(cam * 4.2) * .022 : 0) - camY) * .2;
       octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, off.width, off.height);
       octx.setTransform(SS, 0, 0, SS * cw / ch, 0, 0); octx.globalAlpha = 1;
 
@@ -737,7 +737,7 @@
         if (walking) v += 6 * smooth((now - walking.t0) / walking.dur);
         trav += v * dt;
       }
-      camX += (Math.sin(tA * .22) * .15 - camX) * (1 - Math.pow(.97, dts));
+      camX += (0 - camX) * (1 - Math.pow(.97, dts));   // no idle side-to-side sway
       scene(tA, now);
       var k = 1 - Math.pow(.55, dts);
       // The blend above softens the ASCII shimmer while the scene is calm, but it smears everything once the camera

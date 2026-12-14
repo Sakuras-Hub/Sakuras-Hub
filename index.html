@@ -274,6 +274,18 @@
           0 2px 12px var(--name-shadow),
           0 0 24px var(--name-shadow);
       }
+      /* dark theme + ASCII path background only: a soft moon-glow pill behind the tagline */
+      html[data-bg="path"]:not([data-theme="light"]) .bio {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 1px 12px;
+        border-radius: 999px;
+        background: rgba(255, 205, 232, 0.8);
+        box-shadow: 0 0 14px 4px rgba(255, 205, 232, 0.35);
+        color: #171226;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
 
       /* links */
       .links {
