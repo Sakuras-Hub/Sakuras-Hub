@@ -1,5 +1,209 @@
 [
   {
+    "url": "https://animetsu.net/",
+    "name": "Animetsu",
+    "section": "Anime Streaming",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://kanae.to/",
+    "name": "Kanae",
+    "section": "Anime Streaming",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://topchineseanime.online/",
+    "name": "Top Chinese Anime",
+    "section": "Anime Streaming",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://anisub.tv/",
+    "name": "Anisub",
+    "section": "Asian Drama",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://xprime.su/",
+    "name": "XPrime",
+    "section": "Asian Drama",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/user/tsuna69",
+    "name": "**1r0n**",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://24hnovel.com/",
+    "name": "24hNovel",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://anime-sama.tv",
+    "name": "AnimeSama",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://www.comicshoplocator.com/",
+    "name": "Comic Shop Locator",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://comikuro.to/",
+    "name": "ComiKuro",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://cmro.travis-starnes.com/",
+    "name": "Complete Marvel Reading Order",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://doctruyen3qhub.co",
+    "name": "DocTruyen3Q",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://echomanga.net",
+    "name": "EchoManga",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://casvt.github.io/Kapowarr/",
+    "name": "Kapowarr",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://mangabuddy.com/home",
+    "name": "Manga Buddy",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://mangafox.la/",
+    "name": "Manga Fox",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://www.mangakakalot.fan/",
+    "name": "MangaKakalot",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://mangaskai.com",
+    "name": "Mangas Kaï",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://github.com/mylar3/mylar3",
+    "name": "Mylar3",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://rimucomics.com",
+    "name": "Rimu Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://kx.studio/Applications:Carla",
+    "name": "⁠Carla",
+    "section": "Misc Tools",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://movi47.site/",
+    "name": "Movi47",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://media.tung.download/",
+    "name": "TungTube",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://ambientmodern.com/",
+    "name": "Ambient Modern",
+    "section": "Music",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://github.com/spotbye/Flacora",
+    "name": "⁠Flacora",
+    "section": "Music",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://allnovel.org/",
+    "name": "All Novel",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/?f=0&c=3_1&q=CleanBookGuy",
+    "name": "CleanBookGuy",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/user/Ganba?f=0&c=3_1&q=",
+    "name": "Ganba",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/user/HowUnfortunate?f=0&c=3_1&q=",
+    "name": "HowUnfortunate",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BLuCaZ%5D%22",
+    "name": "LuCaZ",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5Bpzg%5D%22",
+    "name": "PZG",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://runo.ink/",
+    "name": "RUNO",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BStick%5D%22",
+    "name": "Stick",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
+    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BTroglodyte%5D%22",
+    "name": "Troglodyte",
+    "section": "Novel Reading",
+    "date": "2026-12-15"
+  },
+  {
     "url": "https://lagoonscans.net",
     "name": "Lagoon Scans",
     "section": "Manga Reading",
@@ -393,210 +597,6 @@
     "url": "https://comix.li/",
     "name": "Comix",
     "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://jkanime.net/",
-    "name": "jkanime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kagane.moe/",
-    "name": "Kagane",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kartoons.to/",
-    "name": "Kartoonsme",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://koianime.lol/",
-    "name": "KOIanime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kotoplay.to/",
-    "name": "KotoPlay",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://mightyavengers.net/",
-    "name": "Mighty Avengers",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.rareanimes.foo/",
-    "name": "RARE TOONS INDIA",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://reanime.cz/",
-    "name": "Re:ANIME",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://reanime.cz/home",
-    "name": "Re:ANIME",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://uncannyxmen.net/",
-    "name": "Uncanny X-Men",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://voiranime.cx/",
-    "name": "VoirAnime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anihq.cc/",
-    "name": "AniHQ",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anixo.live/",
-    "name": "AniXo",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://hinatatv.site/",
-    "name": "HinataTV",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anime.way2movies.vip/",
-    "name": "Way2Movies Anime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://danstore.kavangi.co.ke/",
-    "name": "DanStore",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://prowlarr.com/",
-    "name": "Prowlarr",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://smarttubeapp.github.io/",
-    "name": "SmartTube",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://down-master-speed.xyz/",
-    "name": "YouCine",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://aiostreams.org/",
-    "name": "AIOStreams",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://clipbox.mov/",
-    "name": "ClipsBoX",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://github.com/Dhairya3391/kari",
-    "name": "Kari",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kinohd.app/",
-    "name": "KinoHD",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://skystream.site/",
-    "name": "SkyStream",
-    "section": "Apps",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://dramahq.tv/",
-    "name": "DramaHQ",
-    "section": "Asian Drama",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kissasian.com.gr/",
-    "name": "KissAsian",
-    "section": "Asian Drama",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://myasiantv.com.bz/",
-    "name": "MyAsianTV",
-    "section": "Asian Drama",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://og.trakt.tv/",
-    "name": "Trakt",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://movieclip.co.uk/",
-    "name": "Movieclip",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://taizen.moe/",
-    "name": "Taizen",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://hdhub4u.fr/",
-    "name": "HDHub4u",
-    "section": "Download",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://psarips.is/",
-    "name": "PSArips",
-    "section": "Download",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://d3.downloadhub.tw/",
-    "name": "DownloadHub",
-    "section": "Download",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://autheris.app",
-    "name": "Autheris",
-    "section": "Essentials",
     "date": "2026-12-12"
   }
 ]
