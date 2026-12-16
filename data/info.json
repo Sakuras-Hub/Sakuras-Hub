@@ -33423,6 +33423,45 @@
     "countries": []
   },
   {
+    "rank": 185,
+    "name": "AuraSports",
+    "url": "https://aurasports.live/",
+    "slug": "aurasports2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 186,
+    "name": "DaddyLive",
+    "url": "https://dlstreams.pk/",
+    "slug": "daddylive",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 187,
+    "name": "TheTvApp",
+    "url": "https://new.thetvapp.plus/",
+    "slug": "thetvapp2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
     "url": "https://mangaball.net/",
     "name": "Mangaball",
     "section": "Manga Reading",
@@ -71016,6 +71055,49 @@
     ]
   },
   {
+    "rank": 543,
+    "name": "CinemaBZ",
+    "url": "https://pinoycinema.net/",
+    "slug": "cinemabz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 544,
+    "name": "MovieRulz",
+    "url": "https://www.5movierulz.organic/",
+    "slug": "movierulz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 545,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.meme/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -86006,6 +86088,19 @@
     "name": "Troglodyte",
     "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BTroglodyte%5D%22",
     "slug": "troglodyte",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 534,
+    "name": "ResearchGate",
+    "url": "https://www.researchgate.net/search",
+    "slug": "researchgate",
     "section": "Novel Reading",
     "category": "novel",
     "pricing": "free*",

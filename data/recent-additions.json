@@ -1,5 +1,47 @@
 [
   {
+    "url": "https://aurasports.live/",
+    "name": "AuraSports",
+    "section": "Live TV & Sports",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://dlstreams.pk/",
+    "name": "DaddyLive",
+    "section": "Live TV & Sports",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://new.thetvapp.plus/",
+    "name": "TheTvApp",
+    "section": "Live TV & Sports",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://pinoycinema.net/",
+    "name": "CinemaBZ",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.5movierulz.organic/",
+    "name": "MovieRulz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://streamingcommunityz.meme/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.researchgate.net/search",
+    "name": "ResearchGate",
+    "section": "Novel Reading",
+    "date": "2026-12-16"
+  },
+  {
     "url": "https://cinetaro.mov/",
     "name": "Cinetaro",
     "section": "Download",
@@ -555,48 +597,6 @@
     "url": "https://randomtranslator.com/",
     "name": "Random Translator",
     "section": "Novel Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://thenovel.net/",
-    "name": "TheNovel",
-    "section": "Novel Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://tomatomtl.com/",
-    "name": "TomatoMTL",
-    "section": "Novel Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://wetriedtls.com/",
-    "name": "We Tried TLs",
-    "section": "Novel Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://gachanime.gg/en/jeux",
-    "name": "Gachanime",
-    "section": "Quiz",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://koma.moe/",
-    "name": "Koma.moe",
-    "section": "Quiz",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://dubmorrow.com/",
-    "name": "DubMorrow",
-    "section": "Release Schedule",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://manga.party/guides/",
-    "name": "MangaParty Guides",
-    "section": "Wiki/Guides",
     "date": "2026-12-12"
   }
 ]
