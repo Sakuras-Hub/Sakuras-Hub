@@ -27508,6 +27508,19 @@
     "countries": []
   },
   {
+    "rank": 572,
+    "name": "Cinetaro",
+    "url": "https://cinetaro.mov/",
+    "slug": "cinetaro2",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "2of3 by Ente",
     "url": "https://2of3.ente.com",
@@ -33388,6 +33401,19 @@
     "name": "ScoreZone TV",
     "url": "https://scorezonetv.cv/",
     "slug": "scorezonetv",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 184,
+    "name": "⁠CMVTV",
+    "url": "https://cmv-tv.pages.dev/",
+    "slug": "cmvtv2",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -57684,6 +57710,32 @@
     "countries": []
   },
   {
+    "rank": 1915,
+    "name": "Kiryuu",
+    "url": "https://v8.kiryuu.to",
+    "slug": "kiryuu2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1916,
+    "name": "Team Shadowi",
+    "url": "https://www.teamshadowi.org",
+    "slug": "teamshadowi2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -70839,6 +70891,129 @@
     "emoji": "",
     "tags": "Movies, TV, Streaming, Free, HD",
     "countries": []
+  },
+  {
+    "rank": 534,
+    "name": "CinemaBZ",
+    "url": "https://cinema.com.ph/",
+    "slug": "cinemabz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 535,
+    "name": "Cuebox",
+    "url": "https://cuebox.tv/",
+    "slug": "cuebox",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 536,
+    "name": "Cyneva",
+    "url": "https://cyneva.space/",
+    "slug": "cyneva",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 537,
+    "name": "MovieRulz",
+    "url": "https://www.5movierulz.attorney/",
+    "slug": "movierulz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 538,
+    "name": "NontonFlix",
+    "url": "https://nontonflix.com/",
+    "slug": "nontonflix",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 539,
+    "name": "Notflix",
+    "url": "https://www.notflixtv.com/",
+    "slug": "notflix",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 540,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.sarl/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 541,
+    "name": "Vidbox",
+    "url": "https://vidbox.wtf/",
+    "slug": "vidbox2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 542,
+    "name": "world4u",
+    "url": "https://world4ufree.ng/",
+    "slug": "world4u2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
   },
   {
     "url": "https://kara.moe/",

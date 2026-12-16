@@ -1,5 +1,83 @@
 [
   {
+    "url": "https://cinetaro.mov/",
+    "name": "Cinetaro",
+    "section": "Download",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://cmv-tv.pages.dev/",
+    "name": "⁠CMVTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://v8.kiryuu.to",
+    "name": "Kiryuu",
+    "section": "Manga Reading",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.teamshadowi.org",
+    "name": "Team Shadowi",
+    "section": "Manga Reading",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://cinema.com.ph/",
+    "name": "CinemaBZ",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://cuebox.tv/",
+    "name": "Cuebox",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://cyneva.space/",
+    "name": "Cyneva",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.5movierulz.attorney/",
+    "name": "MovieRulz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://nontonflix.com/",
+    "name": "NontonFlix",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.notflixtv.com/",
+    "name": "Notflix",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://streamingcommunityz.sarl/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://vidbox.wtf/",
+    "name": "Vidbox",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://world4ufree.ng/",
+    "name": "world4u",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-16"
+  },
+  {
     "url": "https://animetsu.net/",
     "name": "Animetsu",
     "section": "Anime Streaming",
@@ -519,84 +597,6 @@
     "url": "https://manga.party/guides/",
     "name": "MangaParty Guides",
     "section": "Wiki/Guides",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://abdownloadmanager.com/",
-    "name": "AB Download Manager",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://affine.pro",
-    "name": "AFFiNE",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://amical.ai/",
-    "name": "Amical",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://sunshine.lizardbyte.dev/",
-    "name": "Sunshine + Moonlight",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anipm.pk/",
-    "name": "ani.pm",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anikototv.bz/",
-    "name": "Anikoto",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animedrive.in/",
-    "name": "AnimeDrive",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.animeunity.co/",
-    "name": "animeunity",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animezid.org/",
-    "name": "animezid",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anisnatch.cz/",
-    "name": "AniSnatch",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://aniwave.ms/",
-    "name": "AniWave",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.backwhentv.com/tv/",
-    "name": "BackWhenTV",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://comix.li/",
-    "name": "Comix",
-    "section": "Anime Streaming",
     "date": "2026-12-12"
   }
 ]
