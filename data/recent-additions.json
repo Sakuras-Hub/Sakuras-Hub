@@ -1,5 +1,41 @@
 [
   {
+    "url": "https://aniyan.to/",
+    "name": "Aniyan",
+    "section": "Anime Streaming",
+    "date": "2026-12-17"
+  },
+  {
+    "url": "https://www.aniraku.tech/",
+    "name": "⁠Aniraku",
+    "section": "Anime Streaming",
+    "date": "2026-12-17"
+  },
+  {
+    "url": "https://mangadownloader.cat/",
+    "name": "manga downloader",
+    "section": "Apps",
+    "date": "2026-12-17"
+  },
+  {
+    "url": "https://altadefinizionefilmit.skin/",
+    "name": "Altadefinizione",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-17"
+  },
+  {
+    "url": "https://nflixtv.cc/",
+    "name": "Nflix",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-17"
+  },
+  {
+    "url": "https://streamingcommunityz.eat/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-17"
+  },
+  {
     "url": "https://aurasports.live/",
     "name": "AuraSports",
     "section": "Live TV & Sports",
@@ -561,42 +597,6 @@
     "url": "https://manhwaweb.ws/genre/english",
     "name": "manhwaweb",
     "section": "Manhwa Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://breader.site/",
-    "name": "Breader",
-    "section": "Misc Tools",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://new18.hdhub4u.cl/",
-    "name": "hdhub4u",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anitunes.com/",
-    "name": "AniTunes",
-    "section": "Music",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://osanime.com/category",
-    "name": "Osanime",
-    "section": "Music",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://bunkobon.moe/",
-    "name": "bunkobon",
-    "section": "Novel Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://randomtranslator.com/",
-    "name": "Random Translator",
-    "section": "Novel Reading",
     "date": "2026-12-12"
   }
 ]

@@ -9805,6 +9805,32 @@
     "countries": []
   },
   {
+    "rank": 229,
+    "name": "Aniyan",
+    "url": "https://aniyan.to/",
+    "slug": "aniyan",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 230,
+    "name": "⁠Aniraku",
+    "url": "https://www.aniraku.tech/",
+    "slug": "aniraku",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -15435,6 +15461,19 @@
     "name": "pahebatcher",
     "url": "https://github.com/abdullahkhfb/pahebatcher",
     "slug": "pahebatcher",
+    "section": "Apps",
+    "category": "apps",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Apps, Free, Android, Streaming",
+    "countries": []
+  },
+  {
+    "rank": 430,
+    "name": "manga downloader",
+    "url": "https://mangadownloader.cat/",
+    "slug": "mangadownloader",
     "section": "Apps",
     "category": "apps",
     "pricing": "free*",
@@ -57775,6 +57814,19 @@
     "countries": []
   },
   {
+    "rank": 1917,
+    "name": "Temple Scan",
+    "url": "https://templecomic.com",
+    "slug": "templescan2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -71086,6 +71138,49 @@
     "rank": 545,
     "name": "streamingcommunityz",
     "url": "https://streamingcommunityz.meme/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 546,
+    "name": "Altadefinizione",
+    "url": "https://altadefinizionefilmit.skin/",
+    "slug": "altadefinizione2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 547,
+    "name": "Nflix",
+    "url": "https://nflixtv.cc/",
+    "slug": "nflix",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 548,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.eat/",
     "slug": "streamingcommunityz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
