@@ -30,34 +30,45 @@ const apps = (d, plat) => [...d.getElementById('plat-panel-' + plat).querySelect
 console.log('1. the real products.json');
 { const p = await open({ fetchImpl: serve(real) }); const d = p.d;
   const win = apps(d, 'windows'); const names = win.map((c) => c.querySelector('h3').textContent);
-  ok(win.length === 2 && names.includes('Sakura Launcher') && names.includes('Sakura Onion'), 'Windows tab lists ' + names.join(', '));
-  const want = { 'Sakura Launcher': 'https://github.com/Sakuras-Hub/Products/releases/download/v1/SakruasLauncher.exe', 'Sakura Onion': 'https://github.com/Sakuras-Hub/Products/releases/download/v1.0/SakuraOnion.exe' };
+  ok(win.length === 3 && names.includes('Sakura Launcher') && names.includes('Sakura Stream') && names.includes('Sakura Onion'), 'Windows tab lists ' + names.join(', '));
+  const want = {
+    'Sakura Launcher': 'https://github.com/Sakuras-Hub/Sakruas-Launcher/releases/download/1.10/SakruasLauncher.exe',
+    'Sakura Stream': 'https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-Setup-1.0.5.exe',
+    'Sakura Onion': 'https://github.com/Sakuras-Hub/Sakura-Onion-windows-/releases/download/1.00/SakuraOnion.exe'
+  };
   for (const c of win) { const n = c.querySelector('h3').textContent; const b = c.querySelector('a.btn');
-    ok(b.href === want[n] && b.getAttribute('download') !== null && !b.target, n + ': Download is the direct .exe link, opens no blank tab');
-    ok(c.querySelectorAll('details.app-more h4').length >= 6 && c.querySelector('details.app-more').open === false, n + ': collapsed "All features" with sections');
+    ok(b && b.href === want[n] && b.getAttribute('download') !== null && !b.target, n + ': Download is the direct link, opens no blank tab');
+    const more = c.querySelector('details.app-more');
+    if (n === 'Sakura Stream') ok(!more || more.querySelectorAll('h4').length === 0, n + ': no feature sections (simple card)');
+    else ok(more && more.querySelectorAll('h4').length >= 6 && more.open === false, n + ': collapsed "All features" with sections');
     const rel = [...c.querySelectorAll('.app-note a')]; ok(rel.length === 1 && /releases\/tag\//.test(rel[0].href) && rel[0].target === '_blank' && /noopener/.test(rel[0].rel), n + ': Release page link opens safely'); }
-  const lin = apps(d, 'linux'); ok(lin.length === 1 && lin[0].querySelector('a.btn').href.endsWith('Sakura-Onion-2.3.run'), 'Linux tab lists Sakura Onion with the .run link');
-  ok(d.getElementById('plat-tab-windows').querySelector('.n').textContent === '2' && d.getElementById('plat-tab-linux').querySelector('.n').textContent === '1', 'tab counts 2 and 1');
-  ok(!!d.getElementById('plat-panel-android').querySelector('.void'), 'empty platforms show the "coming" message');
+  const lin = apps(d, 'linux'); const linNames = lin.map((c)=>c.querySelector('h3').textContent);
+  ok(lin.length === 2 && linNames.includes('Sakura Stream') && linNames.includes('Sakura Onion'), 'Linux tab lists ' + linNames.join(', '));
+  const and = apps(d, 'android');
+  ok(and.length === 1 && and[0].querySelector('h3').textContent === 'Sakura Stream', 'Android tab lists Sakura Stream');
+  const andBtns = [...and[0].querySelectorAll('a.btn')];
+  ok(andBtns.length === 4 && andBtns.every((b)=>b.getAttribute('download') !== null && /Sakura-1\.0\.5-android/.test(b.href)), 'Android shows separate download buttons for each APK (' + andBtns.length + ')');
+  ok(d.getElementById('plat-tab-windows').querySelector('.n').textContent === '3' && d.getElementById('plat-tab-linux').querySelector('.n').textContent === '2' && d.getElementById('plat-tab-android').querySelector('.n').textContent === '1', 'tab counts 3, 2 and 1');
+  ok(!!d.getElementById('plat-panel-mac').querySelector('.void'), 'empty platforms show the "coming" message');
   ok(!!d.querySelector('#roadGrid .road-void'), 'empty roadmap shows "Nothing announced yet"');
-  ok(JSON.parse(p.w.localStorage.getItem('sakura-products-v1')).apps.windows.length === 2, 'a copy is saved for the next visit');
+  ok(JSON.parse(p.w.localStorage.getItem('sakura-products-v1')).apps.windows.length === 3, 'a copy is saved for the next visit');
   ok(p.errors.length === 0, 'no script errors'); p.close(); }
 
 console.log('2. repeat visit: the saved copy shows instantly, even if the file never answers');
 { const p = await open({ fetchImpl: () => new Promise(() => {}), cache: real, settle: 400 });
-  ok(apps(p.d, 'windows').length === 2, 'apps rendered from the saved copy'); p.close(); }
+  ok(apps(p.d, 'windows').length === 3, 'apps rendered from the saved copy'); p.close(); }
 
 console.log('3. fresh file replaces an old saved copy');
 { const old = { apps: { windows: [{ name: 'Old App' }] }, upcoming: [] };
-  const p = await open({ fetchImpl: serve(real), cache: old }); ok(apps(p.d, 'windows').length === 2 && !p.d.body.textContent.includes('Old App'), 'new list shown, old one gone');
+  const p = await open({ fetchImpl: serve(real), cache: old }); ok(apps(p.d, 'windows').length === 3 && !p.d.body.textContent.includes('Old App'), 'new list shown, old one gone');
   ok(!JSON.parse(p.w.localStorage.getItem('sakura-products-v1')).apps.windows.some((a) => a.name === 'Old App'), 'saved copy updated'); p.close(); }
 
 console.log('4. file unreachable');
 { const p = await open({ fetchImpl: serve({}, 503) }); const msg = p.d.getElementById('platPanels');
   ok(/Could not load/.test(msg.textContent) && !!msg.querySelector('button'), 'no saved copy: friendly message with "Try again"');
   let up = false; p.w.fetch = serve(real); msg.querySelector('button').click(); await wait(400);
-  ok(apps(p.d, 'windows').length === 2, '"Try again" loads the apps'); p.close();
-  const q = await open({ fetchImpl: serve({}, 503), cache: real }); ok(apps(q.d, 'windows').length === 2 && !/Could not load/.test(q.d.getElementById('platPanels').textContent), 'with a saved copy: still shows the apps, no error'); q.close();
+  ok(apps(p.d, 'windows').length === 3, '"Try again" loads the apps'); p.close();
+  const q = await open({ fetchImpl: serve({}, 503), cache: real }); ok(apps(q.d, 'windows').length === 3 && !/Could not load/.test(q.d.getElementById('platPanels').textContent), 'with a saved copy: still shows the apps, no error'); q.close();
   const r = await open({ fetchImpl: (u) => Promise.resolve({ ok: true, json: () => Promise.resolve({ nonsense: true }) }) }); ok(/Could not load/.test(r.d.getElementById('platPanels').textContent), 'a file with the wrong shape is rejected, not half-rendered'); r.close(); }
 
 console.log('5. safety: bad data cannot break or hijack the page');

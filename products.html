@@ -1928,12 +1928,19 @@ function initHome(){
       name: name, icon: str(a.icon, 8) || '🌸', version: str(String(a.version == null ? '' : a.version), 20),
       desc: str(a.desc, 700), tags: strList(a.tags, 8, 30), href: str(a.href, 500), direct: a.direct === true,
       action: str(a.action, 30), note: str(a.note, 80), more: str(a.more, 500),
-      status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: []
+      status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: [], downloads: []
     };
     (Array.isArray(a.features) ? a.features : []).slice(0, 12).forEach(function(sec){
       if (!sec || typeof sec !== 'object') return;
       var h = str(sec.h, 80), items = strList(sec.items, 30, 500);
       if (h && items.length) out.features.push({ h: h, items: items });
+    });
+    (Array.isArray(a.downloads) ? a.downloads : []).slice(0, 12).forEach(function(d){
+      if (!d || typeof d !== 'object') return;
+      var href = str(d.href || d.url, 500);
+      var label = str(d.label || d.action, 60);
+      if (!href && !label) return;
+      out.downloads.push({ label: label || 'Download', href: href, direct: d.direct === true, note: str(d.note, 80) });
     });
     return out;
   }
