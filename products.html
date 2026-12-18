@@ -1242,7 +1242,8 @@ body::before,.hero::before{display:none}
 .app-features li{margin:0 0 4px}
 .app-note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.74rem;color:var(--muted2)}
 .app-note a{color:var(--accent-text)}
-.app-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-foot{margin-top:auto;display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;flex-wrap:wrap;flex-direction:column}
+.app-foot .btn{width:100%;justify-content:center;text-align:center}
 .btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 15px;
   background:linear-gradient(180deg,var(--accent),#e8478f);color:var(--accent-contrast);border:1px solid transparent;transition:filter .16s,transform .16s}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -1770,14 +1771,27 @@ function initHome(){
       c.appendChild(det);
     }
     var foot = el('div', 'app-foot');
-    var href = safeHref(a.href);
-    var btn = el('a', 'btn', href ? (a.action || 'Download') : 'Coming soon');
-    if (href){ btn.href = href; if (a.direct){ btn.rel = 'noopener'; btn.setAttribute('download', ''); } else if (/^https?:/i.test(href)){ btn.target = '_blank'; btn.rel = 'noopener'; } }
-    else btn.setAttribute('aria-disabled', 'true');
-    foot.appendChild(btn);
+    var downloads = Array.isArray(a.downloads) && a.downloads.length ? a.downloads : null;
+    if (downloads){
+      downloads.forEach(function(d){
+        var dh = safeHref(d.href || d.url);
+        var db = el('a', 'btn', dh ? (d.label || d.action || 'Download') : 'Coming soon');
+        if (dh){ db.href = dh; if (d.direct){ db.rel = 'noopener'; db.setAttribute('download', ''); } else if (/^https?:/i.test(dh)){ db.target = '_blank'; db.rel = 'noopener'; } }
+        else db.setAttribute('aria-disabled', 'true');
+        if (d.note) db.title = d.note;
+        foot.appendChild(db);
+      });
+    } else {
+      var href = safeHref(a.href);
+      var btn = el('a', 'btn', href ? (a.action || 'Download') : 'Coming soon');
+      if (href){ btn.href = href; if (a.direct){ btn.rel = 'noopener'; btn.setAttribute('download', ''); } else if (/^https?:/i.test(href)){ btn.target = '_blank'; btn.rel = 'noopener'; } }
+      else btn.setAttribute('aria-disabled', 'true');
+      foot.appendChild(btn);
+    }
     var s = statusChip(a.status); if (s) foot.appendChild(s);
+    if (s) { s.style.alignSelf = 'flex-start'; }
     c.appendChild(foot);
-    if (a.note || a.more){
+    if (a.note || a.more || (downloads && downloads.some(function(d){ return d.note; }))){
       var meta = el('div', 'app-note');
       if (a.note) meta.appendChild(el('span', null, a.note));
       var mhref = safeHref(a.more);
