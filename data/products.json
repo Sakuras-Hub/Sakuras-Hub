@@ -6,7 +6,7 @@
         "name": "Sakura Launcher",
         "icon": "🎮",
         "version": "1.10",
-        "status": "new",
+        "status": "",
         "desc": "Save all your Roblox accounts and launch them from one window. Rejoins on its own after a crash or lost connection, shows live CPU, GPU and RAM graphs, runs in the tray and can send Discord alerts.",
         "tags": [
           "Roblox",
@@ -123,13 +123,14 @@
             "direct": true,
             "note": "Windows · installer · v1.0.5"
           }
-        ]
+        ],
+        "newUntil": "2027-04-17"
       },
       {
         "name": "Sakura Onion",
         "icon": "🧅",
         "version": "1.00",
-        "status": "new",
+        "status": "",
         "desc": "A friendly Tor client with a Sakura theme. Route just the apps that use its proxy, set the Windows system proxy, or send all traffic through Tor. Includes bridges, an exit-country picker, new-identity and leak tests. Full VPN mode needs admin rights.",
         "tags": [
           "Tor",
@@ -233,13 +234,14 @@
             "direct": true,
             "note": "Linux x64 · extract then run · v1.0.5"
           }
-        ]
+        ],
+        "newUntil": "2027-04-17"
       },
       {
         "name": "Sakura Onion",
         "icon": "🧅",
         "version": "2.3",
-        "status": "new",
+        "status": "",
         "desc": "The Linux version of Sakura Onion, the friendly Tor client with a Sakura theme. Download the .run installer, make it executable (chmod +x), then run it.",
         "tags": [
           "Tor",
@@ -302,7 +304,8 @@
             "direct": true,
             "note": "Works on any device · larger download"
           }
-        ]
+        ],
+        "newUntil": "2027-04-17"
       }
     ],
     "mac": []

@@ -1731,8 +1731,12 @@ function initHome(){
     s.appendChild(u);
     return s;
   }
-  function statusChip(st){
+  function statusChip(st, until){
     if (!st) return null;
+    if (st === 'new' && until){
+      var end = new Date(String(until) + 'T23:59:59');
+      if (!isNaN(end.getTime()) && new Date() > end) return null;
+    }
     var label = { beta: 'Beta', soon: 'Coming soon', 'new': 'New' }[st] || st;
     return el('span', 'status ' + st, label);
   }
@@ -1800,7 +1804,7 @@ function initHome(){
       else btn.setAttribute('aria-disabled', 'true');
       foot.appendChild(btn);
     }
-    var s = statusChip(a.status); if (s) foot.appendChild(s);
+    var s = statusChip(a.status, a.newUntil); if (s) foot.appendChild(s);
     if (s) { s.style.alignSelf = 'flex-start'; }
     c.appendChild(foot);
     if (a.note || a.more){
@@ -1940,7 +1944,8 @@ function initHome(){
       name: name, icon: str(a.icon, 8) || '🌸', version: str(String(a.version == null ? '' : a.version), 20),
       desc: str(a.desc, 700), tags: strList(a.tags, 8, 30), href: str(a.href, 500), direct: a.direct === true,
       action: str(a.action, 30), note: str(a.note, 80), more: str(a.more, 500),
-      status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: [], downloads: []
+      status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: [], downloads: [],
+      newUntil: /^\d{4}-\d{2}-\d{2}$/.test(str(a.newUntil, 10)) ? str(a.newUntil, 10) : ''
     };
     (Array.isArray(a.features) ? a.features : []).slice(0, 12).forEach(function(sec){
       if (!sec || typeof sec !== 'object') return;
