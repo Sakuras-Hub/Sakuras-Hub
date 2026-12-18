@@ -89,6 +89,14 @@
               "Schedules: an account was started or stopped by its schedule"
             ]
           }
+        ],
+        "downloads": [
+          {
+            "label": "Download for Windows (.exe)",
+            "href": "https://github.com/Sakuras-Hub/Sakruas-Launcher/releases/download/1.10/SakruasLauncher.exe",
+            "direct": true,
+            "note": "Windows · standalone · v1.10"
+          }
         ]
       },
       {
@@ -110,10 +118,10 @@
         "more": "https://github.com/Sakuras-Hub/Streaming-App/releases/tag/1.06",
         "downloads": [
           {
-            "label": "Windows installer (.exe)",
+            "label": "Download for Windows (.exe)",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-Setup-1.0.5.exe",
             "direct": true,
-            "note": "Windows"
+            "note": "Windows · installer · v1.0.5"
           }
         ]
       },
@@ -191,6 +199,14 @@
               "Optional \"start Tor on launch\""
             ]
           }
+        ],
+        "downloads": [
+          {
+            "label": "Download for Windows (.exe)",
+            "href": "https://github.com/Sakuras-Hub/Sakura-Onion-windows-/releases/download/1.00/SakuraOnion.exe",
+            "direct": true,
+            "note": "Windows · Tor client · admin needed for VPN mode"
+          }
         ]
       }
     ],
@@ -212,10 +228,10 @@
         "more": "https://github.com/Sakuras-Hub/Streaming-App/releases/tag/1.06",
         "downloads": [
           {
-            "label": "Linux x64 (.tar.gz)",
+            "label": "Download for Linux (.tar.gz)",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-1.0.5-linux-x64.tar.gz",
             "direct": true,
-            "note": "Linux x64"
+            "note": "Linux x64 · extract then run · v1.0.5"
           }
         ]
       },
@@ -234,7 +250,15 @@
         "direct": true,
         "action": "Download",
         "note": "Linux · .run installer",
-        "more": "https://github.com/Sakuras-Hub/Sakura-Onion-Linux-/releases/tag/1.00"
+        "more": "https://github.com/Sakuras-Hub/Sakura-Onion-Linux-/releases/tag/1.00",
+        "downloads": [
+          {
+            "label": "Download for Linux (.run)",
+            "href": "https://github.com/Sakuras-Hub/Sakura-Onion-Linux-/releases/download/1.00/Sakura-Onion-2.3.run",
+            "direct": true,
+            "note": "Linux · chmod +x then run · v2.3"
+          }
+        ]
       }
     ],
     "android": [
@@ -255,28 +279,28 @@
         "more": "https://github.com/Sakuras-Hub/Streaming-App/releases/tag/1.06",
         "downloads": [
           {
-            "label": "ARM64 (arm64-v8a) — recommended",
+            "label": "Download for Android · ARM64 (recommended)",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-1.0.5-android-arm64-v8a.apk",
             "direct": true,
-            "note": "Most modern phones"
+            "note": "Most modern phones · arm64-v8a"
           },
           {
-            "label": "ARMv7 (armeabi-v7a)",
+            "label": "Download for Android · ARMv7",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-1.0.5-android-armeabi-v7a.apk",
             "direct": true,
-            "note": "Older 32-bit phones"
+            "note": "Older 32-bit phones · armeabi-v7a"
           },
           {
-            "label": "x86_64",
+            "label": "Download for Android · x86_64",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-1.0.5-android-x86_64.apk",
             "direct": true,
-            "note": "Chromebooks / emulators"
+            "note": "Chromebooks / emulators · x86_64"
           },
           {
-            "label": "Universal (all devices)",
+            "label": "Download for Android · Universal",
             "href": "https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-1.0.5-android.apk",
             "direct": true,
-            "note": "Larger download"
+            "note": "Works on any device · larger download"
           }
         ]
       }
