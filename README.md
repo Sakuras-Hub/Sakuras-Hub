@@ -1,143 +1,109 @@
 <p align="center">
   <a href="https://sakuras-hub.github.io/Sakuras-Hub/">
-    <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=900&size=46&duration=2800&pause=500&color=FF00FF&center=true&vCenter=true&repeat=false&width=700&height=80&lines=Sakura's+Hub" />
+    <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=900&size=46&duration=2800&pause=500&color=FF00FF&center=true&vCenter=true&repeat=false&width=700&height=80&lines=Sakura's+Hub" alt="Sakura's Hub" />
   </a>
   <br/>
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=400&size=17&duration=1800&pause=700&color=ff88ff&center=true&vCenter=true&width=700&height=30&lines=scripts+%E2%80%A2+tools+%E2%80%A2+resources" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=400&size=17&duration=1800&pause=700&color=FF88FF&center=true&vCenter=true&width=700&height=30&lines=Roblox+scripts+%E2%80%A2+Windows+apps+%E2%80%A2+Websites" alt="Roblox scripts • Windows apps • Websites" />
 </p>
 
 <br/>
 
 <p align="center">
-  <a href="https://sakuras-hub.github.io/Sakuras-Hub/"><img src="https://img.shields.io/badge/website-151225?style=flat-square&logo=firefoxbrowser&logoColor=ff00ff&color=ff00ff" /></a>
-  <a href="https://discord.gg/f4X4jSRpHC"><img src="https://img.shields.io/badge/discord-151225?style=flat-square&logo=discord&logoColor=ff00ff&color=ff00ff" /></a>
-  <a href="#"><img src="https://img.shields.io/github/stars/Sakuras-Hub?style=flat-square&logo=star&logoColor=white&labelColor=151225&color=ff00ff" /></a>
-  <a href="#"><img src="https://img.shields.io/github/languages/count/Sakuras-Hub/Sakuras-Hub?style=flat-square&logo=code&logoColor=white&labelColor=151225&color=ff88ff" /></a>
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/"><img src="https://img.shields.io/badge/Website-151225?style=flat-square&logo=firefoxbrowser&logoColor=ff00ff" alt="Website" /></a>
+  <a href="https://discord.gg/8xVxy8Hc6v"><img src="https://img.shields.io/badge/Discord-151225?style=flat-square&logo=discord&logoColor=ff00ff" alt="Discord" /></a>
+  <a href="https://t.me/+gpIblOw9nJ05MTRh"><img src="https://img.shields.io/badge/Telegram-151225?style=flat-square&logo=telegram&logoColor=ff00ff" alt="Telegram" /></a>
+  <a href="https://github.com/Sakuras-Hub?tab=repositories"><img src="https://img.shields.io/badge/Public%20Repos-6-151225?style=flat-square&logo=github&logoColor=ff00ff" alt="Public repos" /></a>
 </p>
 
 <br/>
 
-<samp><p align="center"><b>Sakura's Hub</b> is an all-in-one hub for Roblox scripts, utility tools, and curated free resources — everything from game exploits to encrypted vaults and streaming lists.</p></samp>
+<samp><p align="center">
+  I'm <b>Sakura</b> — a solo developer building Roblox scripts, Windows applications, and websites.<br/>
+  Projects are available for sale or open source, depending on the project.
+</p></samp>
 
 <br/>
 <hr/>
 <br/>
 
-<samp><h3 align="center"><a>LANGUAGES</a></h3></samp>
+<samp><h3 align="center">WHAT I BUILD</h3></samp>
 
 <br/>
 
-<samp><h4 align="center">WEB & MARKUP</h4></samp>
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-151225?style=for-the-badge&logo=html5&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/CSS3-151225?style=for-the-badge&logo=css3&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Markdown-151225?style=for-the-badge&logo=markdown&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/YAML-151225?style=for-the-badge&logo=yaml&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/JSON-151225?style=for-the-badge&logo=json&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/XML-151225?style=for-the-badge&logo=xml&logoColor=ff00ff" />
-</p>
-
-<samp><h4 align="center">SCRIPTING & PROGRAMMING</h4></samp>
-<p align="center">
-  <img src="https://img.shields.io/badge/JavaScript-151225?style=for-the-badge&logo=javascript&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/TypeScript-151225?style=for-the-badge&logo=typescript&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Python-151225?style=for-the-badge&logo=python&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Lua-151225?style=for-the-badge&logo=lua&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/PHP-151225?style=for-the-badge&logo=php&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Ruby-151225?style=for-the-badge&logo=ruby&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Perl-151225?style=for-the-badge&logo=perl&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Bash-151225?style=for-the-badge&logo=gnubash&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/PowerShell-151225?style=for-the-badge&logo=powershell&logoColor=ff00ff" />
-</p>
-
-<samp><h4 align="center">SYSTEMS & COMPILED</h4></samp>
-<p align="center">
-  <img src="https://img.shields.io/badge/C-151225?style=for-the-badge&logo=c&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/C++-151225?style=for-the-badge&logo=cplusplus&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/C%23-151225?style=for-the-badge&logo=csharp&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Java-151225?style=for-the-badge&logo=openjdk&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Rust-151225?style=for-the-badge&logo=rust&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Go-151225?style=for-the-badge&logo=go&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Zig-151225?style=for-the-badge&logo=zig&logoColor=ff00ff" />
-</p>
-
-<samp><h4 align="center">MOBILE & APP</h4></samp>
-<p align="center">
-  <img src="https://img.shields.io/badge/Swift-151225?style=for-the-badge&logo=swift&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Kotlin-151225?style=for-the-badge&logo=kotlin&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Dart-151225?style=for-the-badge&logo=dart&logoColor=ff00ff" />
-</p>
-
-<samp><h4 align="center">FUNCTIONAL & OTHERS</h4></samp>
-<p align="center">
-  <img src="https://img.shields.io/badge/SQL-151225?style=for-the-badge&logo=sqlite&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/R-151225?style=for-the-badge&logo=r&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Haskell-151225?style=for-the-badge&logo=haskell&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Elixir-151225?style=for-the-badge&logo=elixir&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Clojure-151225?style=for-the-badge&logo=clojure&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/Scala-151225?style=for-the-badge&logo=scala&logoColor=ff00ff" />
-  <img src="https://img.shields.io/badge/GraphQL-151225?style=for-the-badge&logo=graphql&logoColor=ff00ff" />
+  <img src="https://img.shields.io/badge/Roblox%20Scripts-151225?style=for-the-badge&logo=roblox&logoColor=ff00ff" alt="Roblox Scripts" />
+  <img src="https://img.shields.io/badge/Windows%20Apps-151225?style=for-the-badge&logo=windows&logoColor=ff00ff" alt="Windows Apps" />
+  <img src="https://img.shields.io/badge/Websites-151225?style=for-the-badge&logo=googlechrome&logoColor=ff00ff" alt="Websites" />
+  <img src="https://img.shields.io/badge/Tools%20%26%20Utilities-151225?style=for-the-badge&logo=toolbox&logoColor=ff00ff" alt="Tools and Utilities" />
 </p>
 
 <br/>
 <hr/>
 <br/>
 
-<samp><h3 align="center">TOOLS & FRAMEWORKS</h3></samp>
-
-<br/>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Git-151225?style=for-the-badge&logo=git&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/GitHub-151225?style=for-the-badge&logo=github&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/VS%20Code-151225?style=for-the-badge&logo=visualstudiocode&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Neovim-151225?style=for-the-badge&logo=neovim&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Node.js-151225?style=for-the-badge&logo=nodedotjs&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/React-151225?style=for-the-badge&logo=react&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Docker-151225?style=for-the-badge&logo=docker&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Linux-151225?style=for-the-badge&logo=linux&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/npm-151225?style=for-the-badge&logo=npm&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Webpack-151225?style=for-the-badge&logo=webpack&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Sass-151225?style=for-the-badge&logo=sass&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Tailwind-151225?style=for-the-badge&logo=tailwindcss&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Express-151225?style=for-the-badge&logo=express&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/Next.js-151225?style=for-the-badge&logo=nextdotjs&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/MongoDB-151225?style=for-the-badge&logo=mongodb&logoColor=ff88ff" />
-  <img src="https://img.shields.io/badge/PostgreSQL-151225?style=for-the-badge&logo=postgresql&logoColor=ff88ff" />
-</p>
-
-<br/>
-<hr/>
-<br/>
-
-<samp><h3 align="center">GITHUB ANALYTICS</h3></samp>
-
-<br/>
-
-<p align="center">
-  <img src="https://img.shields.io/github/stars/Sakuras-Hub?style=for-the-badge&logo=star&logoColor=white&labelColor=151225&color=ff00ff" />
-  <img src="https://img.shields.io/github/languages/count/Sakuras-Hub/Sakuras-Hub?style=for-the-badge&logo=code&logoColor=white&labelColor=151225&color=ff00ff" />
-  <img src="https://img.shields.io/github/languages/top/Sakuras-Hub/Sakuras-Hub?style=for-the-badge&logo=code&logoColor=white&labelColor=151225&color=ff88ff" />
-</p>
-
-<br/>
-<hr/>
-<br/>
-
-<samp><h3 align="center">FEATURED PROJECT</h3></samp>
+<samp><h3 align="center">FEATURED PROJECTS</h3></samp>
 
 <br/>
 
 <table align="center">
   <tr>
-    <td align="center" bgcolor="0a0a14" style="background: #0a0a14; border: 1px solid #ff00ff20; border-radius: 14px; padding: 20px 30px;">
-      <a href="https://github.com/Sakuras-Hub/Sakuras-Hub" style="text-decoration: none;">
-        <samp><b style="color:#ff00ff; font-size:18px;">📁 Sakuras-Hub/Sakuras-Hub</b></samp>
-        <br/>
-        <samp><sub style="color:#e2ddf2;">The main hub — scripts, tools, resources & more</sub></samp>
-        <br/><br/>
-        <samp><sub style="color:#7a7394;">⭐ Stars · 🍴 Forks · live on GitHub</sub></samp>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Sakuras-Hub">
+        <samp><b>🌸 Sakuras-Hub</b></samp>
       </a>
+      <br/>
+      <samp><sub>The main Sakura's Hub website — an all-in-one hub for scripts, tools, resources, and curated links.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>HTML</code> · <a href="https://sakuras-hub.github.io/Sakuras-Hub/">Live site</a></sub></samp>
+    </td>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Script-Hub">
+        <samp><b>📜 Script-Hub</b></samp>
+      </a>
+      <br/>
+      <samp><sub>Roblox script hub and script collection.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>Lua</code></sub></samp>
+    </td>
+  </tr>
+  <tr>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Streaming-App">
+        <samp><b>🎬 Streaming-App</b></samp>
+      </a>
+      <br/>
+      <samp><sub>My streaming app project.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>App</code></sub></samp>
+    </td>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Sakruas-Launcher">
+        <samp><b>🚀 Sakruas-Launcher</b></samp>
+      </a>
+      <br/>
+      <samp><sub>My Roblox launcher.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>Launcher</code></sub></samp>
+    </td>
+  </tr>
+  <tr>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Sakura-Onion-windows-">
+        <samp><b>🧅 Sakura-Onion (Windows)</b></samp>
+      </a>
+      <br/>
+      <samp><sub>Sakura Onion project for Windows.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>Windows</code></sub></samp>
+    </td>
+    <td align="left" width="50%">
+      <a href="https://github.com/Sakuras-Hub/Sakura-Onion-Linux-">
+        <samp><b>🧅 Sakura-Onion (Linux)</b></samp>
+      </a>
+      <br/>
+      <samp><sub>Sakura Onion project for Linux.</sub></samp>
+      <br/><br/>
+      <samp><sub><code>Linux</code></sub></samp>
     </td>
   </tr>
 </table>
@@ -146,28 +112,50 @@
 <hr/>
 <br/>
 
-<samp><h3 align="center">REPO LAYOUT</h3></samp>
+<samp><h3 align="center">SAKURA'S HUB WEBSITE</h3></samp>
+
+<br/>
+
+<samp><p align="center">
+  The main site brings everything together in one place — directory, products, about, FAQ, and support.
+</p></samp>
+
+<p align="center">
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/">Home</a> ·
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/directory.html">Directory</a> ·
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/products.html">Products</a> ·
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/about.html">About</a> ·
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/faq.html">FAQ</a> ·
+  <a href="https://sakuras-hub.github.io/Sakuras-Hub/donate.html">Support</a>
+</p>
+
+<details>
+<summary><samp><b>Repo layout (Sakuras-Hub website)</b></samp></summary>
 
 <br/>
 
 | Path | What it is |
 |---|---|
-| `index.html`, `directory.html`, `products.html`, `about.html`, `faq.html`, `donate.html`, `disclaimer.html`, `404.html`, `offline.html` | The website pages |
-| `data/` | Every JSON file the site uses: page text, settings, site list, products and Script Hub data |
+| `index.html`, `directory.html`, `products.html`, `about.html`, `faq.html`, `donate.html`, `disclaimer.html`, `404.html`, `offline.html` | Website pages |
+| `data/` | JSON files the site uses: page text, settings, site list, products, and Script Hub data |
 | `monitor-worker/` | Cloudflare Worker that checks sites every 2 minutes |
 | `scripts/` | Updater and helper scripts |
 | `.github/workflows/` | Daily link update and weekly dead-site prune |
 
-Full file-by-file list in [SITE-GUIDE.md](SITE-GUIDE.md).
+Full file-by-file list in [SITE-GUIDE.md](https://github.com/Sakuras-Hub/Sakuras-Hub/blob/main/SITE-GUIDE.md).
+
+</details>
 
 <details>
-<summary>Run it locally</summary>
+<summary><samp><b>Run the website locally</b></samp></summary>
 
-```
+<br/>
+
+```bash
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000
+Open `http://localhost:8000`
 
 </details>
 
@@ -181,19 +169,22 @@ Open http://localhost:8000
 
 <p align="center">
   <a href="https://sakuras-hub.github.io/Sakuras-Hub/">
-    <img src="https://img.shields.io/badge/WEBSITE-151225?style=for-the-badge&logo=firefoxbrowser&logoColor=ff88ff&color=ff00ff" />
+    <img src="https://img.shields.io/badge/WEBSITE-151225?style=for-the-badge&logo=firefoxbrowser&logoColor=ff88ff" alt="Website" />
   </a>
-  <a href="https://discord.gg/f4X4jSRpHC">
-    <img src="https://img.shields.io/badge/DISCORD-151225?style=for-the-badge&logo=discord&logoColor=ff88ff&color=ff00ff" />
+  <a href="https://discord.gg/8xVxy8Hc6v">
+    <img src="https://img.shields.io/badge/DISCORD-151225?style=for-the-badge&logo=discord&logoColor=ff88ff" alt="Discord" />
+  </a>
+  <a href="https://t.me/+gpIblOw9nJ05MTRh">
+    <img src="https://img.shields.io/badge/TELEGRAM-151225?style=for-the-badge&logo=telegram&logoColor=ff88ff" alt="Telegram" />
   </a>
 </p>
 
 <br/>
 
 <samp><p align="center">
-  ⚡ <b>Sakura's Hub</b> — darkness is just unoptimized light ⚡
+  <b>Sakura's Hub</b> — darkness is just unoptimized light.
 </p></samp>
 
 <br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=ff00ff,0a0a14&height=90&section=footer&animation=twinkle" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=ff00ff,0a0a14&height=90&section=footer&animation=twinkle" width="100%" alt="" />
