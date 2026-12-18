@@ -44,6 +44,8 @@ console.log('1. the real products.json');
     const rel = [...c.querySelectorAll('.app-note a')]; ok(rel.length === 1 && /releases\/tag\//.test(rel[0].href) && rel[0].target === '_blank' && /noopener/.test(rel[0].rel), n + ': Release page link opens safely'); }
   const lin = apps(d, 'linux'); const linNames = lin.map((c)=>c.querySelector('h3').textContent);
   ok(lin.length === 2 && linNames.includes('Sakura Stream') && linNames.includes('Sakura Onion'), 'Linux tab lists ' + linNames.join(', '));
+  const linOnion = lin.find((c)=>c.querySelector('h3').textContent==='Sakura Onion').querySelector('details.app-more');
+  ok(linOnion && linOnion.querySelectorAll('h4').length === 6 && !linOnion.open && /TUN device/.test(linOnion.textContent), 'Linux Sakura Onion: 6 README feature sections, collapsed');
   const and = apps(d, 'android');
   ok(and.length === 1 && and[0].querySelector('h3').textContent === 'Sakura Stream', 'Android tab lists Sakura Stream');
   const andBtns = [...and[0].querySelectorAll('a.btn')];

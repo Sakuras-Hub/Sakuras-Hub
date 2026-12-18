@@ -604,6 +604,63 @@
             "direct": true,
             "note": "Linux · chmod +x then run · v2.3"
           }
+        ],
+        "features": [
+          {
+            "h": "Core (Tor Client, Friendly UI)",
+            "items": [
+              "One-window Qt app (PySide6) with Sakura theme:; dark/light toggle; optional petal animation; custom fonts and icons",
+              "Start and stop Tor from the GUI, with connection state, bootstrap progress/phase, and clear status messages",
+              "Tray support:; minimize or close to tray (optional); tray icon reflects connection state; tray menu: show, status, start/stop, new identity, quit; optional \"start minimized\"",
+              "Single-instance behavior (focuses the existing window if launched again)",
+              "Built-in Help/About pages and tooltips throughout the UI"
+            ]
+          },
+          {
+            "h": "Traffic Routing Modes",
+            "items": [
+              "Off (proxy only): runs Tor locally, and apps that use the SOCKS proxy connect through Tor (default SOCKS shown, e.g. 127.0.0.1:9050)",
+              "System proxy: applies the Linux desktop system proxy (e.g. GNOME/KDE proxy settings) so browsers and other apps that follow it use Tor. Settings can be backed up and restored",
+              "Full VPN mode (Linux):; routes all traffic and DNS through Tor via a TUN device + tun2socks setup with an elevated helper; intended for whole-system coverage (requires root/polkit authentication); includes in-app notes about VPN/Tor interaction"
+            ]
+          },
+          {
+            "h": "Bridges and Censorship Circumvention",
+            "items": [
+              "Bridge support (obfs4, Snowflake, meek) managed in the Bridges tab",
+              "Apply bridges from the app (may restart Tor)",
+              "Built-in/default bridges (bundled data), plus pluggable transport support when present",
+              "UI and docs notes on how some transports behave with tunnel modes (e.g. guidance for VPN mode with certain bridges)"
+            ]
+          },
+          {
+            "h": "Exit and Identity Controls",
+            "items": [
+              "Choose an exit country (or auto) and apply it via Tor control, with a reconnect/reload flow when needed",
+              "Change IP Now / new identity (NEWNYM) with safeguards, waits, and feedback",
+              "Auto-rotate exit identity on a timer:; fixed interval or range; optional repeat count; start/stop controls"
+            ]
+          },
+          {
+            "h": "Monitoring and Visibility",
+            "items": [
+              "Bandwidth tab with live graph of Tor traffic",
+              "Circuits view (current relays/paths when available)",
+              "Log tab showing Tor output and messages",
+              "History tab with session history of IP and exit changes",
+              "Displays current exit IP and exit country, with copy-to-clipboard for the IP"
+            ]
+          },
+          {
+            "h": "Safety, Recovery and Checks",
+            "items": [
+              "Tests/Leak checks tab to help verify routing behavior",
+              "Restore internet action:; removes firewall (iptables/nftables), route, and proxy changes made by the app (may require elevation); restores the system proxy backup when present",
+              "Detects leftover VPN/firewall state from a previous unclean shutdown and warns you",
+              "Startup behavior can undo a stale proxy backup if Tor isn't running",
+              "Optional \"start Tor on launch\""
+            ]
+          }
         ]
       }
     ],
