@@ -124,7 +124,179 @@
             "note": "Windows · installer · v1.0.5"
           }
         ],
-        "newUntil": "2027-04-17"
+        "newUntil": "2027-04-17",
+        "features": [
+          {
+            "h": "Everything in One Place",
+            "items": [
+              "Movies, TV shows and anime in one app instead of three",
+              "The same app and the same features on phone, TV and desktop",
+              "One universal file, or a smaller file made for your device's CPU",
+              "Remembers your profile, your list and where you stopped"
+            ]
+          },
+          {
+            "h": "Finding Something to Watch",
+            "items": [
+              "Home shelves: Continue Watching, Trending, Popular, Newest, Anime TV, Anime Movies, TV Shows, Movies",
+              "Quick switches for the whole page: All / Movies / TV Shows / Anime TV / Anime Movies",
+              "Filters for genre, type, year and sort order",
+              "Search that starts when you pause typing, with recent searches saved",
+              "Voice search on Android devices that support it",
+              "Genres page for browsing by category",
+              "Posters fill in quickly, with a Find poster option when art is missing",
+              "Reload on any title page fetches fresh details",
+              "Home shelves show at once on the next start, then update quietly"
+            ]
+          },
+          {
+            "h": "Watching",
+            "items": [
+              "Video plays inside the app — no external player, no browser",
+              "Hardware decoding on by default, with an off switch if a device paints a blank or solid-colour picture",
+              "Default Quality: 1080, 720, 480 or Auto",
+              "Resume where you stopped, saved per episode as you watch",
+              "Skip Intro and Skip Outro, with an option to skip intros by themselves",
+              "SUB / DUB switch for anime",
+              "Subtitles on or off, and audio track choice",
+              "Switch source at any time from the player: every server that answered is listed with its quality and language",
+              "±15 seconds seek from a remote; hold the button for fast seek",
+              "Fullscreen button and playback speed control",
+              "A SAK error code on a failed title, so support can find the cause"
+            ]
+          },
+          {
+            "h": "Auto-Play Next Episode (Built for Binge Watching)",
+            "items": [
+              "At the end of an episode a small card shows: \"Next episode in 10\"",
+              "If nobody touches the remote, the next episode starts by itself when the count reaches zero",
+              "Press OK on Play now to start it at once",
+              "Move the remote away to cancel; press Cancel to stay on this episode",
+              "At the end of a season it moves on to the next season when the next season is loaded",
+              "After the last episode it stops and leaves Continue Watching",
+              "Works in the built-in player and the provider-page player",
+              "On by default; turn it off in Settings → Playback → Auto-play next episode"
+            ]
+          },
+          {
+            "h": "When a Site Has No Video",
+            "items": [
+              "Player pages that insist on their own page open inside the app, never in your browser",
+              "Ad redirects and pop-ups are blocked before the page's own scripts run",
+              "Playback starts and unmutes by itself when the picture appears",
+              "Players button opens the list of other players without leaving the screen",
+              "If a page has not started after 15 seconds, a card says \"This player has not started.\" with Open Players, Reload and Back — no more grey screen with no way out",
+              "If no site has a copy of a title, the app says so instead of hanging",
+              "The player that worked last time is tried first next time"
+            ]
+          },
+          {
+            "h": "Sources That Keep Working",
+            "items": [
+              "Many playback providers built in, for movies, TV shows and anime",
+              "Anime chain: Stream API catalog → Enma (enma.lol) → AniKoto API. Movies and TV: direct streams, then provider pages",
+              "Choose your main source, switch the others on or off, and set their order",
+              "If one source fails, the app tries the next by itself",
+              "A source that keeps failing is set aside for a while; a slow answer only counts as \"quiet\", so one slow site cannot empty Home",
+              "Android needs no PC or companion server — the phone or TV box works alone",
+              "Windows and Linux start their own small local service for the catalogue"
+            ]
+          },
+          {
+            "h": "Profiles (Multi-Account)",
+            "items": [
+              "Up to 6 profiles, each with its own name, picture, colour, history, saved list and playback settings",
+              "\"Who's watching?\" picker when more than one profile exists",
+              "Switch profile at any time from the avatar in the top bar",
+              "Add, edit or delete profiles in one place"
+            ]
+          },
+          {
+            "h": "Kids Mode and Parental Controls",
+            "items": [
+              "Kids profiles limited to an age: 7, 10, 13, 14 or 16",
+              "Block any genre per profile; the strongest categories always stay blocked",
+              "Daily screen-time limit with a warning before it runs out",
+              "Bedtime window that can cross midnight",
+              "Parental PIN of 4 to 6 digits, stored hashed, with a lockout after wrong guesses",
+              "Give more time from the lock screen: +15 min, +30 min, +1 hour, or skip bedtime tonight",
+              "Kids profiles see Home and Genres only — no Settings"
+            ]
+          },
+          {
+            "h": "My List, Folders and Continue Watching",
+            "items": [
+              "My list button on every title",
+              "Custom folders you name yourself",
+              "Continue Watching with a progress bar and time left",
+              "An ended episode becomes Up next; a finished series leaves the row",
+              "Remove any card with one press",
+              "Kids profiles only see saved titles their age rules allow"
+            ]
+          },
+          {
+            "h": "Optional Account and Sync",
+            "items": [
+              "Guest mode is fully local — nothing leaves the device",
+              "Optional Google sign-in to sync My List, folders, profiles and watch progress between devices",
+              "Playback always works from the device first; a sync problem never stops you watching",
+              "PIN hashes stay in the secure store, never in plain settings"
+            ]
+          },
+          {
+            "h": "Proxies, Privacy and Region",
+            "items": [
+              "HTTP/HTTPS proxy support",
+              "Tor support",
+              "Automatically reuses a VPN or Tor you already run",
+              "Country/region setting for the catalogue, artwork and Tor exit country",
+              "Passwords and tokens are hidden before anything reaches a log"
+            ]
+          },
+          {
+            "h": "Built for the Remote",
+            "items": [
+              "Shows in the Android TV launcher with its own banner",
+              "Every card, button and row works with the D-pad, with a clear focus ring",
+              "Long-press OK on a card for quick actions",
+              "On-screen remote keyboard for search, plus voice search where available",
+              "One press = one action; the layout does not jump when focus moves",
+              "BACK leaves the player; HOME stops playback and does not restart it"
+            ]
+          },
+          {
+            "h": "Storage and Cleanup",
+            "items": [
+              "Settings → Storage → Clear cache removes cached posters, title details, episode lists and shelf rows",
+              "Sign-in, profiles and watch progress stay"
+            ]
+          },
+          {
+            "h": "Look and Feel",
+            "items": [
+              "Sakura theme: glass panels, gradient headings, poster hero images",
+              "Petals settle down when the app is idle; decorative animation pauses during playback",
+              "Shimmer placeholders while shelves load",
+              "Layouts fit phone, desktop and TV screens"
+            ]
+          },
+          {
+            "h": "Languages",
+            "items": [
+              "27 languages, including English, Русский, Español, Português, Français, Deutsch, 日本語, 한국어, 中文 and 繁體中文."
+            ]
+          },
+          {
+            "h": "Keeping It Up to Date",
+            "items": [
+              "Checks for a newer release at start, at most once every 6 hours",
+              "One prompt shows the new version and what changed",
+              "Download & install fetches it in the app",
+              "Later skips that version, so the same prompt does not nag",
+              "Settings → Updates checks on demand and shows your installed version"
+            ]
+          }
+        ]
       },
       {
         "name": "Sakura Onion",
@@ -235,7 +407,179 @@
             "note": "Linux x64 · extract then run · v1.0.5"
           }
         ],
-        "newUntil": "2027-04-17"
+        "newUntil": "2027-04-17",
+        "features": [
+          {
+            "h": "Everything in One Place",
+            "items": [
+              "Movies, TV shows and anime in one app instead of three",
+              "The same app and the same features on phone, TV and desktop",
+              "One universal file, or a smaller file made for your device's CPU",
+              "Remembers your profile, your list and where you stopped"
+            ]
+          },
+          {
+            "h": "Finding Something to Watch",
+            "items": [
+              "Home shelves: Continue Watching, Trending, Popular, Newest, Anime TV, Anime Movies, TV Shows, Movies",
+              "Quick switches for the whole page: All / Movies / TV Shows / Anime TV / Anime Movies",
+              "Filters for genre, type, year and sort order",
+              "Search that starts when you pause typing, with recent searches saved",
+              "Voice search on Android devices that support it",
+              "Genres page for browsing by category",
+              "Posters fill in quickly, with a Find poster option when art is missing",
+              "Reload on any title page fetches fresh details",
+              "Home shelves show at once on the next start, then update quietly"
+            ]
+          },
+          {
+            "h": "Watching",
+            "items": [
+              "Video plays inside the app — no external player, no browser",
+              "Hardware decoding on by default, with an off switch if a device paints a blank or solid-colour picture",
+              "Default Quality: 1080, 720, 480 or Auto",
+              "Resume where you stopped, saved per episode as you watch",
+              "Skip Intro and Skip Outro, with an option to skip intros by themselves",
+              "SUB / DUB switch for anime",
+              "Subtitles on or off, and audio track choice",
+              "Switch source at any time from the player: every server that answered is listed with its quality and language",
+              "±15 seconds seek from a remote; hold the button for fast seek",
+              "Fullscreen button and playback speed control",
+              "A SAK error code on a failed title, so support can find the cause"
+            ]
+          },
+          {
+            "h": "Auto-Play Next Episode (Built for Binge Watching)",
+            "items": [
+              "At the end of an episode a small card shows: \"Next episode in 10\"",
+              "If nobody touches the remote, the next episode starts by itself when the count reaches zero",
+              "Press OK on Play now to start it at once",
+              "Move the remote away to cancel; press Cancel to stay on this episode",
+              "At the end of a season it moves on to the next season when the next season is loaded",
+              "After the last episode it stops and leaves Continue Watching",
+              "Works in the built-in player and the provider-page player",
+              "On by default; turn it off in Settings → Playback → Auto-play next episode"
+            ]
+          },
+          {
+            "h": "When a Site Has No Video",
+            "items": [
+              "Player pages that insist on their own page open inside the app, never in your browser",
+              "Ad redirects and pop-ups are blocked before the page's own scripts run",
+              "Playback starts and unmutes by itself when the picture appears",
+              "Players button opens the list of other players without leaving the screen",
+              "If a page has not started after 15 seconds, a card says \"This player has not started.\" with Open Players, Reload and Back — no more grey screen with no way out",
+              "If no site has a copy of a title, the app says so instead of hanging",
+              "The player that worked last time is tried first next time"
+            ]
+          },
+          {
+            "h": "Sources That Keep Working",
+            "items": [
+              "Many playback providers built in, for movies, TV shows and anime",
+              "Anime chain: Stream API catalog → Enma (enma.lol) → AniKoto API. Movies and TV: direct streams, then provider pages",
+              "Choose your main source, switch the others on or off, and set their order",
+              "If one source fails, the app tries the next by itself",
+              "A source that keeps failing is set aside for a while; a slow answer only counts as \"quiet\", so one slow site cannot empty Home",
+              "Android needs no PC or companion server — the phone or TV box works alone",
+              "Windows and Linux start their own small local service for the catalogue"
+            ]
+          },
+          {
+            "h": "Profiles (Multi-Account)",
+            "items": [
+              "Up to 6 profiles, each with its own name, picture, colour, history, saved list and playback settings",
+              "\"Who's watching?\" picker when more than one profile exists",
+              "Switch profile at any time from the avatar in the top bar",
+              "Add, edit or delete profiles in one place"
+            ]
+          },
+          {
+            "h": "Kids Mode and Parental Controls",
+            "items": [
+              "Kids profiles limited to an age: 7, 10, 13, 14 or 16",
+              "Block any genre per profile; the strongest categories always stay blocked",
+              "Daily screen-time limit with a warning before it runs out",
+              "Bedtime window that can cross midnight",
+              "Parental PIN of 4 to 6 digits, stored hashed, with a lockout after wrong guesses",
+              "Give more time from the lock screen: +15 min, +30 min, +1 hour, or skip bedtime tonight",
+              "Kids profiles see Home and Genres only — no Settings"
+            ]
+          },
+          {
+            "h": "My List, Folders and Continue Watching",
+            "items": [
+              "My list button on every title",
+              "Custom folders you name yourself",
+              "Continue Watching with a progress bar and time left",
+              "An ended episode becomes Up next; a finished series leaves the row",
+              "Remove any card with one press",
+              "Kids profiles only see saved titles their age rules allow"
+            ]
+          },
+          {
+            "h": "Optional Account and Sync",
+            "items": [
+              "Guest mode is fully local — nothing leaves the device",
+              "Optional Google sign-in to sync My List, folders, profiles and watch progress between devices",
+              "Playback always works from the device first; a sync problem never stops you watching",
+              "PIN hashes stay in the secure store, never in plain settings"
+            ]
+          },
+          {
+            "h": "Proxies, Privacy and Region",
+            "items": [
+              "HTTP/HTTPS proxy support",
+              "Tor support",
+              "Automatically reuses a VPN or Tor you already run",
+              "Country/region setting for the catalogue, artwork and Tor exit country",
+              "Passwords and tokens are hidden before anything reaches a log"
+            ]
+          },
+          {
+            "h": "Built for the Remote",
+            "items": [
+              "Shows in the Android TV launcher with its own banner",
+              "Every card, button and row works with the D-pad, with a clear focus ring",
+              "Long-press OK on a card for quick actions",
+              "On-screen remote keyboard for search, plus voice search where available",
+              "One press = one action; the layout does not jump when focus moves",
+              "BACK leaves the player; HOME stops playback and does not restart it"
+            ]
+          },
+          {
+            "h": "Storage and Cleanup",
+            "items": [
+              "Settings → Storage → Clear cache removes cached posters, title details, episode lists and shelf rows",
+              "Sign-in, profiles and watch progress stay"
+            ]
+          },
+          {
+            "h": "Look and Feel",
+            "items": [
+              "Sakura theme: glass panels, gradient headings, poster hero images",
+              "Petals settle down when the app is idle; decorative animation pauses during playback",
+              "Shimmer placeholders while shelves load",
+              "Layouts fit phone, desktop and TV screens"
+            ]
+          },
+          {
+            "h": "Languages",
+            "items": [
+              "27 languages, including English, Русский, Español, Português, Français, Deutsch, 日本語, 한국어, 中文 and 繁體中文."
+            ]
+          },
+          {
+            "h": "Keeping It Up to Date",
+            "items": [
+              "Checks for a newer release at start, at most once every 6 hours",
+              "One prompt shows the new version and what changed",
+              "Download & install fetches it in the app",
+              "Later skips that version, so the same prompt does not nag",
+              "Settings → Updates checks on demand and shows your installed version"
+            ]
+          }
+        ]
       },
       {
         "name": "Sakura Onion",
@@ -305,7 +649,179 @@
             "note": "Works on any device · larger download"
           }
         ],
-        "newUntil": "2027-04-17"
+        "newUntil": "2027-04-17",
+        "features": [
+          {
+            "h": "Everything in One Place",
+            "items": [
+              "Movies, TV shows and anime in one app instead of three",
+              "The same app and the same features on phone, TV and desktop",
+              "One universal file, or a smaller file made for your device's CPU",
+              "Remembers your profile, your list and where you stopped"
+            ]
+          },
+          {
+            "h": "Finding Something to Watch",
+            "items": [
+              "Home shelves: Continue Watching, Trending, Popular, Newest, Anime TV, Anime Movies, TV Shows, Movies",
+              "Quick switches for the whole page: All / Movies / TV Shows / Anime TV / Anime Movies",
+              "Filters for genre, type, year and sort order",
+              "Search that starts when you pause typing, with recent searches saved",
+              "Voice search on Android devices that support it",
+              "Genres page for browsing by category",
+              "Posters fill in quickly, with a Find poster option when art is missing",
+              "Reload on any title page fetches fresh details",
+              "Home shelves show at once on the next start, then update quietly"
+            ]
+          },
+          {
+            "h": "Watching",
+            "items": [
+              "Video plays inside the app — no external player, no browser",
+              "Hardware decoding on by default, with an off switch if a device paints a blank or solid-colour picture",
+              "Default Quality: 1080, 720, 480 or Auto",
+              "Resume where you stopped, saved per episode as you watch",
+              "Skip Intro and Skip Outro, with an option to skip intros by themselves",
+              "SUB / DUB switch for anime",
+              "Subtitles on or off, and audio track choice",
+              "Switch source at any time from the player: every server that answered is listed with its quality and language",
+              "±15 seconds seek from a remote; hold the button for fast seek",
+              "Fullscreen button and playback speed control",
+              "A SAK error code on a failed title, so support can find the cause"
+            ]
+          },
+          {
+            "h": "Auto-Play Next Episode (Built for Binge Watching)",
+            "items": [
+              "At the end of an episode a small card shows: \"Next episode in 10\"",
+              "If nobody touches the remote, the next episode starts by itself when the count reaches zero",
+              "Press OK on Play now to start it at once",
+              "Move the remote away to cancel; press Cancel to stay on this episode",
+              "At the end of a season it moves on to the next season when the next season is loaded",
+              "After the last episode it stops and leaves Continue Watching",
+              "Works in the built-in player and the provider-page player",
+              "On by default; turn it off in Settings → Playback → Auto-play next episode"
+            ]
+          },
+          {
+            "h": "When a Site Has No Video",
+            "items": [
+              "Player pages that insist on their own page open inside the app, never in your browser",
+              "Ad redirects and pop-ups are blocked before the page's own scripts run",
+              "Playback starts and unmutes by itself when the picture appears",
+              "Players button opens the list of other players without leaving the screen",
+              "If a page has not started after 15 seconds, a card says \"This player has not started.\" with Open Players, Reload and Back — no more grey screen with no way out",
+              "If no site has a copy of a title, the app says so instead of hanging",
+              "The player that worked last time is tried first next time"
+            ]
+          },
+          {
+            "h": "Sources That Keep Working",
+            "items": [
+              "Many playback providers built in, for movies, TV shows and anime",
+              "Anime chain: Stream API catalog → Enma (enma.lol) → AniKoto API. Movies and TV: direct streams, then provider pages",
+              "Choose your main source, switch the others on or off, and set their order",
+              "If one source fails, the app tries the next by itself",
+              "A source that keeps failing is set aside for a while; a slow answer only counts as \"quiet\", so one slow site cannot empty Home",
+              "Android needs no PC or companion server — the phone or TV box works alone",
+              "Windows and Linux start their own small local service for the catalogue"
+            ]
+          },
+          {
+            "h": "Profiles (Multi-Account)",
+            "items": [
+              "Up to 6 profiles, each with its own name, picture, colour, history, saved list and playback settings",
+              "\"Who's watching?\" picker when more than one profile exists",
+              "Switch profile at any time from the avatar in the top bar",
+              "Add, edit or delete profiles in one place"
+            ]
+          },
+          {
+            "h": "Kids Mode and Parental Controls",
+            "items": [
+              "Kids profiles limited to an age: 7, 10, 13, 14 or 16",
+              "Block any genre per profile; the strongest categories always stay blocked",
+              "Daily screen-time limit with a warning before it runs out",
+              "Bedtime window that can cross midnight",
+              "Parental PIN of 4 to 6 digits, stored hashed, with a lockout after wrong guesses",
+              "Give more time from the lock screen: +15 min, +30 min, +1 hour, or skip bedtime tonight",
+              "Kids profiles see Home and Genres only — no Settings"
+            ]
+          },
+          {
+            "h": "My List, Folders and Continue Watching",
+            "items": [
+              "My list button on every title",
+              "Custom folders you name yourself",
+              "Continue Watching with a progress bar and time left",
+              "An ended episode becomes Up next; a finished series leaves the row",
+              "Remove any card with one press",
+              "Kids profiles only see saved titles their age rules allow"
+            ]
+          },
+          {
+            "h": "Optional Account and Sync",
+            "items": [
+              "Guest mode is fully local — nothing leaves the device",
+              "Optional Google sign-in to sync My List, folders, profiles and watch progress between devices",
+              "Playback always works from the device first; a sync problem never stops you watching",
+              "PIN hashes stay in the secure store, never in plain settings"
+            ]
+          },
+          {
+            "h": "Proxies, Privacy and Region",
+            "items": [
+              "HTTP/HTTPS proxy support",
+              "Tor support",
+              "Automatically reuses a VPN or Tor you already run",
+              "Country/region setting for the catalogue, artwork and Tor exit country",
+              "Passwords and tokens are hidden before anything reaches a log"
+            ]
+          },
+          {
+            "h": "Built for the Remote",
+            "items": [
+              "Shows in the Android TV launcher with its own banner",
+              "Every card, button and row works with the D-pad, with a clear focus ring",
+              "Long-press OK on a card for quick actions",
+              "On-screen remote keyboard for search, plus voice search where available",
+              "One press = one action; the layout does not jump when focus moves",
+              "BACK leaves the player; HOME stops playback and does not restart it"
+            ]
+          },
+          {
+            "h": "Storage and Cleanup",
+            "items": [
+              "Settings → Storage → Clear cache removes cached posters, title details, episode lists and shelf rows",
+              "Sign-in, profiles and watch progress stay"
+            ]
+          },
+          {
+            "h": "Look and Feel",
+            "items": [
+              "Sakura theme: glass panels, gradient headings, poster hero images",
+              "Petals settle down when the app is idle; decorative animation pauses during playback",
+              "Shimmer placeholders while shelves load",
+              "Layouts fit phone, desktop and TV screens"
+            ]
+          },
+          {
+            "h": "Languages",
+            "items": [
+              "27 languages, including English, Русский, Español, Português, Français, Deutsch, 日本語, 한국어, 中文 and 繁體中文."
+            ]
+          },
+          {
+            "h": "Keeping It Up to Date",
+            "items": [
+              "Checks for a newer release at start, at most once every 6 hours",
+              "One prompt shows the new version and what changed",
+              "Download & install fetches it in the app",
+              "Later skips that version, so the same prompt does not nag",
+              "Settings → Updates checks on demand and shows your installed version"
+            ]
+          }
+        ]
       }
     ],
     "mac": []

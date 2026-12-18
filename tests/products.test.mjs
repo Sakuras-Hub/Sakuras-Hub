@@ -39,7 +39,7 @@ console.log('1. the real products.json');
   for (const c of win) { const n = c.querySelector('h3').textContent; const b = c.querySelector('a.btn');
     ok(b && b.href === want[n] && b.getAttribute('download') !== null && !b.target, n + ': Download is the direct link, opens no blank tab');
     const more = c.querySelector('details.app-more');
-    if (n === 'Sakura Stream') ok(!more || more.querySelectorAll('h4').length === 0, n + ': no feature sections (simple card)');
+    if (n === 'Sakura Stream') ok(more && more.querySelectorAll('h4').length === 16 && more.open === false && more.textContent.includes('Skip Intro'), n + ': all 16 README feature sections, collapsed');
     else ok(more && more.querySelectorAll('h4').length >= 6 && more.open === false, n + ': collapsed "All features" with sections');
     const rel = [...c.querySelectorAll('.app-note a')]; ok(rel.length === 1 && /releases\/tag\//.test(rel[0].href) && rel[0].target === '_blank' && /noopener/.test(rel[0].rel), n + ': Release page link opens safely'); }
   const lin = apps(d, 'linux'); const linNames = lin.map((c)=>c.querySelector('h3').textContent);

@@ -21,7 +21,7 @@ PLATFORMS = ["windows", "linux", "android", "mac"]
 STATUSES = {"", "new", "beta", "soon"}
 LIMITS = {"name": 80, "icon": 8, "version": 20, "desc": 700, "action": 30, "note": 80, "href": 500, "more": 500,
           "tag": 30, "h": 80, "item": 500, "eta": 40, "platform": 20}
-MAX = {"tags": 8, "sections": 12, "items": 30, "upcoming_platforms": 6}
+MAX = {"tags": 8, "sections": 20, "items": 30, "upcoming_platforms": 6}
 UA = "Mozilla/5.0 (compatible; SakurasHub-products-check/1.0)"
 
 

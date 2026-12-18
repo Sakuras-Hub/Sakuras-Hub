@@ -1947,7 +1947,7 @@ function initHome(){
       status: /^(new|beta|soon)$/.test(a.status) ? a.status : '', features: [], downloads: [],
       newUntil: /^\d{4}-\d{2}-\d{2}$/.test(str(a.newUntil, 10)) ? str(a.newUntil, 10) : ''
     };
-    (Array.isArray(a.features) ? a.features : []).slice(0, 12).forEach(function(sec){
+    (Array.isArray(a.features) ? a.features : []).slice(0, 20).forEach(function(sec){
       if (!sec || typeof sec !== 'object') return;
       var h = str(sec.h, 80), items = strList(sec.items, 30, 500);
       if (h && items.length) out.features.push({ h: h, items: items });
