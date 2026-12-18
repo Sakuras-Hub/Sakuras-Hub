@@ -9831,6 +9831,19 @@
     "countries": []
   },
   {
+    "rank": 231,
+    "name": "KickAssAnime",
+    "url": "https://kaa.al/",
+    "slug": "kickassanime",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -28628,6 +28641,19 @@
     "name": "WuWaWiki",
     "url": "https://wuwawiki.com/",
     "slug": "wuwawiki",
+    "section": "Gacha Games",
+    "category": "gacha",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Gacha, Games, Mobile, Free",
+    "countries": []
+  },
+  {
+    "rank": 19,
+    "name": "KQM",
+    "url": "https://keqingmains.com/",
+    "slug": "kqm",
     "section": "Gacha Games",
     "category": "gacha",
     "pricing": "free*",
@@ -57827,6 +57853,58 @@
     "countries": []
   },
   {
+    "rank": 1918,
+    "name": "MangaSuper",
+    "url": "https://mangasuper.com",
+    "slug": "mangasuper",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1919,
+    "name": "MG Komik",
+    "url": "https://one.mgkomik.to",
+    "slug": "mgkomik2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1920,
+    "name": "Nebula Scans",
+    "url": "https://www.nebula-scans.kdns.fr",
+    "slug": "nebulascans",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 1921,
+    "name": "Noble Scans",
+    "url": "https://noble-scans.com",
+    "slug": "noblescans",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -71181,6 +71259,36 @@
     "rank": 548,
     "name": "streamingcommunityz",
     "url": "https://streamingcommunityz.eat/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 549,
+    "name": "carateen",
+    "url": "https://topcineema.co/",
+    "slug": "carateen2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 550,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.ing/",
     "slug": "streamingcommunityz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
@@ -86196,6 +86304,19 @@
     "name": "ResearchGate",
     "url": "https://www.researchgate.net/search",
     "slug": "researchgate",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 535,
+    "name": "NovelRaven",
+    "url": "https://novelraven.com/",
+    "slug": "novelraven",
     "section": "Novel Reading",
     "category": "novel",
     "pricing": "free*",

@@ -1,5 +1,53 @@
 [
   {
+    "url": "https://kaa.al/",
+    "name": "KickAssAnime",
+    "section": "Anime Streaming",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://keqingmains.com/",
+    "name": "KQM",
+    "section": "Gacha Games",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://mangasuper.com",
+    "name": "MangaSuper",
+    "section": "Manga Reading",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://one.mgkomik.to",
+    "name": "MG Komik",
+    "section": "Manga Reading",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://www.nebula-scans.kdns.fr",
+    "name": "Nebula Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://topcineema.co/",
+    "name": "carateen",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://streamingcommunityz.ing/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-18"
+  },
+  {
+    "url": "https://novelraven.com/",
+    "name": "NovelRaven",
+    "section": "Novel Reading",
+    "date": "2026-12-18"
+  },
+  {
     "url": "https://aniyan.to/",
     "name": "Aniyan",
     "section": "Anime Streaming",
@@ -549,54 +597,6 @@
     "url": "https://aniworks.net/",
     "name": "Aniworks",
     "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://daosearch.io/",
-    "name": "DaoSearch",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://dubonly.com/",
-    "name": "DubOnly",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://keyframe-staff-list.com/",
-    "name": "KeyFrame Staff List",
-    "section": "Database/Tracker",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://donghuanation.com/",
-    "name": "DonghuaNation",
-    "section": "Donghua Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://yts.pw/",
-    "name": "YTS",
-    "section": "Download",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://mangascroll.app/",
-    "name": "MangaScroll",
-    "section": "Manga Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://yuri-island.com",
-    "name": "YuriIsland",
-    "section": "Manga Reading",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://manhwaweb.ws/genre/english",
-    "name": "manhwaweb",
-    "section": "Manhwa Reading",
     "date": "2026-12-12"
   }
 ]
