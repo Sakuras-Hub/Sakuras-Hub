@@ -9844,6 +9844,34 @@
     "countries": []
   },
   {
+    "rank": 232,
+    "name": "animerulz",
+    "url": "https://animerulz.co.in/",
+    "slug": "animerulz",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 233,
+    "name": "AniWave",
+    "url": "https://aniwave.cx/",
+    "slug": "aniwave2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -28663,6 +28691,32 @@
     "countries": []
   },
   {
+    "rank": 20,
+    "name": "Akasha System",
+    "url": "https://akasha.cv/",
+    "slug": "akashasystem",
+    "section": "Gacha Games",
+    "category": "gacha",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Gacha, Games, Mobile, Free",
+    "countries": []
+  },
+  {
+    "rank": 21,
+    "name": "Genshin Interactive Map",
+    "url": "https://genshin-impact-map.appsample.com/",
+    "slug": "genshininteractivemap",
+    "section": "Gacha Games",
+    "category": "gacha",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Gacha, Games, Mobile, Free",
+    "countries": []
+  },
+  {
     "url": "https://vndb.org/",
     "name": "Visual Novel DB",
     "section": "Games",
@@ -33525,6 +33579,21 @@
     "emoji": "",
     "tags": "Live TV, Sports, Streaming, Free",
     "countries": []
+  },
+  {
+    "rank": 188,
+    "name": "FutbolLibre",
+    "url": "https://futbollibrestvhd.org/",
+    "slug": "futbollibre2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": [
+      "ES"
+    ]
   },
   {
     "url": "https://mangaball.net/",
@@ -58676,6 +58745,19 @@
     "countries": []
   },
   {
+    "rank": 58,
+    "name": "jjaptoon",
+    "url": "https://prod.jjaptoon010.com/",
+    "slug": "jjaptoon2",
+    "section": "Manhwa Reading",
+    "category": "manhwa",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manhwa, Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "Ente Photos",
     "url": "https://ente.com",
@@ -71289,6 +71371,64 @@
     "rank": 550,
     "name": "streamingcommunityz",
     "url": "https://streamingcommunityz.ing/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 551,
+    "name": "cnoto",
+    "url": "https://beta.cno.to/",
+    "slug": "cnoto",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 552,
+    "name": "hindidrama",
+    "url": "https://hindidrama.net/",
+    "slug": "hindidrama",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 553,
+    "name": "MovieRulz",
+    "url": "https://www.5movierulz.boutique/",
+    "slug": "movierulz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 554,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.here/",
     "slug": "streamingcommunityz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
