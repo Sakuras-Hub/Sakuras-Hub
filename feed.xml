@@ -5,7 +5,49 @@
   <link rel="self" type="application/atom+xml" href="https://sakuras-hub.github.io/Sakuras-Hub/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sakuras-hub.github.io/Sakuras-Hub/directory"/>
   <id>https://sakuras-hub.github.io/Sakuras-Hub/feed.xml</id>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
+  <entry>
+    <title>FAnime</title>
+    <link rel="alternate" href="https://aniv.tv/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/aniv.tv</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>FutbolLibre</title>
+    <link rel="alternate" href="https://futbollibreaqui.org/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/futbollibreaqui.org</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>⁠isLiberty</title>
+    <link rel="alternate" href="https://isliberty.org/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/isliberty.org</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Basement</title>
+    <link rel="alternate" href="https://basementx.pro/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/basementx.pro</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Heartive</title>
+    <link rel="alternate" href="https://heartives.pages.dev/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/heartives.pages.dev</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>moanatv.</title>
+    <link rel="alternate" href="https://moanatv.live/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/moanatv.live</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
   <entry>
     <title>animerulz</title>
     <link rel="alternate" href="https://animerulz.co.in/"/>
@@ -661,48 +703,6 @@
     <title>AnimeVyre</title>
     <link rel="alternate" href="https://animevyre.net/"/>
     <id>https://sakuras-hub.github.io/Sakuras-Hub/new/animevyre.net</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>AniSnatch</title>
-    <link rel="alternate" href="https://anisnatch.to/home"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/anisnatch.to/home</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Aniverse</title>
-    <link rel="alternate" href="https://www.aniversehd.sbs/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/aniversehd.sbs</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>aniwavebr</title>
-    <link rel="alternate" href="https://aniwave.gr/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/aniwave.gr</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Just4Anime</title>
-    <link rel="alternate" href="https://just4anime.live/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/just4anime.live</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>KooAnime</title>
-    <link rel="alternate" href="https://kooanime.lol/home"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/kooanime.lol/home</id>
-    <updated>2026-12-12T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Lunar</title>
-    <link rel="alternate" href="https://lunarx.lol/anime"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/lunarx.lol/anime</id>
     <updated>2026-12-12T00:00:00Z</updated>
     <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
   </entry>

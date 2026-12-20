@@ -9872,6 +9872,19 @@
     "countries": []
   },
   {
+    "rank": 234,
+    "name": "FAnime",
+    "url": "https://aniv.tv/",
+    "slug": "fanime",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -33594,6 +33607,34 @@
     "countries": [
       "ES"
     ]
+  },
+  {
+    "rank": 189,
+    "name": "FutbolLibre",
+    "url": "https://futbollibreaqui.org/",
+    "slug": "futbollibre2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": [
+      "ES"
+    ]
+  },
+  {
+    "rank": 190,
+    "name": "⁠isLiberty",
+    "url": "https://isliberty.org/",
+    "slug": "isliberty",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
   },
   {
     "url": "https://mangaball.net/",
@@ -71439,6 +71480,45 @@
     "countries": [
       "IT"
     ]
+  },
+  {
+    "rank": 555,
+    "name": "Basement",
+    "url": "https://basementx.pro/",
+    "slug": "basement2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 556,
+    "name": "Heartive",
+    "url": "https://heartives.pages.dev/",
+    "slug": "heartive2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 557,
+    "name": "moanatv.",
+    "url": "https://moanatv.live/",
+    "slug": "moanatv2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
   },
   {
     "url": "https://kara.moe/",

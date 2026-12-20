@@ -1,5 +1,41 @@
 [
   {
+    "url": "https://aniv.tv/",
+    "name": "FAnime",
+    "section": "Anime Streaming",
+    "date": "2026-12-20"
+  },
+  {
+    "url": "https://futbollibreaqui.org/",
+    "name": "FutbolLibre",
+    "section": "Live TV & Sports",
+    "date": "2026-12-20"
+  },
+  {
+    "url": "https://isliberty.org/",
+    "name": "⁠isLiberty",
+    "section": "Live TV & Sports",
+    "date": "2026-12-20"
+  },
+  {
+    "url": "https://basementx.pro/",
+    "name": "Basement",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-20"
+  },
+  {
+    "url": "https://heartives.pages.dev/",
+    "name": "Heartive",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-20"
+  },
+  {
+    "url": "https://moanatv.live/",
+    "name": "moanatv.",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-20"
+  },
+  {
     "url": "https://animerulz.co.in/",
     "name": "animerulz",
     "section": "Anime Streaming",
@@ -560,42 +596,6 @@
   {
     "url": "https://animevyre.net/",
     "name": "AnimeVyre",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://anisnatch.to/home",
-    "name": "AniSnatch",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.aniversehd.sbs/",
-    "name": "Aniverse",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://aniwave.gr/",
-    "name": "aniwavebr",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://just4anime.live/",
-    "name": "Just4Anime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://kooanime.lol/home",
-    "name": "KooAnime",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://lunarx.lol/anime",
-    "name": "Lunar",
     "section": "Anime Streaming",
     "date": "2026-12-12"
   }
