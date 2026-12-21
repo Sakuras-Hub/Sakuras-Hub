@@ -1,5 +1,65 @@
 [
   {
+    "url": "https://kanzentv.com/",
+    "name": "KanzenTV",
+    "section": "Anime Streaming",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://gstandtv.github.io/",
+    "name": "⁠GrandStand",
+    "section": "Apps",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://mmafull.com/",
+    "name": "MMAFull",
+    "section": "Live TV & Sports",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://v1.ainzscans.uk",
+    "name": "Ainz Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://kissraw.com",
+    "name": "KissRaw",
+    "section": "Manga Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://komikindo.sh",
+    "name": "KomikIndoID",
+    "section": "Manga Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://tsukicomics.com",
+    "name": "Tsuki Comics",
+    "section": "Manga Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://www.kutoon.com",
+    "name": "咕咚漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://url.blacktoonclub.com/",
+    "name": "Blacktoon",
+    "section": "Manhwa Reading",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://aerimusic.app/",
+    "name": "⁠Aeri",
+    "section": "Music",
+    "date": "2026-12-21"
+  },
+  {
     "url": "https://aniv.tv/",
     "name": "FAnime",
     "section": "Anime Streaming",
@@ -538,65 +598,5 @@
     "name": "DramaCafe",
     "section": "Movies & TV Streaming",
     "date": "2026-12-13"
-  },
-  {
-    "url": "https://www.5movierulz.mortgage/",
-    "name": "MovieRulz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://www.networkworld.com/article/962546/virtual-assistants-hear-everything-so-watch-what-you-say-i-m-not-kidding.html",
-    "name": "3",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.datatilsynet.no/en/news/news-2024/reprimand-issued-to-disqus/",
-    "name": "Source",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.theregister.com/2016/08/31/dropbox_2012_credentials_file_is_real/",
-    "name": "Source",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.theregister.com/2024/06/06/adobe_users_upset_over_content/",
-    "name": "Source",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://www.theregister.com/2009/07/18/amazon_removes_1984_from_kindle/",
-    "name": "Source",
-    "section": "Adblocking / Privacy",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animedekho.tv/home",
-    "name": "AnimeDekho",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animei.space/",
-    "name": "Animei",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animetsu.site/",
-    "name": "animetsu.site",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
-  },
-  {
-    "url": "https://animevyre.net/",
-    "name": "AnimeVyre",
-    "section": "Anime Streaming",
-    "date": "2026-12-12"
   }
 ]
