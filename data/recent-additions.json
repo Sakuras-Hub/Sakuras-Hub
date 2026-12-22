@@ -1,5 +1,83 @@
 [
   {
+    "url": "https://flix.quest/",
+    "name": "⁠FlixQuest",
+    "section": "Apps",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://heartive.watch/",
+    "name": "Heartive",
+    "section": "Download",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://paimon.moe/",
+    "name": "Paimon.moe",
+    "section": "Gacha Games",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://cinevid.link/",
+    "name": "⁠Cinevid",
+    "section": "Live TV & Sports",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://www.fctv33go.rest/",
+    "name": "⁠FCTV33",
+    "section": "Live TV & Sports",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://mangaraw.ai",
+    "name": "Mangaraw.ai",
+    "section": "Manga Reading",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://web.topcineema.com/",
+    "name": "carateen",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://framextv.app/",
+    "name": "frameXTV",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://moviesmod.ceo/",
+    "name": "moviesmod",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "http://movy.sc/",
+    "name": "Movy",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://phland.org/",
+    "name": "Phland",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://melo-foundation.github.io/melo/",
+    "name": "⁠melo",
+    "section": "Music",
+    "date": "2026-12-22"
+  },
+  {
+    "url": "https://sci-net.xyz/",
+    "name": "Sci-Net",
+    "section": "Novel Reading",
+    "date": "2026-12-22"
+  },
+  {
     "url": "https://kanzentv.com/",
     "name": "KanzenTV",
     "section": "Anime Streaming",
@@ -520,83 +598,5 @@
     "name": "CleanBookGuy",
     "section": "Novel Reading",
     "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/user/Ganba?f=0&c=3_1&q=",
-    "name": "Ganba",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/user/HowUnfortunate?f=0&c=3_1&q=",
-    "name": "HowUnfortunate",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BLuCaZ%5D%22",
-    "name": "LuCaZ",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5Bpzg%5D%22",
-    "name": "PZG",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://runo.ink/",
-    "name": "RUNO",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BStick%5D%22",
-    "name": "Stick",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://nyaa.si/?f=0&c=3_1&q=%22%5BTroglodyte%5D%22",
-    "name": "Troglodyte",
-    "section": "Novel Reading",
-    "date": "2026-12-15"
-  },
-  {
-    "url": "https://lagoonscans.net",
-    "name": "Lagoon Scans",
-    "section": "Manga Reading",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://01.lumosgg.top",
-    "name": "LumosKomik",
-    "section": "Manga Reading",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://starzmanga.org",
-    "name": "Manga Starz",
-    "section": "Manga Reading",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://mangaleknet.com",
-    "name": "مانجا ليك",
-    "section": "Manga Reading",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://chillnight.cc/",
-    "name": "Chillnight",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-13"
-  },
-  {
-    "url": "https://ddramacafe-tv.rest/",
-    "name": "DramaCafe",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-13"
   }
 ]
