@@ -2,7 +2,7 @@ name: Weekly site check (Lighthouse)
 
 # Opens your live site in a real Chrome browser once a week and measures speed,
 # accessibility, best practices and SEO. A summary goes to Discord (alerts channel).
-# Needs the repository variable SITE_URL (your final website address). Without it this does nothing.
+# Uses the repository variable SITE_URL if it is set; otherwise the site address in data/site.json.
 
 on:
   schedule:
@@ -15,7 +15,6 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
-    if: ${{ vars.SITE_URL != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +28,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Lighthouse on the main pages
+      - name: Find the site address
+        id: site
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
           base="${SITE_URL%/}"
+          if [ -z "$base" ]; then
+            base="$(python -c "import json; print(json.load(open('data/site.json', encoding='utf-8'))['site']['address'].rstrip('/'))")"
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "Checking $base"
+
+      - name: Run Lighthouse on the main pages
+        run: |
+          base="${{ steps.site.outputs.base }}"
           i=0
           for path in "" "/directory" "/about" "/sections/anime"; do
             i=$((i+1))

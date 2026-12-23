@@ -18,7 +18,7 @@ the pages read their JSON from that one place on GitHub.
 | `404.html` | "Page not found" page (GitHub Pages and Vercel both use it automatically) |
 | `assets/` | Site icons and the Inter font |
 | `errors/` | Spare error pages (400 401 403 405 408 410 429 500-504), only for Apache / nginx hosting |
-| `preview.png` | Image shown when the link is shared |
+| `preview.jpg` | Image shown when the link is shared |
 | `robots.txt`, `sitemap.xml` | Search engine files |
 | `.nojekyll` | Only matters on GitHub Pages. Safe to leave |
 | `vercel.json`, `.vercelignore` | Vercel settings (see Deploying on Vercel) |
@@ -27,7 +27,7 @@ the pages read their JSON from that one place on GitHub.
 | Path | What it is |
 |---|---|
 | `data/info.json` | The master list of sites (about 6,500). The daily job adds to it, the weekly job removes dead ones, and the Cloudflare worker reads it |
-| `data/status.json` | Saved snapshot of site up/down checks. Shown on the Monitor tab when the worker can't be reached |
+| `data/status.json` | Saved snapshot of site up/down checks, written by the old status tool (`scripts/updater.py --status`). The live Monitor tab reads the Cloudflare worker directly |
 | `data/site.json`, `data/categories.json`, `data/home.json`, `data/about.json`, `data/faq.json`, `data/disclaimer.json`, `data/donate.json`, `data/site-icons.json` | The files the rebuild job reads to write the pages |
 | `data/products.json` | The apps and downloads on the Products page. It is also served with the site so repeat visits are instant |
 | `data/main_script.json`, `data/supported_games.json`, `data/supported_executors.json`, `data/changelog.json` | Live Script Hub data. The Products page reads these from GitHub, so edits show up without redeploying; a copy pasted into `products.html` is the last resort |
@@ -65,7 +65,7 @@ Deploy or update it with `npx wrangler deploy` from inside `monitor-worker/`. Th
 
 How the repo is set up for it:
 - `vercel.json` turns on clean addresses, so `yoursite.com/directory`, `/products`, `/about` and `/donate` open the right page (the `.html` versions redirect to them). It also adds security headers, caches `assets/` for a week, and skips a redeploy when a push only touches data or scripts (the daily `data/info.json` update does not rebuild the site).
-- `.vercelignore` keeps `scripts/`, `monitor-worker/`, `.github/` and the private data files out of the deployed site. `data/products.json` is kept because the Products page reads it directly. They all stay in GitHub.
+- `.vercelignore` keeps `scripts/`, `monitor-worker/`, `.github/` and the private data files out of the deployed site. `data/products.json` and `data/info.json` are kept because the pages read them directly (the Directory tries `data/info.json` on the site first, and only falls back to raw.githubusercontent.com). They all stay in GitHub.
 - `404.html` is used automatically for any missing page. Vercel does not let a static site customize other error codes, so the pages in `errors/` only matter on a host you control.
 - The Cloudflare worker allows any website to read its `/status`, so the Monitor tab works on Vercel without changes.
 
@@ -120,7 +120,7 @@ Press Ctrl+C in the window.
 
 ## Preview images
 
-`preview.png` is the hub's share image. `assets/og-*.png` are the share images for the other pages (Discord and Telegram show them in link previews).
+`preview.jpg` is the hub's share image. `assets/og-*.jpg` are the share images for the other pages (Discord and Telegram show them in link previews). They are JPEG (quality 88, 1200x630, about 200 KB each) so link previews load fast.
 
 ## Cleaning the Directory list
 
@@ -152,10 +152,10 @@ Adult sites are only counted, never named (add `--show-nsfw` in the workflow, or
 `assets/site-responsive.css` and `assets/site-tv.js` are loaded on every page (alongside `site-nav.css`/`site-nav.js`) and must not be removed. The CSS guards against sideways scroll, keeps tap targets and form fields phone-friendly, and scales type and layout at 1600px, 2300px and 3100px so the site reads well on 1080p, 1440p and 4K TVs and ultrawide monitors. The JS adds a skip link and spatial navigation (arrow keys / D-pad / gamepad) that engages on TV browsers, with a gamepad, or with `?tv=1`; on an ordinary desktop the arrow keys still scroll normally. `install-nav.py` and `build-sections.py` add both files automatically, so a rebuild keeps them. Change these two files instead of adding per-page overrides.
 
 ## Other tools
-The share images (`assets/og-*.png`, `preview.png`) are full-colour PNGs with the logo on top; don't run them through a palette optimiser, it makes the logo blotchy. `scripts/tools/discord_notify.py` is the Discord poster (try it with `--dry-run`). Fuse.js is Apache-2.0 licensed (`assets/vendor/fuse.LICENSE.txt`).
+The share images (`assets/og-*.jpg`, `preview.jpg`) are full-colour JPEGs with the logo on top. Keep them JPEG at about 200 KB: PNG versions were about 1.3 MB each and slowed link previews. `scripts/tools/discord_notify.py` is the Discord poster (try it with `--dry-run`). Fuse.js is Apache-2.0 licensed (`assets/vendor/fuse.LICENSE.txt`).
 
 ## Security headers
-`vercel.json` enforces a safe subset of a Content-Security-Policy and sends the full policy as *Report-Only*. After deploying, open each page with the browser console open: if you see "Content Security Policy" warnings, a host is missing from the list. When there are none, rename the header `Content-Security-Policy-Report-Only` to `Content-Security-Policy` and add `script-src`, `connect-src` etc. to the enforced one.
+`vercel.json` sends the full Content-Security-Policy as an enforced header (`Content-Security-Policy`). Allowed sources: own files, inline scripts and styles, `cdn.jsdelivr.net` (vault library on Products), any https image, and the API hosts the pages call (raw.githubusercontent.com, *.workers.dev, weao.xyz, api.guerrillamail.com, api.maildrop.cc). If you add a new outside service, add its host to `script-src` or `connect-src` in `vercel.json`, or the browser blocks it. Check the browser console after such a change.
 
 
 ## Staying hands-off (what watches what)

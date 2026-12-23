@@ -33,7 +33,7 @@ console.log('1. the real products.json');
   ok(win.length === 3 && names.includes('Sakura Launcher') && names.includes('Sakura Stream') && names.includes('Sakura Onion'), 'Windows tab lists ' + names.join(', '));
   const want = {
     'Sakura Launcher': 'https://github.com/Sakuras-Hub/Sakruas-Launcher/releases/download/1.10/SakruasLauncher.exe',
-    'Sakura Stream': 'https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.06/Sakura-Setup-1.0.5.exe',
+    'Sakura Stream': 'https://github.com/Sakuras-Hub/Streaming-App/releases/download/1.0.5/Sakura-Setup-1.0.5.exe',
     'Sakura Onion': 'https://github.com/Sakuras-Hub/Sakura-Onion-windows-/releases/download/1.00/SakuraOnion.exe'
   };
   for (const c of win) { const n = c.querySelector('h3').textContent; const b = c.querySelector('a.btn');

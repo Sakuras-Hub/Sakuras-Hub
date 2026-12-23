@@ -197,11 +197,11 @@ def head(title, desc, canonical, jsonld):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{esc(BASE)}assets/og-directory.png">
+<meta property="og:image" content="{esc(BASE)}assets/og-directory.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{esc(BASE)}assets/og-directory.png">
+<meta name="twitter:image" content="{esc(BASE)}assets/og-directory.jpg">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>

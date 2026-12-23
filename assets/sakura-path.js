@@ -235,7 +235,7 @@
     var ANG = [0, 0, 0, 0, 0, 0];
     var solo = false;                     // phones get one straight path with one gate
     function resize() {
-      W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 3);   // 3x phone screens stay sharp
+      W = Math.max(1, innerWidth); H = Math.max(1, innerHeight); dpr = Math.min(devicePixelRatio || 1, 2);   // cap at 2x so high-density phones stay smooth
       cv.width = W * dpr; cv.height = H * dpr;
       cw = clamp(W / 320, 3, CELL_PX) * quality;
       cw = Math.round(cw * dpr) / dpr; ch = Math.round(cw * 1.85 * dpr) / dpr;   // whole screen pixels keep characters crisp
