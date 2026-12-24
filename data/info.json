@@ -9898,6 +9898,19 @@
     "countries": []
   },
   {
+    "rank": 237,
+    "name": "AniVault",
+    "url": "https://www.anivault.co/",
+    "slug": "anivault",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -27643,6 +27656,32 @@
     "name": "Heartive",
     "url": "https://heartive.watch/",
     "slug": "heartive2",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
+    "countries": []
+  },
+  {
+    "rank": 574,
+    "name": "Terabox Downloader",
+    "url": "https://getindevice.com/terabox-downloader/",
+    "slug": "teraboxdownloader",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Debrid, Leech, Free",
+    "countries": []
+  },
+  {
+    "rank": 575,
+    "name": "VegaMovies",
+    "url": "https://1vegamovies.fit/",
+    "slug": "vegamovies2",
     "section": "Download",
     "category": "download",
     "pricing": "free*",
@@ -59084,6 +59123,19 @@
     "countries": []
   },
   {
+    "rank": 60,
+    "name": "Blacktoon",
+    "url": "https://blackurls.com/",
+    "slug": "blacktoon2",
+    "section": "Manhwa Reading",
+    "category": "manhwa",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manhwa, Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "Ente Photos",
     "url": "https://ente.com",
@@ -64590,6 +64642,19 @@
     "nsfw": false,
     "emoji": "",
     "tags": "Tools, Music, Audio, Free",
+    "countries": []
+  },
+  {
+    "rank": 420,
+    "name": "⁠Magazedia",
+    "url": "https://en.magazedia.com/",
+    "slug": "magazedia",
+    "section": "Misc Tools",
+    "category": "tools",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Tools, Reading, Free",
     "countries": []
   },
   {
@@ -71824,6 +71889,64 @@
     "emoji": "",
     "tags": "Movies, TV, Streaming, Free, HD",
     "countries": []
+  },
+  {
+    "rank": 566,
+    "name": "carateen",
+    "url": "https://topcineema.guru/",
+    "slug": "carateen2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 567,
+    "name": "dulo",
+    "url": "https://dulo.foo/",
+    "slug": "dulo2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 568,
+    "name": "hdhub4u",
+    "url": "https://new19.hdhub4u.cl/",
+    "slug": "hdhub4u2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 569,
+    "name": "MovieRulz",
+    "url": "https://www.5movierulz.equipment/",
+    "slug": "movierulz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
   },
   {
     "url": "https://kara.moe/",

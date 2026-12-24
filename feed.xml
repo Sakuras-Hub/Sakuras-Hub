@@ -5,7 +5,70 @@
   <link rel="self" type="application/atom+xml" href="https://sakuras-hub.github.io/Sakuras-Hub/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sakuras-hub.github.io/Sakuras-Hub/directory"/>
   <id>https://sakuras-hub.github.io/Sakuras-Hub/feed.xml</id>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>AniVault</title>
+    <link rel="alternate" href="https://www.anivault.co/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/anivault.co</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Terabox Downloader</title>
+    <link rel="alternate" href="https://getindevice.com/terabox-downloader/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/getindevice.com/terabox-downloader</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Download. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>VegaMovies</title>
+    <link rel="alternate" href="https://1vegamovies.fit/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/1vegamovies.fit</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Download. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Blacktoon</title>
+    <link rel="alternate" href="https://blackurls.com/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/blackurls.com</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Manhwa Reading. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>⁠Magazedia</title>
+    <link rel="alternate" href="https://en.magazedia.com/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/en.magazedia.com</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Misc Tools. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>carateen</title>
+    <link rel="alternate" href="https://topcineema.guru/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/topcineema.guru</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>dulo</title>
+    <link rel="alternate" href="https://dulo.foo/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/dulo.foo</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>hdhub4u</title>
+    <link rel="alternate" href="https://new19.hdhub4u.cl/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/new19.hdhub4u.cl</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>MovieRulz</title>
+    <link rel="alternate" href="https://www.5movierulz.equipment/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/5movierulz.equipment</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
   <entry>
     <title>AnimeFox</title>
     <link rel="alternate" href="https://animefox.to/"/>
@@ -642,68 +705,5 @@
     <id>https://sakuras-hub.github.io/Sakuras-Hub/new/notflixtv.com</id>
     <updated>2026-12-16T00:00:00Z</updated>
     <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>streamingcommunityz</title>
-    <link rel="alternate" href="https://streamingcommunityz.sarl/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/streamingcommunityz.sarl</id>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Vidbox</title>
-    <link rel="alternate" href="https://vidbox.wtf/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/vidbox.wtf</id>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>world4u</title>
-    <link rel="alternate" href="https://world4ufree.ng/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/world4ufree.ng</id>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Animetsu</title>
-    <link rel="alternate" href="https://animetsu.net/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/animetsu.net</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Kanae</title>
-    <link rel="alternate" href="https://kanae.to/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/kanae.to</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Top Chinese Anime</title>
-    <link rel="alternate" href="https://topchineseanime.online/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/topchineseanime.online</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Anisub</title>
-    <link rel="alternate" href="https://anisub.tv/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/anisub.tv</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Asian Drama. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>XPrime</title>
-    <link rel="alternate" href="https://xprime.su/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/xprime.su</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Asian Drama. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>**1r0n**</title>
-    <link rel="alternate" href="https://nyaa.si/user/tsuna69"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/nyaa.si/user/tsuna69</id>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
   </entry>
 </feed>
