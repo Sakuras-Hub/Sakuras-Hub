@@ -1,5 +1,281 @@
 [
   {
+    "url": "https://m.anytoon.co.kr",
+    "name": "Anytoon",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://astreascans.com",
+    "name": "AstreaScans",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://bacakomik.cx",
+    "name": "BacaKomik",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://dxdfansub.com",
+    "name": "DxD Fansub",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://shadowss.net",
+    "name": "EShadow",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://floresscans.com",
+    "name": "Flores Scans",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.goodtoon018.com",
+    "name": "GoodToon",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://v1.ikiru.ws",
+    "name": "Ikiru",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://indimanga.in",
+    "name": "IndiManga",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://jmanga.review",
+    "name": "Jmanga",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://jmanga.at",
+    "name": "Jmanga.at",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://page.kakao.com",
+    "name": "KakaoPage",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://klmanga.bond",
+    "name": "Klmanga",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://mangaplus.shueisha.tv",
+    "name": "MANGA Plus TV (unoriginal)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://mangapoisk.dev",
+    "name": "MangaPoisk",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://fr.mangatoon.mobi",
+    "name": "MangaToon (Limited)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://de.mangatoon.mobi",
+    "name": "MangaToon (Limited)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://it.mangatoon.mobi",
+    "name": "MangaToon (Limited)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://ar.mangatoon.mobi",
+    "name": "MangaToon (Limited)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.mcomics.co.kr",
+    "name": "Mcomics",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://merlinshoujo.com",
+    "name": "Merlin Shoujo",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://mojoin.com",
+    "name": "MOJOIN",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://m.mrblue.com",
+    "name": "Mr. Blue",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://novatoon.com",
+    "name": "Novatoon",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://okuscans.com",
+    "name": "OkuScans",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://rawfree.mobi",
+    "name": "Rawfree",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://saficizgi.com",
+    "name": "Safi Çizgi",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://summertoons.xyz",
+    "name": "SummerToon",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://syosetu.pink",
+    "name": "Syosetu (Unoriginal)",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://019.toonkor.net",
+    "name": "Toonkor",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://toptoon.com",
+    "name": "Toptoon",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://v1.yukomik.com",
+    "name": "YuKomik",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://yawaspi.com",
+    "name": "やわらかスピリッツ",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "http://galaxyheavyblow.web.fc2.com",
+    "name": "ワンパンマン",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.guoman8.cc",
+    "name": "国漫吧",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.mkzhan.com",
+    "name": "漫客栈",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.manmanapp.com",
+    "name": "漫漫漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://manwacx.cc",
+    "name": "漫蛙漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.aymry.com",
+    "name": "艾米漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://yemancomic.com",
+    "name": "野蛮漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.dingmanhua.com",
+    "name": "顶漫画",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://012.manakor.com",
+    "name": "마나코",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://001.blacktoon573.com",
+    "name": "블랙툰",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.jjaptoon011.com",
+    "name": "짭툰",
+    "section": "Manga Reading",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.tamilblasters.store/",
+    "name": "1tamilblasters",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-25"
+  },
+  {
+    "url": "https://multimovies.help/",
+    "name": "Multi movies",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-25"
+  },
+  {
     "url": "https://www.anivault.co/",
     "name": "AniVault",
     "section": "Anime Streaming",
@@ -322,281 +598,5 @@
     "name": "FAnime",
     "section": "Anime Streaming",
     "date": "2026-12-20"
-  },
-  {
-    "url": "https://futbollibreaqui.org/",
-    "name": "FutbolLibre",
-    "section": "Live TV & Sports",
-    "date": "2026-12-20"
-  },
-  {
-    "url": "https://isliberty.org/",
-    "name": "⁠isLiberty",
-    "section": "Live TV & Sports",
-    "date": "2026-12-20"
-  },
-  {
-    "url": "https://basementx.pro/",
-    "name": "Basement",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-20"
-  },
-  {
-    "url": "https://heartives.pages.dev/",
-    "name": "Heartive",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-20"
-  },
-  {
-    "url": "https://moanatv.live/",
-    "name": "moanatv.",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-20"
-  },
-  {
-    "url": "https://animerulz.co.in/",
-    "name": "animerulz",
-    "section": "Anime Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://aniwave.cx/",
-    "name": "AniWave",
-    "section": "Anime Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://akasha.cv/",
-    "name": "Akasha System",
-    "section": "Gacha Games",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://genshin-impact-map.appsample.com/",
-    "name": "Genshin Interactive Map",
-    "section": "Gacha Games",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://futbollibrestvhd.org/",
-    "name": "FutbolLibre",
-    "section": "Live TV & Sports",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://prod.jjaptoon010.com/",
-    "name": "jjaptoon",
-    "section": "Manhwa Reading",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://beta.cno.to/",
-    "name": "cnoto",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://hindidrama.net/",
-    "name": "hindidrama",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://www.5movierulz.boutique/",
-    "name": "MovieRulz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://streamingcommunityz.here/",
-    "name": "streamingcommunityz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-19"
-  },
-  {
-    "url": "https://kaa.al/",
-    "name": "KickAssAnime",
-    "section": "Anime Streaming",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://keqingmains.com/",
-    "name": "KQM",
-    "section": "Gacha Games",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://mangasuper.com",
-    "name": "MangaSuper",
-    "section": "Manga Reading",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://one.mgkomik.to",
-    "name": "MG Komik",
-    "section": "Manga Reading",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://www.nebula-scans.kdns.fr",
-    "name": "Nebula Scans",
-    "section": "Manga Reading",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://topcineema.co/",
-    "name": "carateen",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://streamingcommunityz.ing/",
-    "name": "streamingcommunityz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://novelraven.com/",
-    "name": "NovelRaven",
-    "section": "Novel Reading",
-    "date": "2026-12-18"
-  },
-  {
-    "url": "https://aniyan.to/",
-    "name": "Aniyan",
-    "section": "Anime Streaming",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://www.aniraku.tech/",
-    "name": "⁠Aniraku",
-    "section": "Anime Streaming",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://mangadownloader.cat/",
-    "name": "manga downloader",
-    "section": "Apps",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://altadefinizionefilmit.skin/",
-    "name": "Altadefinizione",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://nflixtv.cc/",
-    "name": "Nflix",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://streamingcommunityz.eat/",
-    "name": "streamingcommunityz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-17"
-  },
-  {
-    "url": "https://aurasports.live/",
-    "name": "AuraSports",
-    "section": "Live TV & Sports",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://dlstreams.pk/",
-    "name": "DaddyLive",
-    "section": "Live TV & Sports",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://new.thetvapp.plus/",
-    "name": "TheTvApp",
-    "section": "Live TV & Sports",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://pinoycinema.net/",
-    "name": "CinemaBZ",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://www.5movierulz.organic/",
-    "name": "MovieRulz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://streamingcommunityz.meme/",
-    "name": "streamingcommunityz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://www.researchgate.net/search",
-    "name": "ResearchGate",
-    "section": "Novel Reading",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://cinetaro.mov/",
-    "name": "Cinetaro",
-    "section": "Download",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://cmv-tv.pages.dev/",
-    "name": "⁠CMVTV",
-    "section": "Live TV & Sports",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://v8.kiryuu.to",
-    "name": "Kiryuu",
-    "section": "Manga Reading",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://www.teamshadowi.org",
-    "name": "Team Shadowi",
-    "section": "Manga Reading",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://cinema.com.ph/",
-    "name": "CinemaBZ",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://cuebox.tv/",
-    "name": "Cuebox",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://cyneva.space/",
-    "name": "Cyneva",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://www.5movierulz.attorney/",
-    "name": "MovieRulz",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://nontonflix.com/",
-    "name": "NontonFlix",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
-  },
-  {
-    "url": "https://www.notflixtv.com/",
-    "name": "Notflix",
-    "section": "Movies & TV Streaming",
-    "date": "2026-12-16"
   }
 ]
