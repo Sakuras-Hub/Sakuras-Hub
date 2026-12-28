@@ -9907,6 +9907,51 @@
     ]
   },
   {
+    "rank": 240,
+    "name": "animeunity",
+    "url": "https://animeunity.cv/",
+    "slug": "animeunity2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 241,
+    "name": "latanime",
+    "url": "https://latanime.org/",
+    "slug": "latanime",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": [
+      "ES"
+    ]
+  },
+  {
+    "rank": 242,
+    "name": "RARE TOONS INDIA",
+    "url": "https://www.rareanimes.click/",
+    "slug": "raretoonsindia2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -16516,6 +16561,32 @@
     "nsfw": false,
     "emoji": "",
     "tags": "Drama, Tokusatsu, Live-Action, Free",
+    "countries": []
+  },
+  {
+    "rank": 41,
+    "name": "DramaHQ",
+    "url": "https://dramahq.to/",
+    "slug": "dramahq2",
+    "section": "Asian Drama",
+    "category": "drama",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Drama, Asian Drama, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 42,
+    "name": "⁠Amasian",
+    "url": "https://amasian.tv/",
+    "slug": "amasian",
+    "section": "Asian Drama",
+    "category": "drama",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Drama, Asian Drama, Streaming, Free",
     "countries": []
   },
   {
@@ -33680,6 +33751,32 @@
     "name": "⁠HideScore",
     "url": "https://hidescore.com/",
     "slug": "hidescore",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 198,
+    "name": "Live24",
+    "url": "https://hesgoal.team/",
+    "slug": "live242",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 199,
+    "name": "⁠StreamUltras",
+    "url": "https://streamultrashq.com/",
+    "slug": "streamultras",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -59896,6 +59993,84 @@
     "countries": []
   },
   {
+    "rank": 2084,
+    "name": "Bkkmanga",
+    "url": "https://bkkmanga.com",
+    "slug": "bkkmanga",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2085,
+    "name": "LofiManga",
+    "url": "https://lofimanga.com/",
+    "slug": "lofimanga",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2086,
+    "name": "mangatitan",
+    "url": "https://www.mangatitan.com/",
+    "slug": "mangatitan",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2087,
+    "name": "NabiManga",
+    "url": "https://nabimanga.com",
+    "slug": "nabimanga",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2088,
+    "name": "Pratilipi Comics",
+    "url": "https://pratilipicomics.com",
+    "slug": "pratilipicomics",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2089,
+    "name": "UnderDogs Scans",
+    "url": "https://underdogsscan.com",
+    "slug": "underdogsscans",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -66199,6 +66374,19 @@
     "nsfw": false,
     "emoji": "",
     "tags": "Tools, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 421,
+    "name": "⁠PenguPlay",
+    "url": "https://pengu.uk/",
+    "slug": "penguplay",
+    "section": "Misc Tools",
+    "category": "tools",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Tools, Subtitles, Recommendations, Free",
     "countries": []
   },
   {
@@ -73486,6 +73674,144 @@
     ]
   },
   {
+    "rank": 575,
+    "name": "7Movies",
+    "url": "https://7movies.la/",
+    "slug": "7movies2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 576,
+    "name": "7Stream",
+    "url": "https://7stream.dpdns.org/",
+    "slug": "7stream",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 577,
+    "name": "blackmovie",
+    "url": "https://black.movie/ru/",
+    "slug": "blackmovie",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "RU"
+    ]
+  },
+  {
+    "rank": 578,
+    "name": "carateen",
+    "url": "https://topcineema.info/",
+    "slug": "carateen2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 579,
+    "name": "flicx",
+    "url": "https://fli.cx/",
+    "slug": "flicx",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 580,
+    "name": "hdhub4u",
+    "url": "https://hdplay4u.net/",
+    "slug": "hdhub4u2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "rank": 581,
+    "name": "histream",
+    "url": "https://histream.dpdns.org/",
+    "slug": "histream",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 582,
+    "name": "moanatv.",
+    "url": "https://moana.st/",
+    "slug": "moanatv2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 583,
+    "name": "MoviGato",
+    "url": "https://movigato.lol/",
+    "slug": "movigato",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 584,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.lighting/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -80692,6 +81018,45 @@
     "name": "⁠Flac Downloader",
     "url": "https://www.flacdownloader.com/en/",
     "slug": "flacdownloader",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 557,
+    "name": "⁠NetEaseDL",
+    "url": "https://ncm.squid.wtf/",
+    "slug": "neteasedl",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 558,
+    "name": "⁠SaveDrop",
+    "url": "https://savedrop.net/",
+    "slug": "savedrop",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 559,
+    "name": "⁠Sidefind",
+    "url": "https://sidefind-music.vercel.app/",
+    "slug": "sidefind",
     "section": "Music",
     "category": "music",
     "pricing": "free*",
@@ -88553,6 +88918,32 @@
     "name": "Field Manual Vault",
     "url": "https://www.trex-arms.com/field-manual-vault",
     "slug": "fieldmanualvault",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 538,
+    "name": "House of Quran",
+    "url": "https://www.houseofquran.com/",
+    "slug": "houseofquran",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 539,
+    "name": "⁠EPA Archive Mirror",
+    "url": "https://lil.law.harvard.edu/epa-archive-mirror/",
+    "slug": "epaarchivemirror",
     "section": "Novel Reading",
     "category": "novel",
     "pricing": "free*",
