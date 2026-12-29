@@ -9952,6 +9952,19 @@
     ]
   },
   {
+    "rank": 243,
+    "name": "Omoiko",
+    "url": "https://omoiko.com/",
+    "slug": "omoiko",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -19934,6 +19947,19 @@
     "countries": []
   },
   {
+    "rank": 185,
+    "name": "WebNovelFinder",
+    "url": "https://webnovelfinder.com/",
+    "slug": "webnovelfinder",
+    "section": "Database/Tracker",
+    "category": "database",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Database, Tracker, Anime, Manga, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "Alacritty",
     "url": "https://alacritty.org/",
@@ -27745,6 +27771,19 @@
     "name": "⁠4KHDHub",
     "url": "https://4khdhub.lol/",
     "slug": "4khdhub",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
+    "countries": []
+  },
+  {
+    "rank": 577,
+    "name": "⁠The Subtitle DB",
+    "url": "https://thesubtitledb.org/",
+    "slug": "thesubtitledb",
     "section": "Download",
     "category": "download",
     "pricing": "free*",
@@ -60071,6 +60110,19 @@
     "countries": []
   },
   {
+    "rank": 2090,
+    "name": "YuriLand",
+    "url": "https://yuriland.com",
+    "slug": "yuriland",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -73800,6 +73852,36 @@
     "rank": 584,
     "name": "streamingcommunityz",
     "url": "https://streamingcommunityz.lighting/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 585,
+    "name": "egydead",
+    "url": "https://tv12.egydead.live/",
+    "slug": "egydead2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 586,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.charity/",
     "slug": "streamingcommunityz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",
@@ -88944,6 +89026,45 @@
     "name": "⁠EPA Archive Mirror",
     "url": "https://lil.law.harvard.edu/epa-archive-mirror/",
     "slug": "epaarchivemirror",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 540,
+    "name": "Goblin Shelf",
+    "url": "https://goblinshelf.com/",
+    "slug": "goblinshelf",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 541,
+    "name": "NovelCodex.org",
+    "url": "https://novelcodex.org/",
+    "slug": "novelcodexorg",
+    "section": "Novel Reading",
+    "category": "novel",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Novel, Light Novel, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 542,
+    "name": "NovelFreely",
+    "url": "https://novelfreely.com/",
+    "slug": "novelfreely",
     "section": "Novel Reading",
     "category": "novel",
     "pricing": "free*",

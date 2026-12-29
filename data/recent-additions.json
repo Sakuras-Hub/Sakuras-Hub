@@ -1,5 +1,59 @@
 [
   {
+    "url": "https://omoiko.com/",
+    "name": "Omoiko",
+    "section": "Anime Streaming",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://webnovelfinder.com/",
+    "name": "WebNovelFinder",
+    "section": "Database/Tracker",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://thesubtitledb.org/",
+    "name": "⁠The Subtitle DB",
+    "section": "Download",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://yuriland.com",
+    "name": "YuriLand",
+    "section": "Manga Reading",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://tv12.egydead.live/",
+    "name": "egydead",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://streamingcommunityz.charity/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://goblinshelf.com/",
+    "name": "Goblin Shelf",
+    "section": "Novel Reading",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://novelcodex.org/",
+    "name": "NovelCodex.org",
+    "section": "Novel Reading",
+    "date": "2026-12-29"
+  },
+  {
+    "url": "https://novelfreely.com/",
+    "name": "NovelFreely",
+    "section": "Novel Reading",
+    "date": "2026-12-29"
+  },
+  {
     "url": "https://animeunity.cv/",
     "name": "animeunity",
     "section": "Anime Streaming",
@@ -542,60 +596,6 @@
   {
     "url": "https://spoilerplus.ac",
     "name": "SpoilerPlus (unoriginal)",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://m.toomics.com",
-    "name": "Toomics Korea",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://turkcemanga.com",
-    "name": "Türkçe Manga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://uamanga.com",
-    "name": "UAManga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://www.up-manga.com",
-    "name": "Up-Manga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://010.grtoon.com",
-    "name": "고래툰 (unoriginal)",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://newtoon336.asia",
-    "name": "뉴툰 (unoriginal)",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://wfwf567.com",
-    "name": "늑대닷컴 - 웹툰",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://ddtoon36.com",
-    "name": "뚜툰",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://comictt12.com",
-    "name": "코믹툰툰 (unoriginal)",
     "section": "Manga Reading",
     "date": "2026-12-26"
   }
