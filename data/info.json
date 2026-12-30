@@ -9965,6 +9965,19 @@
     "countries": []
   },
   {
+    "rank": 244,
+    "name": "Animio",
+    "url": "https://animio.co/",
+    "slug": "animio",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -15639,6 +15652,21 @@
     "emoji": "",
     "tags": "Apps, Streaming, Android, TV, Free",
     "countries": []
+  },
+  {
+    "rank": 435,
+    "name": "YouCine",
+    "url": "https://youcineapktv.com/",
+    "slug": "youcine2",
+    "section": "Apps",
+    "category": "apps",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Apps, Free, Android, Streaming",
+    "countries": [
+      "IN"
+    ]
   },
   {
     "url": "https://gelbooru.com/",
@@ -60123,6 +60151,19 @@
     "countries": []
   },
   {
+    "rank": 2091,
+    "name": "Devil Scan",
+    "url": "https://devilscan.com",
+    "slug": "devilscan",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -73882,6 +73923,21 @@
     "rank": 586,
     "name": "streamingcommunityz",
     "url": "https://streamingcommunityz.charity/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 587,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.services/",
     "slug": "streamingcommunityz2",
     "section": "Movies & TV Streaming",
     "category": "movies-tv",

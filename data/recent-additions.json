@@ -1,5 +1,29 @@
 [
   {
+    "url": "https://animio.co/",
+    "name": "Animio",
+    "section": "Anime Streaming",
+    "date": "2026-12-30"
+  },
+  {
+    "url": "https://youcineapktv.com/",
+    "name": "YouCine",
+    "section": "Apps",
+    "date": "2026-12-30"
+  },
+  {
+    "url": "https://devilscan.com",
+    "name": "Devil Scan",
+    "section": "Manga Reading",
+    "date": "2026-12-30"
+  },
+  {
+    "url": "https://streamingcommunityz.services/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-30"
+  },
+  {
     "url": "https://omoiko.com/",
     "name": "Omoiko",
     "section": "Anime Streaming",
@@ -572,30 +596,6 @@
   {
     "url": "https://palscans.org",
     "name": "PALScans",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://m.qtoon.co.kr",
-    "name": "Qtoon",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://ww5.readsololeveling.org",
-    "name": "Read Solo Leveling Manga Manhwa Online",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://tw.myrenta.com",
-    "name": "Renta!",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://spoilerplus.ac",
-    "name": "SpoilerPlus (unoriginal)",
     "section": "Manga Reading",
     "date": "2026-12-26"
   }
