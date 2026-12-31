@@ -9978,6 +9978,32 @@
     "countries": []
   },
   {
+    "rank": 245,
+    "name": "Animotv+",
+    "url": "https://animotv.to/",
+    "slug": "animotv",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 246,
+    "name": "AniZone",
+    "url": "https://anizone.st/",
+    "slug": "anizone",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -33844,6 +33870,32 @@
     "name": "⁠StreamUltras",
     "url": "https://streamultrashq.com/",
     "slug": "streamultras",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 200,
+    "name": "Live24",
+    "url": "https://livelive24.st/",
+    "slug": "live242",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 201,
+    "name": "⁠CMVTV",
+    "url": "http://cmvhw.pages.dev/",
+    "slug": "cmvtv2",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -60164,6 +60216,32 @@
     "countries": []
   },
   {
+    "rank": 2092,
+    "name": "Boli Blog",
+    "url": "https://boli-blog.pl",
+    "slug": "boliblog",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": true,
+    "emoji": "",
+    "tags": "Manga, Reading, Free, NSFW",
+    "countries": []
+  },
+  {
+    "rank": 2093,
+    "name": "Ki-oon",
+    "url": "https://ki-oon.com",
+    "slug": "kioon",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -73950,6 +74028,49 @@
     ]
   },
   {
+    "rank": 588,
+    "name": "4movie",
+    "url": "https://4movie.sbs/",
+    "slug": "4movie2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 589,
+    "name": "carateen",
+    "url": "https://topcineema.cc/",
+    "slug": "carateen2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "EG"
+    ]
+  },
+  {
+    "rank": 590,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.tours/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -81195,6 +81316,32 @@
     "name": "⁠Sidefind",
     "url": "https://sidefind-music.vercel.app/",
     "slug": "sidefind",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 560,
+    "name": "Antra",
+    "url": "https://antraverse.app/",
+    "slug": "antra2",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 561,
+    "name": "melo",
+    "url": "https://melo.audio/",
+    "slug": "melo2",
     "section": "Music",
     "category": "music",
     "pricing": "free*",

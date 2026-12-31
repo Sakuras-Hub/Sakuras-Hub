@@ -1,5 +1,65 @@
 [
   {
+    "url": "https://animotv.to/",
+    "name": "Animotv+",
+    "section": "Anime Streaming",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://anizone.st/",
+    "name": "AniZone",
+    "section": "Anime Streaming",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://livelive24.st/",
+    "name": "Live24",
+    "section": "Live TV & Sports",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "http://cmvhw.pages.dev/",
+    "name": "⁠CMVTV",
+    "section": "Live TV & Sports",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://ki-oon.com",
+    "name": "Ki-oon",
+    "section": "Manga Reading",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://4movie.sbs/",
+    "name": "4movie",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://topcineema.cc/",
+    "name": "carateen",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://streamingcommunityz.tours/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://antraverse.app/",
+    "name": "Antra",
+    "section": "Music",
+    "date": "2026-12-31"
+  },
+  {
+    "url": "https://melo.audio/",
+    "name": "melo",
+    "section": "Music",
+    "date": "2026-12-31"
+  },
+  {
     "url": "https://animio.co/",
     "name": "Animio",
     "section": "Anime Streaming",
@@ -536,66 +596,6 @@
   {
     "url": "https://comicgo.to",
     "name": "ComicGo",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://indianmanga.com",
-    "name": "IndianManga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://karh.org",
-    "name": "Karh Scans",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://www.lethescans.com",
-    "name": "Lethe Scans",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://likemangas.org",
-    "name": "LikeMangas (unoriginal)",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://mangabr.blog",
-    "name": "Manga Online",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://m.mootoon.co.kr",
-    "name": "MooToon",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://mtoon.win",
-    "name": "MToon",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://noxsubs.net",
-    "name": "Nox Subs",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://nyraxmanga.com",
-    "name": "Nyrax Manga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://palscans.org",
-    "name": "PALScans",
     "section": "Manga Reading",
     "date": "2026-12-26"
   }
