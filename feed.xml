@@ -5,7 +5,77 @@
   <link rel="self" type="application/atom+xml" href="https://sakuras-hub.github.io/Sakuras-Hub/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sakuras-hub.github.io/Sakuras-Hub/directory"/>
   <id>https://sakuras-hub.github.io/Sakuras-Hub/feed.xml</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
+  <entry>
+    <title>Anilucent</title>
+    <link rel="alternate" href="https://anilucent.xyz/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/anilucent.xyz</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>WatchAnimeX</title>
+    <link rel="alternate" href="https://watchanimex.site/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/watchanimex.site</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Anime Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>⁠SlamVision</title>
+    <link rel="alternate" href="https://ring-channel-tv.emergent.host/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/ring-channel-tv.emergent.host</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Komiku.com</title>
+    <link rel="alternate" href="https://02.komiku.asia"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/02.komiku.asia</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Luvyaa</title>
+    <link rel="alternate" href="https://v7.luvyaa.co"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/v7.luvyaa.co</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>WiComix</title>
+    <link rel="alternate" href="https://loobyt.org"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/loobyt.org</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>⁠Lurker</title>
+    <link rel="alternate" href="https://lurker.chat/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/lurker.chat</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Misc Tools. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>streamingcommunityz</title>
+    <link rel="alternate" href="https://streamingcommunityz.technology/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/streamingcommunityz.technology</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>Watchly</title>
+    <link rel="alternate" href="https://watchly.bz/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/watchly.bz</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Movies &amp; TV Streaming. Open the directory for search and live status.</summary>
+  </entry>
+  <entry>
+    <title>mfp.eternal</title>
+    <link rel="alternate" href="https://musicforprogramming.net/eternal/"/>
+    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/musicforprogramming.net/eternal</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>New in Music. Open the directory for search and live status.</summary>
+  </entry>
   <entry>
     <title>Animotv+</title>
     <link rel="alternate" href="https://animotv.to/"/>
@@ -635,75 +705,5 @@
     <id>https://sakuras-hub.github.io/Sakuras-Hub/new/asunatracks.space</id>
     <updated>2026-12-26T00:00:00Z</updated>
     <summary>New in Database/Tracker. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>⁠4KHDHub</title>
-    <link rel="alternate" href="https://4khdhub.lol/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/4khdhub.lol</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Download. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Time Soccer TV</title>
-    <link rel="alternate" href="https://timesoccer.tv/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/timesoccer.tv</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>xyzstreams</title>
-    <link rel="alternate" href="https://xyzstreams.space/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/xyzstreams.space</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>⁠FCTV33</title>
-    <link rel="alternate" href="https://www.fctv33go.casa/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/fctv33go.casa</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>⁠HideScore</title>
-    <link rel="alternate" href="https://hidescore.com/"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/hidescore.com</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Live TV &amp; Sports. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>ARESManga</title>
-    <link rel="alternate" href="https://fl-ares.com"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/fl-ares.com</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Asmori</title>
-    <link rel="alternate" href="https://asmori.my.id"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/asmori.my.id</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Capibara Comic</title>
-    <link rel="alternate" href="https://capibaracomic.com"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/capibaracomic.com</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>Capibara Comics (ComicFury)</title>
-    <link rel="alternate" href="https://capibaracomics.thecomicseries.com"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/capibaracomics.thecomicseries.com</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
-  </entry>
-  <entry>
-    <title>ComicGo</title>
-    <link rel="alternate" href="https://comicgo.to"/>
-    <id>https://sakuras-hub.github.io/Sakuras-Hub/new/comicgo.to</id>
-    <updated>2026-12-26T00:00:00Z</updated>
-    <summary>New in Manga Reading. Open the directory for search and live status.</summary>
   </entry>
 </feed>

@@ -10004,6 +10004,32 @@
     "countries": []
   },
   {
+    "rank": 247,
+    "name": "Anilucent",
+    "url": "https://anilucent.xyz/",
+    "slug": "anilucent",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 248,
+    "name": "WatchAnimeX",
+    "url": "https://watchanimex.site/",
+    "slug": "watchanimex2",
+    "section": "Anime Streaming",
+    "category": "anime",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Anime, Streaming, Sub, Dub, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://mihon.app/",
     "name": "Mihon",
     "section": "Apps",
@@ -33896,6 +33922,19 @@
     "name": "⁠CMVTV",
     "url": "http://cmvhw.pages.dev/",
     "slug": "cmvtv2",
+    "section": "Live TV & Sports",
+    "category": "live-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Live TV, Sports, Streaming, Free",
+    "countries": []
+  },
+  {
+    "rank": 202,
+    "name": "⁠SlamVision",
+    "url": "https://ring-channel-tv.emergent.host/",
+    "slug": "slamvision",
     "section": "Live TV & Sports",
     "category": "live-tv",
     "pricing": "free*",
@@ -60242,6 +60281,45 @@
     "countries": []
   },
   {
+    "rank": 2094,
+    "name": "Komiku.com",
+    "url": "https://02.komiku.asia",
+    "slug": "komikucom2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2095,
+    "name": "Luvyaa",
+    "url": "https://v7.luvyaa.co",
+    "slug": "luvyaa2",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
+    "rank": 2096,
+    "name": "WiComix",
+    "url": "https://loobyt.org",
+    "slug": "wicomix",
+    "section": "Manga Reading",
+    "category": "manga",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Manga, Reading, Free",
+    "countries": []
+  },
+  {
     "url": "https://projectsuki.com/",
     "name": "Projectsuki",
     "section": "Manhwa Reading",
@@ -66558,6 +66636,19 @@
     "nsfw": false,
     "emoji": "",
     "tags": "Tools, Subtitles, Recommendations, Free",
+    "countries": []
+  },
+  {
+    "rank": 422,
+    "name": "⁠Lurker",
+    "url": "https://lurker.chat/",
+    "slug": "lurker",
+    "section": "Misc Tools",
+    "category": "tools",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Tools, IRC, Download, Free",
     "countries": []
   },
   {
@@ -74071,6 +74162,34 @@
     ]
   },
   {
+    "rank": 591,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.technology/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "rank": 592,
+    "name": "Watchly",
+    "url": "https://watchly.bz/",
+    "slug": "watchly",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
     "url": "https://kara.moe/",
     "name": "Karaoke Mugen",
     "section": "Music",
@@ -81342,6 +81461,19 @@
     "name": "melo",
     "url": "https://melo.audio/",
     "slug": "melo2",
+    "section": "Music",
+    "category": "music",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Music, Anime Music, OST, Free",
+    "countries": []
+  },
+  {
+    "rank": 562,
+    "name": "mfp.eternal",
+    "url": "https://musicforprogramming.net/eternal/",
+    "slug": "mfpeternal",
     "section": "Music",
     "category": "music",
     "pricing": "free*",

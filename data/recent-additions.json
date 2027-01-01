@@ -1,5 +1,65 @@
 [
   {
+    "url": "https://anilucent.xyz/",
+    "name": "Anilucent",
+    "section": "Anime Streaming",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://watchanimex.site/",
+    "name": "WatchAnimeX",
+    "section": "Anime Streaming",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://ring-channel-tv.emergent.host/",
+    "name": "⁠SlamVision",
+    "section": "Live TV & Sports",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://02.komiku.asia",
+    "name": "Komiku.com",
+    "section": "Manga Reading",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://v7.luvyaa.co",
+    "name": "Luvyaa",
+    "section": "Manga Reading",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://loobyt.org",
+    "name": "WiComix",
+    "section": "Manga Reading",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://lurker.chat/",
+    "name": "⁠Lurker",
+    "section": "Misc Tools",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://streamingcommunityz.technology/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://watchly.bz/",
+    "name": "Watchly",
+    "section": "Movies & TV Streaming",
+    "date": "2027-01-01"
+  },
+  {
+    "url": "https://musicforprogramming.net/eternal/",
+    "name": "mfp.eternal",
+    "section": "Music",
+    "date": "2027-01-01"
+  },
+  {
     "url": "https://animotv.to/",
     "name": "Animotv+",
     "section": "Anime Streaming",
@@ -537,66 +597,6 @@
     "url": "https://asunatracks.space/",
     "name": "AsunaTracks",
     "section": "Database/Tracker",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://4khdhub.lol/",
-    "name": "⁠4KHDHub",
-    "section": "Download",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://timesoccer.tv/",
-    "name": "Time Soccer TV",
-    "section": "Live TV & Sports",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://xyzstreams.space/",
-    "name": "xyzstreams",
-    "section": "Live TV & Sports",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://www.fctv33go.casa/",
-    "name": "⁠FCTV33",
-    "section": "Live TV & Sports",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://hidescore.com/",
-    "name": "⁠HideScore",
-    "section": "Live TV & Sports",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://fl-ares.com",
-    "name": "ARESManga",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://asmori.my.id",
-    "name": "Asmori",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://capibaracomic.com",
-    "name": "Capibara Comic",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://capibaracomics.thecomicseries.com",
-    "name": "Capibara Comics (ComicFury)",
-    "section": "Manga Reading",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://comicgo.to",
-    "name": "ComicGo",
-    "section": "Manga Reading",
     "date": "2026-12-26"
   }
 ]
