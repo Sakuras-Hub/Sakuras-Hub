@@ -1,5 +1,23 @@
 [
   {
+    "url": "https://hdhub4u.md/",
+    "name": "HDHub4u",
+    "section": "Download",
+    "date": "2027-01-02"
+  },
+  {
+    "url": "https://moovie.sbs/",
+    "name": "Moovie",
+    "section": "Movies & TV Streaming",
+    "date": "2027-01-02"
+  },
+  {
+    "url": "https://streamingcommunityz.rentals/",
+    "name": "streamingcommunityz",
+    "section": "Movies & TV Streaming",
+    "date": "2027-01-02"
+  },
+  {
     "url": "https://anilucent.xyz/",
     "name": "Anilucent",
     "section": "Anime Streaming",
@@ -579,24 +597,6 @@
     "url": "https://showanime.live/home",
     "name": "Showanime",
     "section": "Anime Streaming",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://scancore.onl/",
-    "name": "scancore",
-    "section": "Apps",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://github.com/vega-org/vega-app",
-    "name": "Vega App",
-    "section": "Apps",
-    "date": "2026-12-26"
-  },
-  {
-    "url": "https://asunatracks.space/",
-    "name": "AsunaTracks",
-    "section": "Database/Tracker",
     "date": "2026-12-26"
   }
 ]

@@ -27873,6 +27873,19 @@
     "countries": []
   },
   {
+    "rank": 578,
+    "name": "HDHub4u",
+    "url": "https://hdhub4u.md/",
+    "slug": "hdhub4u2",
+    "section": "Download",
+    "category": "download",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Download, Anime, Manga, Torrent, DDL, Free",
+    "countries": []
+  },
+  {
     "rank": 1,
     "name": "2of3 by Ente",
     "url": "https://2of3.ente.com",
@@ -74188,6 +74201,34 @@
     "emoji": "",
     "tags": "Movies, TV, Streaming, Free, HD",
     "countries": []
+  },
+  {
+    "rank": 593,
+    "name": "Moovie",
+    "url": "https://moovie.sbs/",
+    "slug": "moovie",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": []
+  },
+  {
+    "rank": 594,
+    "name": "streamingcommunityz",
+    "url": "https://streamingcommunityz.rentals/",
+    "slug": "streamingcommunityz2",
+    "section": "Movies & TV Streaming",
+    "category": "movies-tv",
+    "pricing": "free*",
+    "nsfw": false,
+    "emoji": "",
+    "tags": "Movies, TV, Streaming, Free, HD",
+    "countries": [
+      "IT"
+    ]
   },
   {
     "url": "https://kara.moe/",
